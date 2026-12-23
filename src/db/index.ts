@@ -79,16 +79,32 @@ export function resolveDatabaseUrl(explicitUrl?: string): {
   );
 }
 
+function normalizePostgresSslMode(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    const mode = parsed.searchParams.get("sslmode")?.toLowerCase();
+    if (mode === "require" || mode === "prefer" || mode === "verify-ca") {
+      parsed.searchParams.set("sslmode", "verify-full");
+      return parsed.toString();
+    }
+    return rawUrl;
+  } catch {
+    return rawUrl;
+  }
+}
+
 export function createDbConnection(explicitUrl?: string): DbConnectionHandle {
   const resolved = resolveDatabaseUrl(explicitUrl);
 
   if (resolved.driver === "postgres") {
+    const connectionString = normalizePostgresSslMode(resolved.url);
     const useSsl =
-      resolved.url.includes("sslmode=require") ||
-      resolved.url.includes("neon.tech") ||
-      resolved.url.includes("vercel-storage");
+      connectionString.includes("sslmode=verify-full") ||
+      connectionString.includes("sslmode=require") ||
+      connectionString.includes("neon.tech") ||
+      connectionString.includes("vercel-storage");
     const pool = new Pool({
-      connectionString: resolved.url,
+      connectionString,
       max: Number(process.env.PG_POOL_MAX ?? 10),
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 10_000,

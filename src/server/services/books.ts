@@ -384,22 +384,20 @@ export async function listReaderBooks(
     throw new ServiceError(404, 'READER_NOT_FOUND', 'Reader not found.');
   }
 
-  const [familyCfg, rwRows, attemptRows] = await Promise.all([
-    getFamilySettings(db, readerRow.familyId),
-    db
-      .select({
-        rw: readerWorks,
-        work: works,
-      })
-      .from(readerWorks)
-      .innerJoin(works, eq(readerWorks.workId, works.id))
-      .where(eq(readerWorks.readerId, readerId)),
-    db
-      .select()
-      .from(readingAttempts)
-      .where(eq(readingAttempts.readerId, readerId))
-      .orderBy(asc(readingAttempts.ordinalForWork), asc(readingAttempts.createdAt)),
-  ]);
+  const familyCfg = await getFamilySettings(db, readerRow.familyId);
+  const rwRows = await db
+    .select({
+      rw: readerWorks,
+      work: works,
+    })
+    .from(readerWorks)
+    .innerJoin(works, eq(readerWorks.workId, works.id))
+    .where(eq(readerWorks.readerId, readerId));
+  const attemptRows = await db
+    .select()
+    .from(readingAttempts)
+    .where(eq(readingAttempts.readerId, readerId))
+    .orderBy(asc(readingAttempts.ordinalForWork), asc(readingAttempts.createdAt));
 
   const attemptsByWork = new Map<string, (typeof attemptRows)[number][]>();
   for (const att of attemptRows) {
@@ -553,20 +551,18 @@ export async function getReaderBookDetail(
     throw new ServiceError(404, 'BOOK_NOT_FOUND', 'Book not found in your family library.');
   }
 
-  const [familyCfg, editionRows, rwRows, attemptRows] = await Promise.all([
-    getFamilySettings(db, readerRow.familyId),
-    db.select().from(editions).where(eq(editions.workId, workId)),
-    db
-      .select()
-      .from(readerWorks)
-      .where(and(eq(readerWorks.readerId, readerId), eq(readerWorks.workId, workId)))
-      .limit(1),
-    db
-      .select()
-      .from(readingAttempts)
-      .where(and(eq(readingAttempts.readerId, readerId), eq(readingAttempts.workId, workId)))
-      .orderBy(asc(readingAttempts.ordinalForWork), asc(readingAttempts.createdAt)),
-  ]);
+  const familyCfg = await getFamilySettings(db, readerRow.familyId);
+  const editionRows = await db.select().from(editions).where(eq(editions.workId, workId));
+  const rwRows = await db
+    .select()
+    .from(readerWorks)
+    .where(and(eq(readerWorks.readerId, readerId), eq(readerWorks.workId, workId)))
+    .limit(1);
+  const attemptRows = await db
+    .select()
+    .from(readingAttempts)
+    .where(and(eq(readingAttempts.readerId, readerId), eq(readingAttempts.workId, workId)))
+    .orderBy(asc(readingAttempts.ordinalForWork), asc(readingAttempts.createdAt));
 
   const rw = rwRows[0] ?? null;
   const difficulty = (rw?.difficulty ?? readerRow.defaultDifficulty) as Difficulty;

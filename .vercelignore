@@ -10,9 +10,11 @@ coverage/
 docker-compose.yml
 playwright.config.ts
 vitest.config.ts
+vitest.integration.config.ts
 scripts/art-check.mjs
 scripts/art-export.mjs
 scripts/art-capture.mjs
+scripts/e2e-live.mjs
 scripts/verify.mjs
 .env
 .env.*

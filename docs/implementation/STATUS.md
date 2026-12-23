@@ -1,16 +1,19 @@
 # One More Storey — Implementation Status
 
 - **Date:** 2026-12-23
-- **Current Phase:** **Phase 5 COMPLETE — Verified & Release-Ready**
-- **Next Exact Action:** Owner-executed Vercel + Neon PostgreSQL deployment (`docs/implementation/DEPLOYMENT.md`) and physical iPhone Safari / Home Screen verification.
+- **Current Phase:** **Phase 5 COMPLETE — Deployed Live on Vercel + Neon PostgreSQL & Verified (15/15 Live E2E)**
+- **Next Exact Action:** Run `npm run parent:create` against Production Neon for the real family account and test iPhone Safari / Add to Home Screen on a physical iPhone (`https://one-more-storey.vercel.app`).
 
 ## Environment & Tooling Record
 
 - **OS:** Windows (PowerShell 5.1 — `;` command chaining only)
 - **Node.js / npm:** v24.9.0 / 11.6.0 (`package-lock.json` committed, 567 packages installed)
 - **Sprint Integrity:** `node .\docs\sprints\One-More-Storey-Sprint\tools\bootstrap.mjs --check` -> **PASS** (60 sprint inputs verified unmodified: 15 rooms, 30 looks, 155 named SVG exports, 76 visual checks; `AGENTS.md` and `GEMINI.md` installed at repository root).
-- **Git:** No `.git` metadata in workspace; worked directly in local checkout without reinitialising Git.
-- **Database:** Dual-adapter Drizzle PostgreSQL (`pg.Pool` for `postgres://`/`postgresql://` including Docker Compose PostgreSQL 16 and Neon PostgreSQL; file-backed `@electric-sql/pglite` at `.data/oms-pglite` for local Windows dev and isolated `:memory:`/temp DBs for parallel tests). Production fail-closed guard verified (`NODE_ENV=production` rejects missing `DATABASE_URL` or `pglite://` unless `OMS_ALLOW_PGLITE_IN_PROD=1` is explicitly set for local clean-room checks).
+- **Git & Remote:** Initialized on `main` and pushed to `https://github.com/tsolomon89/one_more_storey.git` (Vercel Git-linked production auto-deploy active).
+- **Live Hosting & Managed Database:**
+  - **Vercel Project:** `timothy-solomons-projects/one-more-storey` -> **`https://one-more-storey.vercel.app`** (region `iad1`, `1.56 MB` serverless functions, `0` `@electric-sql/pglite` NFT trace matches).
+  - **Neon PostgreSQL:** Dedicated `one-more-storey-db` (`store_QaIGoR9iABWKMB3P`, region `iad1`) connected exclusively to `one-more-storey` (`Production`, `Preview`, `Development`); **20/20 tables** (`19` schema tables + `_oms_migrations`) migrated via `npm run db:migrate` (`0001_initial.sql`).
+  - **Local Dev & Test Adapter:** File-backed `@electric-sql/pglite` at `.data/oms-pglite` (lazy-loaded only in non-production) and isolated `:memory:` DBs for parallel tests; `docker-compose.yml` also supports local PostgreSQL 16. Production fail-closed guard verified.
 - **Playwright Engines Verified on Windows:** Chromium (`161.0.8219.4`, v1260) and WebKit (`27.2`, v2413) both passed full E2E runs (`chromium-phone` 4/4, `chromium-laptop` 4/4, `webkit-phone` 4/4) with zero uncaught console or page errors.
 
 ## Architecture & Artwork Summary
@@ -57,6 +60,7 @@
 | `npm run art:capture` | **PASS** — **111 / 111** contract PNGs (76 targets) + **10 / 10** extra trouble-case PNGs |
 | `node .\docs\sprints\One-More-Storey-Sprint\tools\review.mjs --final` | **PASS** — exit 0 (**PNGs 111/111 \| SVGs 318/318 \| Issues 0**) |
 | Clean-room build & restart check (`%TEMP%\oms-cleanroom-verify`, excluding `docs/sprints/` & `artifacts/`) | **PASS** — `npm ci`, `db:migrate`, `parent:create`, `build`, 0 bundle leaks, live `next start` health/auth/404-capture/manifest/icons/restart persistence verified |
+| Live Vercel + Neon Deployment & Full Live Playwright E2E (`scripts/e2e-live.mjs` against `https://one-more-storey.vercel.app`) | **PASS** — **15 / 15** E2E groups passed across Chromium phone (`390×844`), Chromium laptop (`1440×960`), and WebKit phone (`390×844`): live Open Library HTTPS search (12 hits for `"The Gruffalo"`), cross-session Neon persistence, Willow Wood finish/rug/Observatory/reread, Reader B isolation & guest revocation, pending backfill, parent JSON export, 0 console/page/5xx errors, and clean Neon teardown (`families=0, accounts=0, sessions=0, works=0, _oms_migrations=1`) |
 
 ## Failed Checks
 
@@ -77,7 +81,6 @@
 
 ## Remaining External / Real-Device Checks (Post-Delivery)
 
-1. **Physical iPhone Safari & iOS Home Screen Install:** Playwright WebKit phone emulation (`390×844`) and PWA manifest/icons (`200`) passed on Windows, but real-device iOS Safari safe-area insets, on-screen keyboard scrolling, background/foreground resume, and standalone Home Screen installation require a physical iPhone over HTTPS.
-2. **Managed Neon PostgreSQL / Docker PostgreSQL 16:** Local dev, migrations, transactions, and concurrency tests passed on embedded PostgreSQL (PGlite) because Docker Desktop daemon is stopped locally. Running `npm run db:migrate`, `npm run parent:create`, and live smoke verification against managed Neon PostgreSQL (or local Docker Postgres 16) remains a deployment-time check.
-3. **Live Open Library & Google Books Network Verification in Production:** Deterministic fixture catalogue and HTTP error/timeout/cover-allowlist guards passed locally; live provider search with production network egress and optional `GOOGLE_BOOKS_API_KEY` should be smoke-tested after deployment.
-4. **Vercel HTTPS Production Deployment:** Project setup, environment secrets (`DATABASE_URL`, `DIRECT_DATABASE_URL`, `SESSION_SECRET`, `APP_ORIGIN`, `OMS_COOKIE_SECURE`), and live deployment are left to the owner per `docs/implementation/DEPLOYMENT.md`.
+1. **Physical iPhone Safari & iOS Home Screen Install:** Playwright WebKit phone emulation (`390×844`) against live HTTPS `https://one-more-storey.vercel.app` and PWA manifest/icons (`200`) passed on Windows, but real-device iOS Safari safe-area insets, on-screen keyboard scrolling, background/foreground resume, and standalone Home Screen installation require a physical iPhone.
+2. **Real Family Parent Bootstrap:** The live Neon PostgreSQL database (`one-more-storey-db`) is cleanly migrated (`_oms_migrations=1`) with **0** synthetic/test families remaining after E2E teardown. Run `npm run parent:create` against Production Neon from a trusted terminal to create the real family parent account, then sign in at `https://one-more-storey.vercel.app/login` to create reader accounts.
+3. **Optional Google Books API Key:** Live Open Library HTTPS discovery is already verified in production (`12` real hits for `"The Gruffalo"`). Configure `GOOGLE_BOOKS_API_KEY` on Vercel only if additional Google Books discovery quota is desired.

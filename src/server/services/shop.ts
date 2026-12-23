@@ -52,24 +52,22 @@ export async function getRoomDecoratingContext(
     .limit(1);
   if (!reader) throw new ServiceError(404, 'READER_NOT_FOUND', 'Reader not found.');
 
-  const [familyCfg, wallet, unlockRows, layoutRows, ownedRows] = await Promise.all([
-    getFamilySettings(db, reader.familyId),
-    computeReaderWallet(db, readerId),
-    db
-      .select()
-      .from(roomUnlocks)
-      .where(and(eq(roomUnlocks.readerId, readerId), eq(roomUnlocks.roomId, roomId)))
-      .limit(1),
-    db
-      .select()
-      .from(roomLayouts)
-      .where(and(eq(roomLayouts.readerId, readerId), eq(roomLayouts.roomId, roomId)))
-      .limit(1),
-    db
-      .select({ itemId: ownedItems.itemId })
-      .from(ownedItems)
-      .where(eq(ownedItems.readerId, readerId)),
-  ]);
+  const familyCfg = await getFamilySettings(db, reader.familyId);
+  const wallet = await computeReaderWallet(db, readerId);
+  const unlockRows = await db
+    .select()
+    .from(roomUnlocks)
+    .where(and(eq(roomUnlocks.readerId, readerId), eq(roomUnlocks.roomId, roomId)))
+    .limit(1);
+  const layoutRows = await db
+    .select()
+    .from(roomLayouts)
+    .where(and(eq(roomLayouts.readerId, readerId), eq(roomLayouts.roomId, roomId)))
+    .limit(1);
+  const ownedRows = await db
+    .select({ itemId: ownedItems.itemId })
+    .from(ownedItems)
+    .where(eq(ownedItems.readerId, readerId));
 
   const isOpen = unlockRows.length > 0;
   const ownedSet = new Set(ownedRows.map((o) => o.itemId));
@@ -209,24 +207,22 @@ export async function mutateRoomLayout(
           throw new ServiceError(404, 'READER_NOT_FOUND', 'Reader not found.');
         }
 
-        const [familyCfg, wallet, unlockRows, layoutRows, ownedRows] = await Promise.all([
-          getFamilySettings(tx, reader.familyId),
-          computeReaderWallet(tx, readerId),
-          tx
-            .select()
-            .from(roomUnlocks)
-            .where(and(eq(roomUnlocks.readerId, readerId), eq(roomUnlocks.roomId, roomId)))
-            .limit(1),
-          tx
-            .select()
-            .from(roomLayouts)
-            .where(and(eq(roomLayouts.readerId, readerId), eq(roomLayouts.roomId, roomId)))
-            .limit(1),
-          tx
-            .select({ itemId: ownedItems.itemId })
-            .from(ownedItems)
-            .where(eq(ownedItems.readerId, readerId)),
-        ]);
+        const familyCfg = await getFamilySettings(tx, reader.familyId);
+        const wallet = await computeReaderWallet(tx, readerId);
+        const unlockRows = await tx
+          .select()
+          .from(roomUnlocks)
+          .where(and(eq(roomUnlocks.readerId, readerId), eq(roomUnlocks.roomId, roomId)))
+          .limit(1);
+        const layoutRows = await tx
+          .select()
+          .from(roomLayouts)
+          .where(and(eq(roomLayouts.readerId, readerId), eq(roomLayouts.roomId, roomId)))
+          .limit(1);
+        const ownedRows = await tx
+          .select({ itemId: ownedItems.itemId })
+          .from(ownedItems)
+          .where(eq(ownedItems.readerId, readerId));
 
         const isRoomOpen = unlockRows.length > 0;
         const ownedSet = new Set(ownedRows.map((o) => o.itemId));

@@ -87,92 +87,91 @@ async function recordAuditLog(
 export async function getParentFamilyOverview(db: DbOrTx, parent: AuthenticatedAccount) {
   assertParent(parent);
 
-  const [familyRows, familyCfg, readerRows, pendingRows, familyWorksRows] = await Promise.all([
-    db.select().from(families).where(eq(families.id, parent.familyId)).limit(1),
-    getFamilySettings(db, parent.familyId),
-    db
-      .select({
-        id: accounts.id,
-        username: accounts.username,
-        displayName: accounts.displayName,
-        playerId: accounts.playerId,
-        defaultDifficulty: accounts.defaultDifficulty,
-        active: accounts.active,
-        createdAt: accounts.createdAt,
-      })
-      .from(accounts)
-      .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader')))
-      .orderBy(asc(accounts.createdAt)),
-    db
-      .select({
-        attemptId: readingAttempts.id,
-        readerId: readingAttempts.readerId,
-        workId: readingAttempts.workId,
-      })
-      .from(readingAttempts)
-      .innerJoin(works, eq(readingAttempts.workId, works.id))
-      .where(
-        and(
-          eq(works.familyId, parent.familyId),
-          eq(readingAttempts.status, 'completed'),
-          eq(readingAttempts.pricingStatus, 'pending'),
-        ),
+  const familyRows = await db
+    .select()
+    .from(families)
+    .where(eq(families.id, parent.familyId))
+    .limit(1);
+  const familyCfg = await getFamilySettings(db, parent.familyId);
+  const readerRows = await db
+    .select({
+      id: accounts.id,
+      username: accounts.username,
+      displayName: accounts.displayName,
+      playerId: accounts.playerId,
+      defaultDifficulty: accounts.defaultDifficulty,
+      active: accounts.active,
+      createdAt: accounts.createdAt,
+    })
+    .from(accounts)
+    .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader')))
+    .orderBy(asc(accounts.createdAt));
+  const pendingRows = await db
+    .select({
+      attemptId: readingAttempts.id,
+      readerId: readingAttempts.readerId,
+      workId: readingAttempts.workId,
+    })
+    .from(readingAttempts)
+    .innerJoin(works, eq(readingAttempts.workId, works.id))
+    .where(
+      and(
+        eq(works.familyId, parent.familyId),
+        eq(readingAttempts.status, 'completed'),
+        eq(readingAttempts.pricingStatus, 'pending'),
       ),
-    db
-      .select({ id: works.id, wordCount: works.wordCount })
-      .from(works)
-      .where(eq(works.familyId, parent.familyId)),
-  ]);
+    );
+  const familyWorksRows = await db
+    .select({ id: works.id, wordCount: works.wordCount })
+    .from(works)
+    .where(eq(works.familyId, parent.familyId));
 
-  const readers = await Promise.all(
-    readerRows.map(async (r) => {
-      const [wallet, unlocks, policyRows, completedRows] = await Promise.all([
-        computeReaderWallet(db, r.id),
-        db.select().from(roomUnlocks).where(eq(roomUnlocks.readerId, r.id)),
-        db
-          .select({
-            enabled: visitPolicies.enabled,
-            shareFinishedBooks: visitPolicies.shareFinishedBooks,
-          })
-          .from(visitPolicies)
-          .where(eq(visitPolicies.ownerId, r.id))
-          .limit(1),
-        db
-          .select({ workId: readingAttempts.workId })
-          .from(readingAttempts)
-          .where(and(eq(readingAttempts.readerId, r.id), eq(readingAttempts.status, 'completed'))),
-      ]);
+  const readers = [];
+  for (const r of readerRows) {
+    const wallet = await computeReaderWallet(db, r.id);
+    const unlocks = await db.select().from(roomUnlocks).where(eq(roomUnlocks.readerId, r.id));
+    const policyRows = await db
+      .select({
+        enabled: visitPolicies.enabled,
+        shareFinishedBooks: visitPolicies.shareFinishedBooks,
+      })
+      .from(visitPolicies)
+      .where(eq(visitPolicies.ownerId, r.id))
+      .limit(1);
+    const completedRows = await db
+      .select({ workId: readingAttempts.workId })
+      .from(readingAttempts)
+      .where(and(eq(readingAttempts.readerId, r.id), eq(readingAttempts.status, 'completed')));
 
-      const milestones = getMilestoneSummary({
-        lifetimePoints: wallet.lifetimePoints,
-        unlocks: unlocks.map((u) => ({
-          milestoneOrdinal: u.milestoneOrdinal,
-          roomId: (u.roomId as RoomId | null) ?? null,
-        })),
-        thresholds: familyCfg.settings.roomUnlocks.thresholds,
-      });
+    const milestones = getMilestoneSummary({
+      lifetimePoints: wallet.lifetimePoints,
+      unlocks: unlocks.map((u) => ({
+        milestoneOrdinal: u.milestoneOrdinal,
+        roomId: (u.roomId as RoomId | null) ?? null,
+      })),
+      thresholds: familyCfg.settings.roomUnlocks.thresholds,
+    });
 
-      const distinctFinishedWorks = new Set(completedRows.map((c) => c.workId)).size;
-      const pendingCount = pendingRows.filter((p) => p.readerId === r.id).length;
+    const distinctFinishedWorks = new Set(completedRows.map((c) => c.workId)).size;
+    const pendingCount = pendingRows.filter((p) => p.readerId === r.id).length;
 
-      return {
-        id: r.id,
-        username: r.username,
-        displayName: r.displayName,
-        playerId: r.playerId,
-        defaultDifficulty: r.defaultDifficulty,
-        active: r.active,
-        createdAt: r.createdAt.toISOString(),
-        wallet,
-        openRoomsCount: milestones.openRoomsCount,
-        unclaimedKeysCount: milestones.unclaimedKeysCount,
-        distinctFinishedWorks,
-        pendingCount,
-        visitsEnabled: policyRows[0]?.enabled ?? false,
-        shareFinishedBooks: policyRows[0]?.shareFinishedBooks ?? false,
-      };
-    }),
-  );
+    readers.push({
+      id: r.id,
+      username: r.username,
+      displayName: r.displayName,
+      playerId: r.playerId,
+      defaultDifficulty: r.defaultDifficulty,
+      active: r.active,
+      createdAt: r.createdAt.toISOString(),
+      wallet,
+      openRoomsCount: milestones.openRoomsCount,
+      unclaimedKeysCount: milestones.unclaimedKeysCount,
+      distinctFinishedWorks,
+      pendingCount,
+      visitsEnabled: policyRows[0]?.enabled ?? false,
+      shareFinishedBooks: policyRows[0]?.shareFinishedBooks ?? false,
+    });
+  }
 
   return {
     family: {
@@ -507,32 +506,38 @@ export async function updateReaderDifficultyByParent(
 export async function getParentCatalogueQueue(db: DbOrTx, parent: AuthenticatedAccount) {
   assertParent(parent);
 
-  const [familyCfg, familyWorks, familyReaders] = await Promise.all([
-    getFamilySettings(db, parent.familyId),
-    db
-      .select()
-      .from(works)
-      .where(eq(works.familyId, parent.familyId))
-      .orderBy(desc(works.updatedAt)),
-    db
-      .select({ id: accounts.id, displayName: accounts.displayName, defaultDifficulty: accounts.defaultDifficulty })
-      .from(accounts)
-      .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader'))),
-  ]);
+  const familyCfg = await getFamilySettings(db, parent.familyId);
+  const familyWorks = await db
+    .select()
+    .from(works)
+    .where(eq(works.familyId, parent.familyId))
+    .orderBy(desc(works.updatedAt));
+  const familyReaders = await db
+    .select({
+      id: accounts.id,
+      displayName: accounts.displayName,
+      defaultDifficulty: accounts.defaultDifficulty,
+    })
+    .from(accounts)
+    .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader')));
 
   const workIds = familyWorks.map((w) => w.id);
-  const [allEditions, allAttempts, allReaderWorks] =
+  const allEditions =
     workIds.length > 0
-      ? await Promise.all([
-          db.select().from(editions).where(inArray(editions.workId, workIds)),
-          db
-            .select()
-            .from(readingAttempts)
-            .where(inArray(readingAttempts.workId, workIds))
-            .orderBy(asc(readingAttempts.ordinalForWork), asc(readingAttempts.createdAt)),
-          db.select().from(readerWorks).where(inArray(readerWorks.workId, workIds)),
-        ])
-      : [[], [], []];
+      ? await db.select().from(editions).where(inArray(editions.workId, workIds))
+      : [];
+  const allAttempts =
+    workIds.length > 0
+      ? await db
+          .select()
+          .from(readingAttempts)
+          .where(inArray(readingAttempts.workId, workIds))
+          .orderBy(asc(readingAttempts.ordinalForWork), asc(readingAttempts.createdAt))
+      : [];
+  const allReaderWorks =
+    workIds.length > 0
+      ? await db.select().from(readerWorks).where(inArray(readerWorks.workId, workIds))
+      : [];
 
   const readerNameById = new Map(familyReaders.map((r) => [r.id, r.displayName]));
 
@@ -1023,17 +1028,18 @@ export async function previewMergeWorks(
     throw new ServiceError(404, 'BOOK_NOT_FOUND', 'Both books must belong to your family library.');
   }
 
-  const [sourceEditions, attempts, readers] = await Promise.all([
-    db.select().from(editions).where(eq(editions.workId, sourceWork.id)),
-    db
-      .select()
-      .from(readingAttempts)
-      .where(inArray(readingAttempts.workId, [sourceWork.id, targetWork.id])),
-    db
-      .select({ id: accounts.id, displayName: accounts.displayName })
-      .from(accounts)
-      .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader'))),
-  ]);
+  const sourceEditions = await db
+    .select()
+    .from(editions)
+    .where(eq(editions.workId, sourceWork.id));
+  const attempts = await db
+    .select()
+    .from(readingAttempts)
+    .where(inArray(readingAttempts.workId, [sourceWork.id, targetWork.id]));
+  const readers = await db
+    .select({ id: accounts.id, displayName: accounts.displayName })
+    .from(accounts)
+    .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader')));
 
   const readerImpacts = readers
     .map((r) => {
@@ -1102,10 +1108,14 @@ export async function mergeWorks(
     }
 
     // 1. Move non-colliding editions to targetWork
-    const [srcEditions, tgtEditions] = await Promise.all([
-      tx.select().from(editions).where(eq(editions.workId, sourceWork.id)),
-      tx.select().from(editions).where(eq(editions.workId, targetWork.id)),
-    ]);
+    const srcEditions = await tx
+      .select()
+      .from(editions)
+      .where(eq(editions.workId, sourceWork.id));
+    const tgtEditions = await tx
+      .select()
+      .from(editions)
+      .where(eq(editions.workId, targetWork.id));
     const tgtEdKeys = new Set(tgtEditions.map((e) => `${e.provider}:${e.providerId}`));
 
     for (const ed of srcEditions) {
@@ -1281,23 +1291,20 @@ export async function previewFamilyBalanceSettingsUpdate(
     .from(accounts)
     .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader')));
 
-  const readerStates = await Promise.all(
-    readers.map(async (r) => {
-      const [wallet, unlocks] = await Promise.all([
-        computeReaderWallet(db, r.id),
-        db
-          .select({ milestoneOrdinal: roomUnlocks.milestoneOrdinal })
-          .from(roomUnlocks)
-          .where(eq(roomUnlocks.readerId, r.id)),
-      ]);
-      return {
-        readerId: r.id,
-        displayName: r.displayName,
-        lifetimePoints: wallet.lifetimePoints,
-        existingGrantedOrdinals: unlocks.map((u) => u.milestoneOrdinal),
-      };
-    }),
-  );
+  const readerStates = [];
+  for (const r of readers) {
+    const wallet = await computeReaderWallet(db, r.id);
+    const unlocks = await db
+      .select({ milestoneOrdinal: roomUnlocks.milestoneOrdinal })
+      .from(roomUnlocks)
+      .where(eq(roomUnlocks.readerId, r.id));
+    readerStates.push({
+      readerId: r.id,
+      displayName: r.displayName,
+      lifetimePoints: wallet.lifetimePoints,
+      existingGrantedOrdinals: unlocks.map((u) => u.milestoneOrdinal),
+    });
+  }
 
   const impact = computeBalanceChangeImpact(
     currentCfg.settings,
@@ -1364,13 +1371,11 @@ export async function updateFamilyBalanceSettings(
 
     const newlyGrantedByReader: Array<{ readerId: string; ordinals: number[] }> = [];
     for (const r of readers) {
-      const [wallet, unlocks] = await Promise.all([
-        computeReaderWallet(tx, r.id),
-        tx
-          .select({ milestoneOrdinal: roomUnlocks.milestoneOrdinal })
-          .from(roomUnlocks)
-          .where(eq(roomUnlocks.readerId, r.id)),
-      ]);
+      const wallet = await computeReaderWallet(tx, r.id);
+      const unlocks = await tx
+        .select({ milestoneOrdinal: roomUnlocks.milestoneOrdinal })
+        .from(roomUnlocks)
+        .where(eq(roomUnlocks.readerId, r.id));
 
       const grants = computeNewMilestoneGrants({
         lifetimePoints: wallet.lifetimePoints,
@@ -1466,26 +1471,28 @@ export async function exportFamilyReadingData(
 ) {
   assertParent(parent);
 
-  const [familyRows, familyCfg, readerRows, workRows] = await Promise.all([
-    db.select().from(families).where(eq(families.id, parent.familyId)).limit(1),
-    getFamilySettings(db, parent.familyId),
-    db
-      .select({
-        id: accounts.id,
-        displayName: accounts.displayName,
-        playerId: accounts.playerId,
-        defaultDifficulty: accounts.defaultDifficulty,
-        createdAt: accounts.createdAt,
-      })
-      .from(accounts)
-      .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader')))
-      .orderBy(asc(accounts.createdAt)),
-    db
-      .select()
-      .from(works)
-      .where(eq(works.familyId, parent.familyId))
-      .orderBy(asc(works.canonicalTitle)),
-  ]);
+  const familyRows = await db
+    .select()
+    .from(families)
+    .where(eq(families.id, parent.familyId))
+    .limit(1);
+  const familyCfg = await getFamilySettings(db, parent.familyId);
+  const readerRows = await db
+    .select({
+      id: accounts.id,
+      displayName: accounts.displayName,
+      playerId: accounts.playerId,
+      defaultDifficulty: accounts.defaultDifficulty,
+      createdAt: accounts.createdAt,
+    })
+    .from(accounts)
+    .where(and(eq(accounts.familyId, parent.familyId), eq(accounts.role, 'reader')))
+    .orderBy(asc(accounts.createdAt));
+  const workRows = await db
+    .select()
+    .from(works)
+    .where(eq(works.familyId, parent.familyId))
+    .orderBy(asc(works.canonicalTitle));
 
   const workIds = workRows.map((w) => w.id);
   const editionRows =
@@ -1493,72 +1500,71 @@ export async function exportFamilyReadingData(
       ? await db.select().from(editions).where(inArray(editions.workId, workIds))
       : [];
 
-  const readerExports = await Promise.all(
-    readerRows.map(async (r) => {
-      const [wallet, rwRows, attemptRows, unlockRows, treasureRows, contribRows] =
-        await Promise.all([
-          computeReaderWallet(db, r.id),
-          db.select().from(readerWorks).where(eq(readerWorks.readerId, r.id)),
-          db
-            .select()
-            .from(readingAttempts)
-            .where(eq(readingAttempts.readerId, r.id))
-            .orderBy(asc(readingAttempts.createdAt)),
-          db
-            .select()
-            .from(roomUnlocks)
-            .where(eq(roomUnlocks.readerId, r.id))
-            .orderBy(asc(roomUnlocks.milestoneOrdinal)),
-          db.select().from(readerTreasures).where(eq(readerTreasures.readerId, r.id)),
-          db
-            .select()
-            .from(wordCountContributions)
-            .where(eq(wordCountContributions.readerId, r.id)),
-        ]);
+  const readerExports = [];
+  for (const r of readerRows) {
+    const wallet = await computeReaderWallet(db, r.id);
+    const rwRows = await db.select().from(readerWorks).where(eq(readerWorks.readerId, r.id));
+    const attemptRows = await db
+      .select()
+      .from(readingAttempts)
+      .where(eq(readingAttempts.readerId, r.id))
+      .orderBy(asc(readingAttempts.createdAt));
+    const unlockRows = await db
+      .select()
+      .from(roomUnlocks)
+      .where(eq(roomUnlocks.readerId, r.id))
+      .orderBy(asc(roomUnlocks.milestoneOrdinal));
+    const treasureRows = await db
+      .select()
+      .from(readerTreasures)
+      .where(eq(readerTreasures.readerId, r.id));
+    const contribRows = await db
+      .select()
+      .from(wordCountContributions)
+      .where(eq(wordCountContributions.readerId, r.id));
 
-      return {
-        readerId: r.id,
-        displayName: r.displayName,
-        playerId: r.playerId,
-        defaultDifficulty: r.defaultDifficulty,
-        createdAt: r.createdAt.toISOString(),
-        wallet,
-        knownWordsTotal: contribRows.reduce((sum, c) => sum + c.countedWords, 0),
-        books: rwRows.map((rw) => ({
-          workId: rw.workId,
-          status: rw.status,
-          difficulty: rw.difficulty,
-          isFavourite: rw.isFavourite,
-        })),
-        readingHistory: attemptRows.map((a) => ({
-          attemptId: a.id,
-          workId: a.workId,
-          format: a.format,
-          status: a.status,
-          ordinalForWork: a.ordinalForWork,
-          completedAt: a.completedAt?.toISOString() ?? null,
-          pricingStatus: a.pricingStatus,
-          difficultySnapshot: a.difficultySnapshot,
-          wordBandSnapshot: a.wordBandSnapshot,
-          exactWordCountSnapshot: a.exactWordCountSnapshot,
-          pointsAwarded: a.pointsAwarded,
-        })),
-        roomUnlocks: unlockRows.map((u) => ({
-          milestoneOrdinal: u.milestoneOrdinal,
-          thresholdPointsSnapshot: u.thresholdPointsSnapshot,
-          roomId: u.roomId,
-          earnedAt: u.earnedAt.toISOString(),
-          claimedAt: u.claimedAt?.toISOString() ?? null,
-        })),
-        treasures: treasureRows.map((t) => ({
-          treasureId: t.treasureId,
-          earnedAt: t.earnedAt.toISOString(),
-          displayedRoomId: t.displayedRoomId,
-          displayedSlotId: t.displayedSlotId,
-        })),
-      };
-    }),
-  );
+    readerExports.push({
+      readerId: r.id,
+      displayName: r.displayName,
+      playerId: r.playerId,
+      defaultDifficulty: r.defaultDifficulty,
+      createdAt: r.createdAt.toISOString(),
+      wallet,
+      knownWordsTotal: contribRows.reduce((sum, c) => sum + c.countedWords, 0),
+      books: rwRows.map((rw) => ({
+        workId: rw.workId,
+        status: rw.status,
+        difficulty: rw.difficulty,
+        isFavourite: rw.isFavourite,
+      })),
+      readingHistory: attemptRows.map((a) => ({
+        attemptId: a.id,
+        workId: a.workId,
+        format: a.format,
+        status: a.status,
+        ordinalForWork: a.ordinalForWork,
+        completedAt: a.completedAt?.toISOString() ?? null,
+        pricingStatus: a.pricingStatus,
+        difficultySnapshot: a.difficultySnapshot,
+        wordBandSnapshot: a.wordBandSnapshot,
+        exactWordCountSnapshot: a.exactWordCountSnapshot,
+        pointsAwarded: a.pointsAwarded,
+      })),
+      roomUnlocks: unlockRows.map((u) => ({
+        milestoneOrdinal: u.milestoneOrdinal,
+        thresholdPointsSnapshot: u.thresholdPointsSnapshot,
+        roomId: u.roomId,
+        earnedAt: u.earnedAt.toISOString(),
+        claimedAt: u.claimedAt?.toISOString() ?? null,
+      })),
+      treasures: treasureRows.map((t) => ({
+        treasureId: t.treasureId,
+        earnedAt: t.earnedAt.toISOString(),
+        displayedRoomId: t.displayedRoomId,
+        displayedSlotId: t.displayedSlotId,
+      })),
+    });
+  }
 
   return {
     exportedAt: new Date().toISOString(),

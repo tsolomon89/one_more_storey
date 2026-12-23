@@ -322,28 +322,35 @@ export async function getGuestHouseProjection(
   db: DbOrTx,
   grant: ValidatedGuestGrant,
 ): Promise<GuestHouseProjection> {
-  const [unlockRows, layoutRows, treasureRows, completedRows] = await Promise.all([
-    db.select().from(roomUnlocks).where(eq(roomUnlocks.readerId, grant.ownerId)),
-    db.select().from(roomLayouts).where(eq(roomLayouts.readerId, grant.ownerId)),
-    db.select().from(readerTreasures).where(eq(readerTreasures.readerId, grant.ownerId)),
-    db
-      .select({
-        workId: readingAttempts.workId,
-        completedAt: readingAttempts.completedAt,
-        title: works.canonicalTitle,
-        author: works.author,
-        coverUrl: works.coverUrl,
-      })
-      .from(readingAttempts)
-      .innerJoin(works, eq(readingAttempts.workId, works.id))
-      .where(
-        and(
-          eq(readingAttempts.readerId, grant.ownerId),
-          eq(readingAttempts.status, 'completed'),
-        ),
-      )
-      .orderBy(desc(readingAttempts.completedAt)),
-  ]);
+  const unlockRows = await db
+    .select()
+    .from(roomUnlocks)
+    .where(eq(roomUnlocks.readerId, grant.ownerId));
+  const layoutRows = await db
+    .select()
+    .from(roomLayouts)
+    .where(eq(roomLayouts.readerId, grant.ownerId));
+  const treasureRows = await db
+    .select()
+    .from(readerTreasures)
+    .where(eq(readerTreasures.readerId, grant.ownerId));
+  const completedRows = await db
+    .select({
+      workId: readingAttempts.workId,
+      completedAt: readingAttempts.completedAt,
+      title: works.canonicalTitle,
+      author: works.author,
+      coverUrl: works.coverUrl,
+    })
+    .from(readingAttempts)
+    .innerJoin(works, eq(readingAttempts.workId, works.id))
+    .where(
+      and(
+        eq(readingAttempts.readerId, grant.ownerId),
+        eq(readingAttempts.status, 'completed'),
+      ),
+    )
+    .orderBy(desc(readingAttempts.completedAt));
 
   const openRoomIds: RoomId[] = unlockRows
     .filter((u) => u.roomId !== null && isValidRoomId(u.roomId))

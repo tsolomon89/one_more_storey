@@ -126,9 +126,14 @@ npm run parent:create
 
 ---
 
-## 9. Outstanding External Prerequisites (Owner Action)
+## 9. Live Deployment Status & Remaining Owner Actions
 
-- Create Vercel project and deploy over HTTPS with production secrets (`DATABASE_URL`, `DIRECT_DATABASE_URL`, `SESSION_SECRET`, `APP_ORIGIN`, `OMS_COOKIE_SECURE=true`, optional `GOOGLE_BOOKS_API_KEY`).
-- Provision managed Neon PostgreSQL branches (`main` + `preview`), run `npm run db:migrate` and `npm run parent:create`, and verify against live PostgreSQL (or Docker Postgres 16 locally once Docker Desktop is started).
-- Smoke-test live Open Library / Google Books discovery in the deployed environment.
-- Perform physical-device iPhone Safari & Home Screen standalone installation check over HTTPS.
+- **Completed (2026-12-23):**
+  - Vercel project `timothy-solomons-projects/one-more-storey` linked to `tsolomon89/one_more_storey` (`main`) and deployed live at **`https://one-more-storey.vercel.app`** (`iad1`).
+  - Dedicated Neon PostgreSQL database **`one-more-storey-db`** (`iad1`) provisioned, connected across `Production`, `Preview`, and `Development`, and migrated (`0001_initial.sql`, 20/20 tables verified).
+  - Server-only secrets (`SESSION_SECRET`, `OMS_COOKIE_SECURE`, `OPENLIBRARY_USER_AGENT`, `APP_ORIGIN`) configured on Vercel with zero test/capture flags.
+  - Full 15/15 live Playwright E2E suite (`scripts/e2e-live.mjs`) verified over HTTPS against live Neon (including live Open Library search) and torn down cleanly (`families=0, accounts=0, _oms_migrations=1`).
+- **Remaining Owner Actions:**
+  - Run `npm run parent:create` against Production Neon (`DATABASE_URL_UNPOOLED` / `DIRECT_DATABASE_URL`) to provision the real family parent account, then create reader logins at `https://one-more-storey.vercel.app/parent/readers`.
+  - Optionally add `GOOGLE_BOOKS_API_KEY` on Vercel if Google Books discovery is desired alongside Open Library.
+  - Perform physical-device iPhone Safari & Home Screen standalone installation check on `https://one-more-storey.vercel.app`.

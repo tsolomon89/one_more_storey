@@ -66,11 +66,12 @@ export async function unlockRoom(
           throw new ServiceError(404, 'READER_NOT_FOUND', 'Reader not found.');
         }
 
-        const [familyCfg, wallet, unlocks] = await Promise.all([
-          getFamilySettings(tx, reader.familyId),
-          computeReaderWallet(tx, readerId),
-          tx.select().from(roomUnlocks).where(eq(roomUnlocks.readerId, readerId)),
-        ]);
+        const familyCfg = await getFamilySettings(tx, reader.familyId);
+        const wallet = await computeReaderWallet(tx, readerId);
+        const unlocks = await tx
+          .select()
+          .from(roomUnlocks)
+          .where(eq(roomUnlocks.readerId, readerId));
 
         const decision = validateRoomClaim({
           roomId: targetRoomId,

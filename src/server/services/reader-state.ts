@@ -111,32 +111,32 @@ export async function computeReaderWallet(db: DbOrTx, readerId: string) {
  * Loads all data needed for treasure evaluation and returns the full TreasureEvaluationResult.
  */
 export async function computeReaderTreasuresEvaluation(db: DbOrTx, readerId: string) {
-  const [completedRows, contribRows, earnedRows] = await Promise.all([
-    db
-      .select({
-        attemptId: readingAttempts.id,
-        workId: readingAttempts.workId,
-        authorKey: works.authorKey,
-        authorName: works.author,
-        seriesKey: works.seriesKey,
-        seriesName: works.seriesName,
-        seriesTotalVolumes: works.seriesTotalVolumes,
-      })
-      .from(readingAttempts)
-      .innerJoin(works, eq(readingAttempts.workId, works.id))
-      .where(and(eq(readingAttempts.readerId, readerId), eq(readingAttempts.status, 'completed'))),
-    db
-      .select({
-        attemptId: wordCountContributions.attemptId,
-        countedWords: wordCountContributions.countedWords,
-      })
-      .from(wordCountContributions)
-      .where(eq(wordCountContributions.readerId, readerId)),
-    db
-      .select()
-      .from(readerTreasures)
-      .where(eq(readerTreasures.readerId, readerId)),
-  ]);
+  const completedRows = await db
+    .select({
+      attemptId: readingAttempts.id,
+      workId: readingAttempts.workId,
+      authorKey: works.authorKey,
+      authorName: works.author,
+      seriesKey: works.seriesKey,
+      seriesName: works.seriesName,
+      seriesTotalVolumes: works.seriesTotalVolumes,
+    })
+    .from(readingAttempts)
+    .innerJoin(works, eq(readingAttempts.workId, works.id))
+    .where(and(eq(readingAttempts.readerId, readerId), eq(readingAttempts.status, 'completed')));
+
+  const contribRows = await db
+    .select({
+      attemptId: wordCountContributions.attemptId,
+      countedWords: wordCountContributions.countedWords,
+    })
+    .from(wordCountContributions)
+    .where(eq(wordCountContributions.readerId, readerId));
+
+  const earnedRows = await db
+    .select()
+    .from(readerTreasures)
+    .where(eq(readerTreasures.readerId, readerId));
 
   const contribMap = new Map<string, number>();
   for (const c of contribRows) {
@@ -274,25 +274,25 @@ export async function getReaderHouseState(db: DbOrTx, readerId: string) {
     throw new ServiceError(404, 'READER_NOT_FOUND', 'Reader account not found.');
   }
 
-  const [familyCfg, wallet, unlockRows, layoutRows, ownedRows, treasureData, shelfData, policyRows] =
-    await Promise.all([
-      getFamilySettings(db, account.familyId),
-      computeReaderWallet(db, readerId),
-      db.select().from(roomUnlocks).where(eq(roomUnlocks.readerId, readerId)),
-      db.select().from(roomLayouts).where(eq(roomLayouts.readerId, readerId)),
-      db.select({ itemId: ownedItems.itemId }).from(ownedItems).where(eq(ownedItems.readerId, readerId)),
-      computeReaderTreasuresEvaluation(db, readerId),
-      getRecentFinishedShelfSpines(db, readerId, 8),
-      db
-        .select({
-          enabled: visitPolicies.enabled,
-          shareFinishedBooks: visitPolicies.shareFinishedBooks,
-          accessVersion: visitPolicies.accessVersion,
-        })
-        .from(visitPolicies)
-        .where(eq(visitPolicies.ownerId, readerId))
-        .limit(1),
-    ]);
+  const familyCfg = await getFamilySettings(db, account.familyId);
+  const wallet = await computeReaderWallet(db, readerId);
+  const unlockRows = await db.select().from(roomUnlocks).where(eq(roomUnlocks.readerId, readerId));
+  const layoutRows = await db.select().from(roomLayouts).where(eq(roomLayouts.readerId, readerId));
+  const ownedRows = await db
+    .select({ itemId: ownedItems.itemId })
+    .from(ownedItems)
+    .where(eq(ownedItems.readerId, readerId));
+  const treasureData = await computeReaderTreasuresEvaluation(db, readerId);
+  const shelfData = await getRecentFinishedShelfSpines(db, readerId, 8);
+  const policyRows = await db
+    .select({
+      enabled: visitPolicies.enabled,
+      shareFinishedBooks: visitPolicies.shareFinishedBooks,
+      accessVersion: visitPolicies.accessVersion,
+    })
+    .from(visitPolicies)
+    .where(eq(visitPolicies.ownerId, readerId))
+    .limit(1);
 
   const milestones = getMilestoneSummary({
     lifetimePoints: wallet.lifetimePoints,

@@ -210,12 +210,24 @@ async function openClient() {
   if (rawUrl.startsWith("postgres://") || rawUrl.startsWith("postgresql://")) {
     const pg = await import("pg");
     const Pool = pg.default?.Pool ?? pg.Pool;
+    let connectionString = rawUrl;
+    try {
+      const parsed = new URL(rawUrl);
+      const sslmode = parsed.searchParams.get("sslmode")?.toLowerCase();
+      if (sslmode === "require" || sslmode === "prefer" || sslmode === "verify-ca") {
+        parsed.searchParams.set("sslmode", "verify-full");
+        connectionString = parsed.toString();
+      }
+    } catch {
+      // Keep original URL if non-standard
+    }
     const useSsl =
-      rawUrl.includes("sslmode=require") ||
-      rawUrl.includes("neon.tech") ||
-      rawUrl.includes("vercel-storage");
+      connectionString.includes("sslmode=verify-full") ||
+      connectionString.includes("sslmode=require") ||
+      connectionString.includes("neon.tech") ||
+      connectionString.includes("vercel-storage");
     const pool = new Pool({
-      connectionString: rawUrl,
+      connectionString,
       ...(useSsl ? { ssl: { rejectUnauthorized: true } } : {}),
     });
     const client = await pool.connect();

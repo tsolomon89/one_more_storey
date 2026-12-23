@@ -81,8 +81,32 @@ Verified end-to-end in `src/tests/e2e/01-vertical-slice.spec.ts` across `chromiu
 - **Playwright WebKit (Phone 390×844 emulation on Windows):** **4 / 4 PASSED** (`webkit-phone` 4/4), zero uncaught page errors.
 
 ### External Checks Not Executable on Local Windows Host (Honest Scope Boundary)
-1. **Physical iPhone Safari & iOS "Add to Home Screen" standalone PWA install:** WebKit desktop emulation verified responsive layout, manifest (`200`), Apple touch icon (`200`), and full E2E flows, but physical iOS Safari safe-area insets and standalone Home Screen installation must be checked on a real iPhone over HTTPS.
-2. **Hosted Production Neon PostgreSQL & Vercel Deployment:** All database migrations, transactions, concurrency locks, and `npm start` production server checks passed locally on file-backed PGlite (Docker Desktop is stopped locally). Running `npm run db:migrate`, `npm run parent:create`, and live HTTPS smoke checks against the hosted Neon Postgres database and Vercel deployment remains a deployment-time step.
+1. **Physical iPhone Safari & iOS "Add to Home Screen" standalone PWA install:** WebKit desktop emulation verified responsive layout, manifest (`200`), Apple touch icon (`200`), and full E2E flows (both locally and live against `https://one-more-storey.vercel.app`), while physical iOS Safari safe-area insets and standalone Home Screen installation require a physical iPhone over HTTPS.
+
+---
+
+## 7. Live Vercel Production + Neon PostgreSQL E2E Verification Log — PASSED (Exit 0)
+
+Executed via `node .\scripts\e2e-live.mjs` directly against live HTTPS production **`https://one-more-storey.vercel.app`** (`dpl_H8RqHnziJn4VyGy6XeG3Xh5pFx1S`, commit `a483ae1`, dedicated Neon PostgreSQL database `one-more-storey-db`):
+
+| # | Live Production Check | Browser / Transport | Result |
+| --- | --- | --- | --- |
+| 1 | Neon pre-flight check | `pg` SSL (`verify-full`) | **PASS** (`_oms_migrations=1`, `families=0`) |
+| 2 | Parent bootstrap & duplicate guard (`npm run parent:create`) | Live Neon Postgres | **PASS** (1st succeeded, 2nd rejected nonzero) |
+| 3 | HTTPS boundaries, headers, CSRF, Secure cookies & PWA | HTTPS `fetch` | **PASS** (`health` 200, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `capture` 404, unauth 401, CSRF 403, `HttpOnly; Secure; SameSite=Lax`, manifest & 3 PNG icons 200) |
+| 4 | Unauthenticated browser deep-links (`/house`, `/parent`) | Chromium Phone 390×844 | **PASS** (redirected to `/login`) |
+| 5 | Parent Console reader provisioning (`Maya` & `Sam`) | Chromium Laptop 1440×960 | **PASS** (persisted on Neon) |
+| 6 | First-login Living Room & free starter swap (`detail-wall-stars`) | Chromium Phone 390×844 | **PASS** (`"Use"` 0 pts, persisted across reload) |
+| 7 | Live Open Library HTTPS catalogue search (`"The Gruffalo"`) | Chromium Phone 390×844 | **PASS** (12 real hits returned over live HTTPS) |
+| 8 | Cross-session progress (`60%`), `100% = 0 pts`, cancel path & confirmed `+40` finish | Chromium Phone + Laptop | **PASS** (`60%` persisted cross-session on Neon, `+40` pts + Golden Bookmark + 1 room key) |
+| 9 | Golden Bookmark treasure display (free) | Chromium Laptop 1440×960 | **PASS** (mounted on Living Room shelf) |
+| 10 | Decorate preview, cancel & Meadow rug purchase (`25 pts`) | Chromium Laptop 1440×960 | **PASS** (`15 available / 40 lifetime` persisted across reload) |
+| 11 | Non-sequential Observatory unlock (Storey 5 centre) | Chromium Laptop 1440×960 | **PASS** (`Living Room` + `Observatory` open; 13 locked; persisted) |
+| 12 | Kindle reread half-reward & single-spine history | Chromium Phone 390×844 | **PASS** (`+20 pts -> 35 avail / 60 life`, `Read 2 times`, 2 dated entries, no duplicate bookmark) |
+| 13 | Reader B isolation, Visits privacy, cover opt-in & immediate revocation | Chromium Phone 390×844 | **PASS** (identical 401s across unknown ID / closed / wrong secret, redacted DTO, cover sharing on/off, instant `Visit ended` revocation) |
+| 14 | Unknown-length pending finish, parent queue backfill (idempotent), balance preview & secret-free JSON export | Chromium Phone + Laptop | **PASS** (settled `+40` once `-> 75 avail / 100 life`, zero hashes/secrets in export) |
+| 15 | WebKit Phone live HTTPS core flow | WebKit Phone 390×844 | **PASS** (House, Observatory, Living Room & Finished shelf clean, 0 runtime/5xx errors) |
+| 16 | Mandatory clean teardown on live Neon + `.env.live-e2e.local` removal | `pg` SSL + HTTPS | **PASS** (`families=0, accounts=0, sessions=0, works=0, _oms_migrations=1`; `.env.live-e2e.local` deleted; post-teardown `/api/health -> 200`, `/login -> 200`) |
 
 ---
 

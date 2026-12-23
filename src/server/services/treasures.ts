@@ -19,10 +19,11 @@ import { computeReaderTreasuresEvaluation } from './reader-state';
  * display placement, and compatible unlocked rooms.
  */
 export async function getReaderTreasuresView(db: DbOrTx, readerId: string) {
-  const [{ evaluation, earnedRows }, unlockRows] = await Promise.all([
-    computeReaderTreasuresEvaluation(db, readerId),
-    db.select().from(roomUnlocks).where(eq(roomUnlocks.readerId, readerId)),
-  ]);
+  const { evaluation, earnedRows } = await computeReaderTreasuresEvaluation(db, readerId);
+  const unlockRows = await db
+    .select()
+    .from(roomUnlocks)
+    .where(eq(roomUnlocks.readerId, readerId));
 
   const earnedById = new Map(earnedRows.map((r) => [r.treasureId, r]));
   const openRoomSet = new Set<RoomId>(

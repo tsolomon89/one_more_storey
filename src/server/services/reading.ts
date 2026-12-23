@@ -65,37 +65,35 @@ export async function startReadingAttempt(
       .limit(1);
     if (!work) throw new ServiceError(404, 'BOOK_NOT_FOUND', 'Book not found.');
 
-    const [familyCfg, existingActiveRows, completedRows, rwRows, editionRows] = await Promise.all([
-      getFamilySettings(tx, reader.familyId),
-      tx
-        .select()
-        .from(readingAttempts)
-        .where(
-          and(
-            eq(readingAttempts.readerId, readerId),
-            eq(readingAttempts.workId, input.workId),
-            eq(readingAttempts.status, 'active'),
-          ),
-        )
-        .limit(1),
-      tx
-        .select()
-        .from(readingAttempts)
-        .where(
-          and(
-            eq(readingAttempts.readerId, readerId),
-            eq(readingAttempts.workId, input.workId),
-            eq(readingAttempts.status, 'completed'),
-          ),
-        )
-        .orderBy(asc(readingAttempts.ordinalForWork)),
-      tx
-        .select()
-        .from(readerWorks)
-        .where(and(eq(readerWorks.readerId, readerId), eq(readerWorks.workId, input.workId)))
-        .limit(1),
-      tx.select().from(editions).where(eq(editions.workId, input.workId)),
-    ]);
+    const familyCfg = await getFamilySettings(tx, reader.familyId);
+    const existingActiveRows = await tx
+      .select()
+      .from(readingAttempts)
+      .where(
+        and(
+          eq(readingAttempts.readerId, readerId),
+          eq(readingAttempts.workId, input.workId),
+          eq(readingAttempts.status, 'active'),
+        ),
+      )
+      .limit(1);
+    const completedRows = await tx
+      .select()
+      .from(readingAttempts)
+      .where(
+        and(
+          eq(readingAttempts.readerId, readerId),
+          eq(readingAttempts.workId, input.workId),
+          eq(readingAttempts.status, 'completed'),
+        ),
+      )
+      .orderBy(asc(readingAttempts.ordinalForWork));
+    const rwRows = await tx
+      .select()
+      .from(readerWorks)
+      .where(and(eq(readerWorks.readerId, readerId), eq(readerWorks.workId, input.workId)))
+      .limit(1);
+    const editionRows = await tx.select().from(editions).where(eq(editions.workId, input.workId));
 
     const rw = rwRows[0] ?? null;
     const difficulty = (rw?.difficulty ?? reader.defaultDifficulty) as Difficulty;
@@ -481,25 +479,23 @@ export async function confirmFinishReading(
           );
         }
 
-        const [familyCfg, rwRows, priorCompleted] = await Promise.all([
-          getFamilySettings(tx, reader.familyId),
-          tx
-            .select()
-            .from(readerWorks)
-            .where(and(eq(readerWorks.readerId, readerId), eq(readerWorks.workId, input.workId)))
-            .limit(1),
-          tx
-            .select()
-            .from(readingAttempts)
-            .where(
-              and(
-                eq(readingAttempts.readerId, readerId),
-                eq(readingAttempts.workId, input.workId),
-                eq(readingAttempts.status, 'completed'),
-              ),
-            )
-            .orderBy(asc(readingAttempts.ordinalForWork)),
-        ]);
+        const familyCfg = await getFamilySettings(tx, reader.familyId);
+        const rwRows = await tx
+          .select()
+          .from(readerWorks)
+          .where(and(eq(readerWorks.readerId, readerId), eq(readerWorks.workId, input.workId)))
+          .limit(1);
+        const priorCompleted = await tx
+          .select()
+          .from(readingAttempts)
+          .where(
+            and(
+              eq(readingAttempts.readerId, readerId),
+              eq(readingAttempts.workId, input.workId),
+              eq(readingAttempts.status, 'completed'),
+            ),
+          )
+          .orderBy(asc(readingAttempts.ordinalForWork));
 
         const rw = rwRows[0] ?? null;
         const difficulty = (rw?.difficulty ?? reader.defaultDifficulty) as Difficulty;
