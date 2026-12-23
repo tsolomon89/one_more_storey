@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   },
   outputFileTracingExcludes: {
     "*": [
+      "./node_modules/@electric-sql/pglite/**",
       "./docs/sprints/**",
       "./docs/qa/**",
       "./artifacts/**",

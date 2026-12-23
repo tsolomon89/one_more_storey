@@ -1,12 +1,11 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { PGlite } from "@electric-sql/pglite";
 import { sql } from "drizzle-orm";
 import {
   drizzle as drizzleNodePg,
   type NodePgDatabase,
 } from "drizzle-orm/node-postgres";
-import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 import { Pool } from "pg";
 import { schema } from "./schema";
 
@@ -32,7 +31,12 @@ export function resolveDatabaseUrl(explicitUrl?: string): {
   driver: DbDriverKind;
   pgliteDir?: string;
 } {
-  const raw = (explicitUrl ?? process.env.DATABASE_URL ?? "").trim();
+  const raw = (
+    explicitUrl ??
+    process.env.DATABASE_URL ??
+    process.env.POSTGRES_URL ??
+    ""
+  ).trim();
   const isProd = process.env.NODE_ENV === "production";
   const allowPgliteInProd = process.env.OMS_ALLOW_PGLITE_IN_PROD === "1";
 
@@ -112,8 +116,19 @@ export function createDbConnection(explicitUrl?: string): DbConnectionHandle {
   if (resolved.pgliteDir) {
     fs.mkdirSync(path.dirname(resolved.pgliteDir), { recursive: true });
   }
+  const lazyRequire = createRequire(import.meta.url);
+  const { PGlite } = lazyRequire("@electric-sql/pglite") as {
+    PGlite: new (dataDir?: string) => {
+      waitReady: Promise<void>;
+      exec: (sqlText: string) => Promise<unknown>;
+      close: () => Promise<void>;
+    };
+  };
+  const { drizzle: drizzlePglite } = lazyRequire("drizzle-orm/pglite") as {
+    drizzle: (client: unknown, opts: { schema: typeof schema }) => unknown;
+  };
   const client = resolved.pgliteDir ? new PGlite(resolved.pgliteDir) : new PGlite();
-  const db = drizzlePglite(client, { schema }) as unknown as AppDatabase;
+  const db = drizzlePglite(client, { schema }) as AppDatabase;
   return {
     db,
     driver: "pglite",
