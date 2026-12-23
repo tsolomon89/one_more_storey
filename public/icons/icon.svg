@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <defs>
+    <linearGradient id="icon-oak-h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7DAA1"/>
+      <stop offset="30%" stop-color="#E7B770"/>
+      <stop offset="70%" stop-color="#CC8E44"/>
+      <stop offset="100%" stop-color="#6F4017"/>
+    </linearGradient>
+    <radialGradient id="icon-brass-disc" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFF7C2"/>
+      <stop offset="45%" stop-color="#F9DC6D"/>
+      <stop offset="82%" stop-color="#E0AA35"/>
+      <stop offset="100%" stop-color="#B37B1C"/>
+    </radialGradient>
+    <radialGradient id="icon-bg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#5D64A6"/>
+      <stop offset="100%" stop-color="#292D5C"/>
+    </radialGradient>
+    <linearGradient id="icon-house" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7DAA1"/>
+      <stop offset="100%" stop-color="#CC8E44"/>
+    </linearGradient>
+    <radialGradient id="icon-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFBD6"/>
+      <stop offset="100%" stop-color="#F6C84C"/>
+    </radialGradient>
+  </defs>
+  <g id="icon-badge">
+    <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#icon-bg)" stroke="#CC8E44" stroke-width="5"/>
+    <rect x="10" y="10" width="108" height="108" rx="24" fill="none" stroke="#361F15" stroke-width="2"/>
+    <path d="M 26 22 Q 27 27 32 28 Q 27 29 26 34 Q 25 29 20 28 Q 25 27 26 22 Z" fill="#FFF7C2" stroke="#DFAC38" stroke-width="1"/>
+    <path d="M 102 24.5 Q 103 29 107.5 30 Q 103 31 102 35.5 Q 101 31 96.5 30 Q 101 29 102 24.5 Z" fill="#FFF7C2" stroke="#DFAC38" stroke-width="1"/>
+  </g>
+  <g id="icon-house-silhouette">
+    <rect x="82" y="34" width="12" height="24" rx="2" fill="#C4684B" stroke="#361F15" stroke-width="2"/>
+    <path d="M 28 60 L 64 32 L 100 60 L 100 104 L 28 104 Z" fill="url(#icon-house)" stroke="#361F15" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 18 64 L 64 26 L 110 64 L 102 70 L 64 38 L 26 70 Z" fill="#525C82" stroke="#361F15" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 52 68 L 52 58 C 52 50 76 50 76 58 L 76 68 Z" fill="url(#icon-glow)" stroke="#361F15" stroke-width="2"/>
+    <line x1="64" y1="52" x2="64" y2="68" stroke="#A36627" stroke-width="1.8"/>
+    <rect x="35" y="76" width="16" height="16" rx="2" fill="url(#icon-glow)" stroke="#361F15" stroke-width="1.8"/>
+    <rect x="77" y="76" width="16" height="16" rx="2" fill="url(#icon-glow)" stroke="#361F15" stroke-width="1.8"/>
+    <path d="M 56 104 L 56 82 C 56 75 72 75 72 82 L 72 104 Z" fill="#385A34" stroke="#361F15" stroke-width="2"/>
+    <circle cx="68" cy="92" r="2" fill="#F9DC6D"/>
+    <polygon points="64,12 66.6,18.4 73.5,18.9 68.2,23.4 69.9,30.1 64,26.4 58.1,30.1 59.8,23.4 54.5,18.9 61.4,18.4" fill="url(#icon-brass-disc)" stroke="#4B3022" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+</svg>

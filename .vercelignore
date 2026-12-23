@@ -1,0 +1,19 @@
+# Exclude sprint design inputs, captures, tests and local data from Vercel deployments
+docs/sprints/
+docs/qa/
+artifacts/
+.data/
+src/tests/
+playwright-report/
+test-results/
+coverage/
+docker-compose.yml
+playwright.config.ts
+vitest.config.ts
+scripts/art-check.mjs
+scripts/art-export.mjs
+scripts/art-capture.mjs
+scripts/verify.mjs
+.env
+.env.*
+!.env.example

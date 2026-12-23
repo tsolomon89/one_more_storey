@@ -1,0 +1,890 @@
+{
+  "viewports": {
+    "phone": [
+      390,
+      844
+    ],
+    "laptop": [
+      1440,
+      960
+    ],
+    "strip": [
+      1500,
+      300
+    ]
+  },
+  "usage": "PNG filenames are <id>--<render>.png. Phone and laptop dimensions are CSS viewports. Crop to the scene for a room look. Capture screen targets in full.",
+  "targets": [
+    {
+      "id": "house-complete",
+      "kind": "house",
+      "ref": "design/House/One-More-Storey.png",
+      "region": "full",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "House artwork only. Five storeys, all 15 rooms in the correct positions, skyline, base and title.",
+      "page": 1
+    },
+    {
+      "id": "house-new",
+      "kind": "house",
+      "ref": "design/House/One-More-Storey.png",
+      "region": "full",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "New reader. Only Living Room accessible, all others locked. Compare geometry, not the locked contents.",
+      "page": 1
+    },
+    {
+      "id": "living-room-a",
+      "kind": "room",
+      "ref": "design/Rooms/01-Living-Room.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Strawberry Sunday · Keep the arched window, shelf opening and seat baseline fixed. Include berry and star wallpaper, matching wall art and brass reading light. The pictured shelf is a live reading record.",
+      "page": 2
+    },
+    {
+      "id": "living-room-b",
+      "kind": "room",
+      "ref": "design/Rooms/01-Living-Room.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Moonbeam Velvet · Keep the arched window, shelf opening and seat baseline fixed. Include berry and star wallpaper, matching wall art and brass reading light. The pictured shelf is a live reading record.",
+      "page": 2
+    },
+    {
+      "id": "living-room-items",
+      "kind": "items",
+      "ref": "design/Rooms/01-Living-Room.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Strawberry wing chair, Blueberry star chair, Toadstool lamp, Crescent lamp, Meadow rug, Stardust rug.",
+      "page": 2
+    },
+    {
+      "id": "enchanted-library-a",
+      "kind": "room",
+      "ref": "design/Rooms/02-Enchanted-Library.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Golden Pages · Protect the circular oak arch. Layer hovering books, shelf contents, light pools, ivy, rug and motes independently. The loose illustrated covers can open on the lectern.",
+      "page": 3
+    },
+    {
+      "id": "enchanted-library-b",
+      "kind": "room",
+      "ref": "design/Rooms/02-Enchanted-Library.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Firefly Hollow · Protect the circular oak arch. Layer hovering books, shelf contents, light pools, ivy, rug and motes independently. The loose illustrated covers can open on the lectern.",
+      "page": 3
+    },
+    {
+      "id": "enchanted-library-items",
+      "kind": "items",
+      "ref": "design/Rooms/02-Enchanted-Library.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Mahogany star lectern, Tree root lectern, Brass lantern, Firefly jar, Celestial spellbook, Leaf-bound tome.",
+      "page": 3
+    },
+    {
+      "id": "reading-room-a",
+      "kind": "room",
+      "ref": "design/Rooms/03-Reading-Room.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Orchard Window · Keep the arched window and glazing visible. Allow switched bench upholstery, sleeping cat, vines, mat, cushion and side accessories.",
+      "page": 4
+    },
+    {
+      "id": "reading-room-b",
+      "kind": "room",
+      "ref": "design/Rooms/03-Reading-Room.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Wildflower Window · Keep the arched window and glazing visible. Allow switched bench upholstery, sleeping cat, vines, mat, cushion and side accessories.",
+      "page": 4
+    },
+    {
+      "id": "reading-room-items",
+      "kind": "items",
+      "ref": "design/Rooms/03-Reading-Room.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Sage window chest, Plum window chest, Pear cushion, Wildflower cushion, Book basket, Daisy pitcher.",
+      "page": 4
+    },
+    {
+      "id": "bedroom-a",
+      "kind": "room",
+      "ref": "design/Rooms/04-Bedroom.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Rose Quilt · Layer the selected quilt on the selected frame. Include curtains, side tables, picture and rug. Never double-render bedding.",
+      "page": 5
+    },
+    {
+      "id": "bedroom-b",
+      "kind": "room",
+      "ref": "design/Rooms/04-Bedroom.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Bluebell Cottage · Layer the selected quilt on the selected frame. Include curtains, side tables, picture and rug. Never double-render bedding.",
+      "page": 5
+    },
+    {
+      "id": "bedroom-items",
+      "kind": "items",
+      "ref": "design/Rooms/04-Bedroom.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Brass bed, Blue spindle bed, Pleated lamp, Bluebell lamp, Rose quilt, Blue striped quilt.",
+      "page": 5
+    },
+    {
+      "id": "cloud-bedroom-a",
+      "kind": "room",
+      "ref": "design/Rooms/05-Cloud-Bedroom.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Moon Milk · Align soft clouds with the same floor. Match canopy, curtains and ceiling support across both sky palettes. Separate the glow from the mobile.",
+      "page": 6
+    },
+    {
+      "id": "cloud-bedroom-b",
+      "kind": "room",
+      "ref": "design/Rooms/05-Cloud-Bedroom.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Peach Sunrise · Align soft clouds with the same floor. Match canopy, curtains and ceiling support across both sky palettes. Separate the glow from the mobile.",
+      "page": 6
+    },
+    {
+      "id": "cloud-bedroom-items",
+      "kind": "items",
+      "ref": "design/Rooms/05-Cloud-Bedroom.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Lilac cloud bed, Peach shell cloud bed, Moon mobile, Sun mobile, Star pillow, Rainbow pillow.",
+      "page": 6
+    },
+    {
+      "id": "dream-bedroom-a",
+      "kind": "room",
+      "ref": "design/Rooms/06-Dream-Bedroom.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Treehouse Hideaway · Build both lofts as silhouettes with integrated slide bounds. Preserve floor space for the mat. Include shelf books, windows, bunting and trim.",
+      "page": 7
+    },
+    {
+      "id": "dream-bedroom-b",
+      "kind": "room",
+      "ref": "design/Rooms/06-Dream-Bedroom.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Sail Loft · Build both lofts as silhouettes with integrated slide bounds. Preserve floor space for the mat. Include shelf books, windows, bunting and trim.",
+      "page": 7
+    },
+    {
+      "id": "dream-bedroom-items",
+      "kind": "items",
+      "ref": "design/Rooms/06-Dream-Bedroom.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Treehouse with slide, Sailboat with slide, Star light, Lighthouse light, Coral braid, Wave rug.",
+      "page": 7
+    },
+    {
+      "id": "kitchen-a",
+      "kind": "room",
+      "ref": "design/Rooms/07-Kitchen.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Lemon Drizzle · Keep the hob and island tops aligned. Include tile, cabinetry, window, pans, island, tea towel and compatible independent countertop decor.",
+      "page": 8
+    },
+    {
+      "id": "kitchen-b",
+      "kind": "room",
+      "ref": "design/Rooms/07-Kitchen.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Cherry Pie · Keep the hob and island tops aligned. Include tile, cabinetry, window, pans, island, tea towel and compatible independent countertop decor.",
+      "page": 8
+    },
+    {
+      "id": "kitchen-items",
+      "kind": "items",
+      "ref": "design/Rooms/07-Kitchen.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Cream range, Cherry range, Copper kettle, Cherry teapot, Lemon bowl, Lattice pie.",
+      "page": 8
+    },
+    {
+      "id": "potion-kitchen-a",
+      "kind": "room",
+      "ref": "design/Rooms/08-Potion-Kitchen.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Moonwater · Keep a fixed shelf and stone opening. Tint steam and crystals to suit each vessel. Bottles, overhead pendant, vessel, steam and glow need distinct layers.",
+      "page": 9
+    },
+    {
+      "id": "potion-kitchen-b",
+      "kind": "room",
+      "ref": "design/Rooms/08-Potion-Kitchen.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Sunbeam Cordials · Keep a fixed shelf and stone opening. Tint steam and crystals to suit each vessel. Bottles, overhead pendant, vessel, steam and glow need distinct layers.",
+      "page": 9
+    },
+    {
+      "id": "potion-kitchen-items",
+      "kind": "items",
+      "ref": "design/Rooms/08-Potion-Kitchen.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Midnight cauldron, Copper sun cauldron, Green crystal flask, Amber flask, Star pendant, Bee lantern.",
+      "page": 9
+    },
+    {
+      "id": "art-studio-a",
+      "kind": "room",
+      "ref": "design/Rooms/09-Art-Studio.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Sunny Landscapes · Reserve the whole easel or press footprint. Include hanging artwork, window and pot ledge. A palette can rest on a low support if the easel has no table.",
+      "page": 10
+    },
+    {
+      "id": "art-studio-b",
+      "kind": "room",
+      "ref": "design/Rooms/09-Art-Studio.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Printmaker · Reserve the whole easel or press footprint. Include hanging artwork, window and pot ledge. A palette can rest on a low support if the easel has no table.",
+      "page": 10
+    },
+    {
+      "id": "art-studio-items",
+      "kind": "items",
+      "ref": "design/Rooms/09-Art-Studio.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Landscape easel, Printing press table, Oval palette, Roller and tray, Sunflower jug, Brush pot.",
+      "page": 10
+    },
+    {
+      "id": "playroom-a",
+      "kind": "room",
+      "ref": "design/Rooms/10-Playroom.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Toybox · Keep wood-panel walls and pennants. Allow different rug, toys, curtain and stage details without blocking selectable pieces.",
+      "page": 11
+    },
+    {
+      "id": "playroom-b",
+      "kind": "room",
+      "ref": "design/Rooms/10-Playroom.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Puppet Show · Keep wood-panel walls and pennants. Allow different rug, toys, curtain and stage details without blocking selectable pieces.",
+      "page": 11
+    },
+    {
+      "id": "playroom-items",
+      "kind": "items",
+      "ref": "design/Rooms/10-Playroom.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Rocking horse, Puppet stage, Wooden train, Striped drum, Teddy bear, Fox puppet.",
+      "page": 11
+    },
+    {
+      "id": "secret-garden-a",
+      "kind": "room",
+      "ref": "design/Rooms/11-Secret-Garden.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Hidden Door · Keep path, door, foliage arch and pool distinct. Use fitted ground surfaces in place of indoor rugs. Anchor light around the frame rather than in front of the door.",
+      "page": 12
+    },
+    {
+      "id": "secret-garden-b",
+      "kind": "room",
+      "ref": "design/Rooms/11-Secret-Garden.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Waterlily Wishes · Keep path, door, foliage arch and pool distinct. Use fitted ground surfaces in place of indoor rugs. Anchor light around the frame rather than in front of the door.",
+      "page": 12
+    },
+    {
+      "id": "secret-garden-items",
+      "kind": "items",
+      "ref": "design/Rooms/11-Secret-Garden.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Ivy garden door, Wisteria door, Bird bath, Lily fountain, Watering can, Garden lantern.",
+      "page": 12
+    },
+    {
+      "id": "music-room-a",
+      "kind": "room",
+      "ref": "design/Rooms/12-Music-Room.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Velvet Recital · Reserve enough space for the grand piano with lid up. Include curtain, wall pattern, rug and stool. Check seating for both keyboard heights.",
+      "page": 13
+    },
+    {
+      "id": "music-room-b",
+      "kind": "room",
+      "ref": "design/Rooms/12-Music-Room.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Record Club · Reserve enough space for the grand piano with lid up. Include curtain, wall pattern, rug and stool. Check seating for both keyboard heights.",
+      "page": 13
+    },
+    {
+      "id": "music-room-items",
+      "kind": "items",
+      "ref": "design/Rooms/12-Music-Room.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Black grand piano, Painted upright piano, Burgundy stool, Plaid stool, Violin and bow, Gramophone.",
+      "page": 13
+    },
+    {
+      "id": "conservatory-a",
+      "kind": "room",
+      "ref": "design/Rooms/13-Conservatory.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Orange Blossom · Keep glass ribs and wall geometry readable. The hanging basket needs a ceiling anchor and the stand a ground anchor. Use two subanchors for one display choice.",
+      "page": 14
+    },
+    {
+      "id": "conservatory-b",
+      "kind": "room",
+      "ref": "design/Rooms/13-Conservatory.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Fern House · Keep glass ribs and wall geometry readable. The hanging basket needs a ceiling anchor and the stand a ground anchor. Use two subanchors for one display choice.",
+      "page": 14
+    },
+    {
+      "id": "conservatory-items",
+      "kind": "items",
+      "ref": "design/Rooms/13-Conservatory.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Wicker chair, Cane loveseat, Orange tree, Potted fern, Plant stand, Hanging basket.",
+      "page": 14
+    },
+    {
+      "id": "observatory-a",
+      "kind": "room",
+      "ref": "design/Rooms/14-Observatory.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Stargazer · The open dome must show sky. Provide star and aurora skies, telescope stand, charts and rug. Lock curtains must conceal the instrument in the cutaway.",
+      "page": 15
+    },
+    {
+      "id": "observatory-b",
+      "kind": "room",
+      "ref": "design/Rooms/14-Observatory.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Aurora Workshop · The open dome must show sky. Provide star and aurora skies, telescope stand, charts and rug. Lock curtains must conceal the instrument in the cutaway.",
+      "page": 15
+    },
+    {
+      "id": "observatory-items",
+      "kind": "items",
+      "ref": "design/Rooms/14-Observatory.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Brass telescope, Verdigris telescope, Celestial globe, Brass orrery, Gold lantern, Moon crystal.",
+      "page": 15
+    },
+    {
+      "id": "rooftop-garden-a",
+      "kind": "room",
+      "ref": "design/Rooms/15-Rooftop-Garden.png",
+      "region": "left",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Rose Terrace · Preserve the parapet and skyline. The swing attaches at the pergola beam. Keep a small table with the swing so the tea set and basket always land on a surface.",
+      "page": 16
+    },
+    {
+      "id": "rooftop-garden-b",
+      "kind": "room",
+      "ref": "design/Rooms/15-Rooftop-Garden.png",
+      "region": "right",
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "The Sky Picnic · Preserve the parapet and skyline. The swing attaches at the pergola beam. Keep a small table with the swing so the tea set and basket always land on a surface.",
+      "page": 16
+    },
+    {
+      "id": "rooftop-garden-items",
+      "kind": "items",
+      "ref": "design/Rooms/15-Rooftop-Garden.png",
+      "region": "strip",
+      "render": [
+        "strip"
+      ],
+      "check": "Render these six real choices in this order, with clear gaps and no labels over the art. Bistro set, Striped swing, Tea set, Picnic basket, Rose pot, Lavender tub.",
+      "page": 16
+    },
+    {
+      "id": "sign-in",
+      "kind": "screen",
+      "ref": "design/Views/01-Welcome-Home.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Front door and sign-in",
+      "page": 17
+    },
+    {
+      "id": "cutaway",
+      "kind": "screen",
+      "ref": "design/Views/01-Welcome-Home.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "Complete home and navigation",
+      "page": 17
+    },
+    {
+      "id": "living-room-focus",
+      "kind": "screen",
+      "ref": "design/Views/01-Welcome-Home.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "Shelf action and Decorate",
+      "page": 17
+    },
+    {
+      "id": "bookshelf",
+      "kind": "screen",
+      "ref": "design/Views/02-My-Books.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Reading and Finished shelves. Also offer Want to read and Favourites.",
+      "page": 18
+    },
+    {
+      "id": "find-book",
+      "kind": "screen",
+      "ref": "design/Views/02-My-Books.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "Search Willow with original cover thumbnails and manual entry",
+      "page": 18
+    },
+    {
+      "id": "book-detail",
+      "kind": "screen",
+      "ref": "design/Views/02-My-Books.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "Willow Wood at 40 points with Start and Save",
+      "page": 18
+    },
+    {
+      "id": "choose-format",
+      "kind": "screen",
+      "ref": "design/Views/10-Reading-Log.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Choose paper or Kindle",
+      "page": 19
+    },
+    {
+      "id": "log-paper",
+      "kind": "screen",
+      "ref": "design/Views/10-Reading-Log.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "Page 24 of 40",
+      "page": 19
+    },
+    {
+      "id": "log-kindle",
+      "kind": "screen",
+      "ref": "design/Views/10-Reading-Log.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "60 percent. Manual input.",
+      "page": 19
+    },
+    {
+      "id": "finish-ready",
+      "kind": "screen",
+      "ref": "design/Views/03-Finishing-a-Book.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Ready to finish, still unpaid",
+      "page": 20
+    },
+    {
+      "id": "finish-celebrate",
+      "kind": "screen",
+      "ref": "design/Views/03-Finishing-a-Book.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "First 40-point finish, once only",
+      "page": 20
+    },
+    {
+      "id": "choose-room",
+      "kind": "screen",
+      "ref": "design/Views/03-Finishing-a-Book.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "An earned choice. Show room previews and a way to see all candidates.",
+      "page": 20
+    },
+    {
+      "id": "work-history",
+      "kind": "screen",
+      "ref": "design/Views/09-Reading-Again.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Read once, 40 earned",
+      "page": 21
+    },
+    {
+      "id": "reread-start",
+      "kind": "screen",
+      "ref": "design/Views/09-Reading-Again.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "Second read worth 20",
+      "page": 21
+    },
+    {
+      "id": "reread-progress",
+      "kind": "screen",
+      "ref": "design/Views/09-Reading-Again.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "Second attempt at 60 percent",
+      "page": 21
+    },
+    {
+      "id": "edit-slots",
+      "kind": "screen",
+      "ref": "design/Views/04-Decorating.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Choose a position",
+      "page": 22
+    },
+    {
+      "id": "rug-preview",
+      "kind": "screen",
+      "ref": "design/Views/04-Decorating.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "Preview Meadow at 25",
+      "page": 22
+    },
+    {
+      "id": "rug-saved",
+      "kind": "screen",
+      "ref": "design/Views/04-Decorating.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "Owned and saved. Keep identical geometry.",
+      "page": 22
+    },
+    {
+      "id": "treasures",
+      "kind": "screen",
+      "ref": "design/Views/06-Treasures.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Earned and locked prizes",
+      "page": 23
+    },
+    {
+      "id": "treasure-detail",
+      "kind": "screen",
+      "ref": "design/Views/06-Treasures.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "Golden Bookmark for first finish",
+      "page": 23
+    },
+    {
+      "id": "treasure-equipped",
+      "kind": "screen",
+      "ref": "design/Views/06-Treasures.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "Display the bookmark on a book",
+      "page": 23
+    },
+    {
+      "id": "visit-settings",
+      "kind": "screen",
+      "ref": "design/Views/05-House-Visits.png",
+      "region": "first",
+      "render": [
+        "phone"
+      ],
+      "check": "Owner only with masked secret",
+      "page": 24
+    },
+    {
+      "id": "visit-enter",
+      "kind": "screen",
+      "ref": "design/Views/05-House-Visits.png",
+      "region": "second",
+      "render": [
+        "phone"
+      ],
+      "check": "Visitor uses player ID and separate secret",
+      "page": 24
+    },
+    {
+      "id": "visit-guest",
+      "kind": "screen",
+      "ref": "design/Views/05-House-Visits.png",
+      "region": "third",
+      "render": [
+        "phone"
+      ],
+      "check": "Read-only with Guest badge and exit. No private records.",
+      "page": 24
+    },
+    {
+      "id": "desktop-choose",
+      "kind": "screen",
+      "ref": "design/Views/07-House-on-a-laptop.png",
+      "region": "full",
+      "render": [
+        "laptop"
+      ],
+      "check": "Curtains over locked rooms, choices on right, Observatory and Secret Garden both unclaimed.",
+      "page": 25
+    },
+    {
+      "id": "desktop-decorate",
+      "kind": "screen",
+      "ref": "design/Views/08-Decorating-on-a-laptop.png",
+      "region": "full",
+      "render": [
+        "laptop"
+      ],
+      "check": "Meadow, Stardust and Cherry choices. Preview costs 25 only when the purchase is confirmed.",
+      "page": 26
+    },
+    {
+      "id": "parent-readers",
+      "kind": "additional",
+      "ref": null,
+      "region": null,
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Account creation, credential reset, close visits and reader overview.",
+      "page": null
+    },
+    {
+      "id": "parent-queue",
+      "kind": "additional",
+      "ref": null,
+      "region": null,
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Resolve uncertain length, challenge, duplicate work and series. Show pending impact before confirming.",
+      "page": null
+    },
+    {
+      "id": "parent-balance",
+      "kind": "additional",
+      "ref": null,
+      "region": null,
+      "render": [
+        "phone",
+        "laptop"
+      ],
+      "check": "Validate an editable pricing or threshold change and show its effect. Export reading history.",
+      "page": null
+    }
+  ]
+}

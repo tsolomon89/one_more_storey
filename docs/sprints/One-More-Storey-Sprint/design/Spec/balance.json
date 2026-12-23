@@ -1,0 +1,356 @@
+{
+  "version": 2,
+  "status": "One More Storey. Proposed 15-room pacing. Costs, difficulty and repeat reading rules are configurable.",
+  "wordBands": [
+    {
+      "minWords": 0,
+      "maxWords": 50,
+      "basePoints": 10
+    },
+    {
+      "minWords": 51,
+      "maxWords": 100,
+      "basePoints": 16
+    },
+    {
+      "minWords": 101,
+      "maxWords": 250,
+      "basePoints": 24
+    },
+    {
+      "minWords": 251,
+      "maxWords": 500,
+      "basePoints": 32
+    },
+    {
+      "minWords": 501,
+      "maxWords": 1000,
+      "basePoints": 40
+    },
+    {
+      "minWords": 1001,
+      "maxWords": 2500,
+      "basePoints": 60
+    },
+    {
+      "minWords": 2501,
+      "maxWords": 5000,
+      "basePoints": 80
+    },
+    {
+      "minWords": 5001,
+      "maxWords": 10000,
+      "basePoints": 120
+    },
+    {
+      "minWords": 10001,
+      "maxWords": 20000,
+      "basePoints": 180
+    },
+    {
+      "minWords": 20001,
+      "maxWords": 35000,
+      "basePoints": 240
+    },
+    {
+      "minWords": 35001,
+      "maxWords": 50000,
+      "basePoints": 320
+    },
+    {
+      "minWords": 50001,
+      "maxWords": 75000,
+      "basePoints": 400
+    },
+    {
+      "minWords": 75001,
+      "maxWords": null,
+      "basePoints": 500
+    }
+  ],
+  "difficulty": {
+    "familiar": 0.75,
+    "atLevel": 1,
+    "challenging": 1.5,
+    "ambitious": 2
+  },
+  "firstReadRounding": "nearest_half_up",
+  "rereadRule": "floor(previousAward / 2)",
+  "rooms": [
+    {
+      "id": "living-room",
+      "name": "Living Room",
+      "storey": 1,
+      "position": "Left",
+      "family": "Traditional",
+      "feature": "Reading chair",
+      "looks": [
+        "Strawberry Sunday",
+        "Moonbeam Velvet"
+      ],
+      "art": "Rooms/01-Living-Room.png",
+      "protectedFeature": "working-bookshelf"
+    },
+    {
+      "id": "enchanted-library",
+      "name": "Enchanted Library",
+      "storey": 1,
+      "position": "Centre",
+      "family": "Magical",
+      "feature": "Lectern",
+      "looks": [
+        "The Golden Pages",
+        "Firefly Hollow"
+      ],
+      "art": "Rooms/02-Enchanted-Library.png"
+    },
+    {
+      "id": "reading-room",
+      "name": "Reading Room",
+      "storey": 1,
+      "position": "Right",
+      "family": "Creative",
+      "feature": "Window seat",
+      "looks": [
+        "The Orchard Window",
+        "Wildflower Window"
+      ],
+      "art": "Rooms/03-Reading-Room.png"
+    },
+    {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "storey": 2,
+      "position": "Left",
+      "family": "Traditional",
+      "feature": "Bed",
+      "looks": [
+        "Rose Quilt",
+        "Bluebell Cottage"
+      ],
+      "art": "Rooms/04-Bedroom.png"
+    },
+    {
+      "id": "cloud-bedroom",
+      "name": "Cloud Bedroom",
+      "storey": 2,
+      "position": "Centre",
+      "family": "Magical",
+      "feature": "Cloud bed",
+      "looks": [
+        "Moon Milk",
+        "Peach Sunrise"
+      ],
+      "art": "Rooms/05-Cloud-Bedroom.png"
+    },
+    {
+      "id": "dream-bedroom",
+      "name": "Dream Bedroom",
+      "storey": 2,
+      "position": "Right",
+      "family": "Creative",
+      "feature": "Loft bed",
+      "looks": [
+        "Treehouse Hideaway",
+        "The Sail Loft"
+      ],
+      "art": "Rooms/06-Dream-Bedroom.png"
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "storey": 3,
+      "position": "Left",
+      "family": "Traditional",
+      "feature": "Range cooker",
+      "looks": [
+        "Lemon Drizzle",
+        "Cherry Pie"
+      ],
+      "art": "Rooms/07-Kitchen.png"
+    },
+    {
+      "id": "potion-kitchen",
+      "name": "Potion Kitchen",
+      "storey": 3,
+      "position": "Centre",
+      "family": "Magical",
+      "feature": "Cauldron",
+      "looks": [
+        "Moonwater",
+        "Sunbeam Cordials"
+      ],
+      "art": "Rooms/08-Potion-Kitchen.png"
+    },
+    {
+      "id": "art-studio",
+      "name": "Art Studio",
+      "storey": 3,
+      "position": "Right",
+      "family": "Creative",
+      "feature": "Work table or easel",
+      "looks": [
+        "Sunny Landscapes",
+        "The Printmaker"
+      ],
+      "art": "Rooms/09-Art-Studio.png"
+    },
+    {
+      "id": "playroom",
+      "name": "Playroom",
+      "storey": 4,
+      "position": "Left",
+      "family": "Traditional",
+      "feature": "Toy or theatre",
+      "looks": [
+        "The Toybox",
+        "The Puppet Show"
+      ],
+      "art": "Rooms/10-Playroom.png"
+    },
+    {
+      "id": "secret-garden",
+      "name": "Secret Garden",
+      "storey": 4,
+      "position": "Centre",
+      "family": "Magical",
+      "feature": "Garden door",
+      "looks": [
+        "The Hidden Door",
+        "Waterlily Wishes"
+      ],
+      "art": "Rooms/11-Secret-Garden.png"
+    },
+    {
+      "id": "music-room",
+      "name": "Music Room",
+      "storey": 4,
+      "position": "Right",
+      "family": "Creative",
+      "feature": "Piano",
+      "looks": [
+        "Velvet Recital",
+        "The Record Club"
+      ],
+      "art": "Rooms/12-Music-Room.png"
+    },
+    {
+      "id": "conservatory",
+      "name": "Conservatory",
+      "storey": 5,
+      "position": "Left",
+      "family": "Traditional",
+      "feature": "Wicker seating",
+      "looks": [
+        "Orange Blossom",
+        "Fern House"
+      ],
+      "art": "Rooms/13-Conservatory.png"
+    },
+    {
+      "id": "observatory",
+      "name": "Observatory",
+      "storey": 5,
+      "position": "Centre",
+      "family": "Magical",
+      "feature": "Telescope",
+      "looks": [
+        "The Stargazer",
+        "Aurora Workshop"
+      ],
+      "art": "Rooms/14-Observatory.png"
+    },
+    {
+      "id": "rooftop-garden",
+      "name": "Rooftop Garden",
+      "storey": 5,
+      "position": "Right",
+      "family": "Creative",
+      "feature": "Terrace seating",
+      "looks": [
+        "Rose Terrace",
+        "The Sky Picnic"
+      ],
+      "art": "Rooms/15-Rooftop-Garden.png"
+    }
+  ],
+  "roomUnlocks": {
+    "starter": "living-room",
+    "method": "lifetime-points",
+    "choice": "player-selects-any-remaining-room",
+    "thresholds": [
+      0,
+      40,
+      100,
+      160,
+      220,
+      300,
+      380,
+      480,
+      600,
+      750,
+      900,
+      1050,
+      1200,
+      1350,
+      1500
+    ]
+  },
+  "priceTiers": [
+    "Standard",
+    "Special",
+    "Luxury"
+  ],
+  "prices": {
+    "small-decorations": [
+      5,
+      10,
+      20
+    ],
+    "pictures": [
+      8,
+      16,
+      32
+    ],
+    "plants": [
+      10,
+      20,
+      40
+    ],
+    "lamps": [
+      15,
+      30,
+      60
+    ],
+    "curtains": [
+      20,
+      40,
+      80
+    ],
+    "rugs": [
+      25,
+      50,
+      100
+    ],
+    "flooring": [
+      30,
+      60,
+      120
+    ],
+    "wallpaper": [
+      40,
+      80,
+      160
+    ],
+    "furniture": [
+      60,
+      120,
+      240
+    ],
+    "special-room-features": [
+      100,
+      200,
+      400
+    ]
+  }
+}

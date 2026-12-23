@@ -1,0 +1,53 @@
+# One More Storey — Visual Review & QA Corrections Log (Before / After)
+
+This durable log records every concrete visual, functional, and clean-bundle defect discovered during independent QA and direct multimodal inspection of rendered PNG captures against their source concept boards (`design/House/`, `design/Rooms/`, `design/Views/`), the owning worker notified, before-evidence archived under `docs/qa/one-more-storey/corrections/`, and verified after-capture resolution.
+
+---
+
+## Round 1 — Phase 1 Early Gate (Living Room & House New)
+
+Inspected targets: `living-room-a`, `living-room-b`, `living-room-items`, `house-new` (against `design/Rooms/01-Living-Room.png` and `design/House/One-More-Storey.png`).
+
+| # | Target(s) | Defect Observed | Owner | Before Evidence | Resolution Applied & Verified |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `house-new` | `"One More Storey"` title text overlapped the green leaf sprigs inside `interface-title-ribbon`. | `@art-core`, `@ui-eng` | `docs/qa/one-more-storey/corrections/before--house-new--laptop.png` | Shifted botanical leaf sprigs outward onto ribbon tails; widened ribbon (`x=160, w=880`) and sized text to `41px` at `y=1976`. Verified clear on re-capture. |
+| 2 | `house-new` | Thin horizontal strip of twilight purple-grey sky visible between bottom oak foundation beam (`y~1864`) and green garden grass (`y~1895`). | `@art-core`, `@ui-eng` | `docs/qa/one-more-storey/corrections/before--house-new--laptop.png` | Raised cottage garden meadow & foliage in `architecture-house-plinth` and added seamless lawn backing behind the foundation sill. Verified seamless on re-capture. |
+| 3 | `living-room-b` | Circular lamp glow radial gradients (`detail-lamp-reading` and `living-room-side-light-b`) clipped with visible sharp round halo edges against the blue star wallpaper. | `@art-core` | `docs/qa/one-more-storey/corrections/before--living-room-b--laptop.png` | Smoothed radial glow stops to `stop-opacity="0"` by `76–80%` radius well inside viewBox across all storeys. Verified zero clipping. |
+| 4 | `living-room-a`, `living-room-b` | `.oms-room-viewport` showed dark espresso square corners (`#2B1B12`) outside the curved top corners of the carved honey-oak arch frame. | `@ui-eng` | `docs/qa/one-more-storey/corrections/before--living-room-b--laptop.png` | Made `.oms-room-viewport` transparent and clipped interior room layers (`zIndex < 100`) to a rounded arch `<clipPath>` inside the carved oak frame. Verified crisp. |
+| 5 | `living-room-items` | Next.js dev-indicator `(N)` badge appeared in bottom-left of strip capture. | `@qa-verifier` | *(fixed in capture pipeline)* | Updated `scripts/art-capture.mjs` `stabilizePage()` to hide/remove `nextjs-portal` dev indicator overlays before screenshots. Verified clean across all 111 PNGs. |
+| 6 | `choose-format` | Format chooser buttons used Unicode emoji (`📖`/`📱`) instead of the custom SVG assets (`library-reading-paper`, `library-reading-device`). | `@ui-eng` | *(code audit before full screen capture)* | Replaced emoji with `SvgAssetView` rendering `library-reading-paper` and `library-reading-device`. Verified in `choose-format--phone.png`. |
+
+---
+
+## Round 2 — Phase 4 E2E Contract Defect Caught
+
+| # | Route / Test | Defect Observed | Owner | Resolution Applied & Verified |
+| --- | --- | --- | --- | --- |
+| 7 | `/rooms/living-room/decorate` (`01-vertical-slice.spec.ts`) | Decorate UI read `opt.owned` instead of server API's `opt.isOwned`, causing free owned starter swaps (`detail-wall-stars`) to display `"Buy for 0"` instead of `"Use"`. | `@ui-eng` | Updated `src/app/rooms/[roomId]/decorate/page.tsx` to read `isOwned` matching `src/app/api/house/rooms/[roomId]/route.ts`. Verified across Chromium phone/laptop & WebKit phone E2E. |
+
+---
+
+## Round 3 — Phase 5 Full 76-Target Visual Inspection (All 111 Baseline PNGs + 10 Extras + 75 Shared SVGs)
+
+Inspected every single house state, all 30 room looks, all 15 6-item strips, all 24 phone app screens, both laptop screens, all 6 parent screens, all 10 extra trouble cases, and all 75 non-room standalone SVGs on a rendered contact sheet.
+
+| # | Target(s) | Defect Observed | Owner | Before Evidence | Resolution Applied & Verified |
+| --- | --- | --- | --- | --- | --- |
+| 8 | `enchanted-library-a`, `enchanted-library-items`, `choose-room`, `visit-guest` | Small vertical air gap separated `enchanted-library-lantern-a` lantern body bottom from its oval brass pedestal base. | `@art-core` | `docs/qa/one-more-storey/corrections/before--r2--enchanted-library-a--laptop.png`, `before--r2--enchanted-library-items--strip.png` | Joined lower lantern bowl to flared brass base foot with turned neck collar and rim bead (`y=214..280`). Verified solid flush join in room, strip, chooser, and guest views. |
+| 9 | `bedroom-b`, `extra--mixed-storey2-bedroom` | `bedroom-roses-vase` (glass rose vase + leaves) remained visible on the left blue nightstand directly behind `bedroom-bedside-b` (Bluebell pottery lamp). | `@art-rooms-a` | `docs/qa/one-more-storey/corrections/before--r2--bedroom-b--laptop.png` | Added flat cream scalloped lace doily (`bedroom-tabletop-doily`, `freeStarterAlt: true`) for Look B and widened left nightstand so mixed layouts keep vase and Bluebell lamp clear of each other. Verified clean in `bedroom-b` and `extra--mixed-storey2-bedroom`. |
+| 10 | `bedroom-a` *(2-pass refinement)* | Pass 1: Right pleated brass lamp (`bedroom-bedside-a`) overlapped front-right brass bedpost finial. Pass 2 (after shifting right): Lamp base hovered in front of the sweeping red velvet right drape above the wooden nightstand top. | `@art-rooms-a` | `docs/qa/one-more-storey/corrections/before--r2--bedroom-a--laptop.png` | Extracted `bedroom-right-stand` (`zIndex: 45`) in front of the crimson velvet drape (`zIndex: 30`) and lowered `bedside.subAnchors.right.y` to `318` so `bedroom-bedside-a` rests dead-center and flush on the honey-oak tabletop completely clear of the finial. Verified flush in `bedroom-a--laptop.png` and `house-complete--laptop.png`. |
+| 11 | `art-studio-b`, `art-studio-items` | Ceramic brush pot (`art-studio-pot-b`) blue dot-ring-arc pattern read like a sad clown face instead of botanical blue flowers matching `09-Art-Studio.png`. | `@art-rooms-a` | `docs/qa/one-more-storey/corrections/before--r2--art-studio-b--laptop.png`, `before--r2--art-studio-items--strip.png` | Replaced motif with hand-painted cobalt-blue 6-petal & 5-petal wildflower blossoms and curving leafy stems matching `art-studio-pot-a`. Verified in room and strip. |
+| 12 | `potion-kitchen-a` | Lower-right stone grimoire pedestal under books had semi-transparent fill showing stone wall grout lines through it. | `@art-rooms-a` | `docs/qa/one-more-storey/corrections/before--r2--potion-kitchen-a--laptop.png` | Made lower-right carved stone plinth fully opaque (`#6B5A68..#877582`). Verified crisp with zero bleed-through. |
+| 13 | `parent-balance--phone` | `"Shop prices (Standard / Special / Luxury)"` table overflowed horizontally on 390px phone (`minWidth: 460px`), clipping `Special` and `Luxury` columns off the right edge. | `@ui-eng` | `docs/qa/one-more-storey/corrections/before--r2--parent-balance--phone.png` | Replaced fixed-width table with responsive `.oms-price-row` / `.oms-price-tiers` (category heading over 3-column Standard/Special/Luxury inputs below 640px). Verified zero overflow down to 320px. |
+| 14 | All tall phone screens (`cutaway`, `find-book`, `book-detail`, `finish-celebrate`, `choose-room`, `work-history`, `edit-slots`, `rug-preview`, `treasures`, `treasure-detail`, `visit-settings`, `visit-enter`, `parent-*`) | Mobile `.oms-bottom-nav` (`position: fixed; bottom: 0`) sliced horizontally across the middle of tall full-page renders at `y=844px`. | `@ui-eng`, `@qa-verifier` | `docs/qa/one-more-storey/corrections/before--r2--cutaway--phone.png` | `@ui-eng` switched `.oms-bottom-nav` to `position: sticky; bottom: 0` inside flex-column `.oms-shell` with tightened mobile bottom padding; `@qa-verifier` scrolled tall mobile pages to bottom before `fullPage: true` capture in `scripts/art-capture.mjs` so static top bar stays at `y=0` and sticky nav renders cleanly at page foot. Verified unobstructed across all 15 tall phone screens. |
+| 15 | `parent-queue--laptop`, `parent-queue--phone` | `"Family catalogue"` had a tight inner `maxHeight: 480px; overflowY: auto` clip that sliced `"The Starbound Atlas"` in half despite ample vertical space below. | `@ui-eng` | `docs/qa/one-more-storey/corrections/before--r2--parent-queue--laptop.png` | Removed tight inner `maxHeight` clip so all catalogue entries display cleanly in full. Verified on laptop and phone. |
+| 16 | `parent-readers--laptop` | `"Add a reader"` password placeholder `"At least 8 characters"` truncated behind the `"Show"` toggle (`"At least 8 charact"`). | `@ui-eng` | `docs/qa/one-more-storey/corrections/before--r2--parent-readers--laptop.png` | Shortened placeholder to `"8+ characters"` and added `paddingRight: 72px` on `StoryInput`. Verified clean with zero truncation. |
+| 17 | `log-kindle`, `reread-progress`, `extra--pending-status` | (a) Kindle `%` number input was slightly off-center (native spinbutton gutter) and `"Switch to Paper book"` / `"Back to book"` stacked vertically; (b) finished golden bookmark ribbon touched `"Lantern"` on fallback hardcover cover. | `@ui-eng` | `docs/qa/one-more-storey/corrections/before--r2--log-kindle--phone.png`, `before--r2--extra--pending-status--phone.png` | Hid spinbuttons (`.oms-input--no-spin`) with centered text, laid footer links side-by-side horizontally matching `log-paper`, and added top title clearance (`marginTop: 42px`/`28px`) on finished fallback covers. Verified clean in all three captures. |
+
+---
+
+## Round 4 — Release Clean-Bundle Audit Defect Caught
+
+| # | Artefact | Defect Observed | Owner | Resolution Applied & Verified |
+| --- | --- | --- | --- | --- |
+| 18 | `.next/static/chunks/5597-*.js`, `.next/static/chunks/8196-*.js` | Automated clean-bundle audit in `scripts/verify.mjs` detected `sourcePlate: "design/House|Rooms|Views/..."` sprint reference board path literals serialized into client JavaScript chunks from `src/artwork/**`. | `@art-core`, `@art-rooms-a`, `@art-rooms-b` | Removed `sourcePlate` from `SvgAssetDef` (`src/artwork/types.ts`) and stripped all `sourcePlate` string literals across all 20 artwork modules; `scripts/art-export.mjs` now derives `sourcePlate` only at dev export time from `contracts/art.json`. Re-verified `npm run verify` clean-bundle audit: **84 client files, 233 server files, 0 leaks**, with identical SVG digests (`review.mjs --final` **Issues 0**). |

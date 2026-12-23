@@ -1,0 +1,49 @@
+{
+  "name": "one-more-storey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One More Storey — Private illustrated family reading game with a 15-room expanding house",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "db:migrate": "node ./scripts/db-migrate.mjs",
+    "parent:create": "node ./scripts/parent-create.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "playwright test",
+    "art:check": "node ./scripts/art-check.mjs",
+    "art:export": "node ./scripts/art-export.mjs",
+    "art:capture": "node ./scripts/art-capture.mjs",
+    "verify": "node ./scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "drizzle-orm": "^0.45.4",
+    "fast-xml-parser": "^5.12.1",
+    "next": "15.5.31",
+    "pg": "^8.23.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.4",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5.31",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "status": "Proposed tuning. Difficulty multipliers confirmed.",
+  "wordBands": [
+    {
+      "minWords": 0,
+      "maxWords": 50,
+      "basePoints": 10
+    },
+    {
+      "minWords": 51,
+      "maxWords": 100,
+      "basePoints": 16
+    },
+    {
+      "minWords": 101,
+      "maxWords": 250,
+      "basePoints": 24
+    },
+    {
+      "minWords": 251,
+      "maxWords": 500,
+      "basePoints": 32
+    },
+    {
+      "minWords": 501,
+      "maxWords": 1000,
+      "basePoints": 40
+    },
+    {
+      "minWords": 1001,
+      "maxWords": 2500,
+      "basePoints": 60
+    },
+    {
+      "minWords": 2501,
+      "maxWords": 5000,
+      "basePoints": 80
+    },
+    {
+      "minWords": 5001,
+      "maxWords": 10000,
+      "basePoints": 120
+    },
+    {
+      "minWords": 10001,
+      "maxWords": 20000,
+      "basePoints": 180
+    },
+    {
+      "minWords": 20001,
+      "maxWords": 35000,
+      "basePoints": 240
+    },
+    {
+      "minWords": 35001,
+      "maxWords": 50000,
+      "basePoints": 320
+    },
+    {
+      "minWords": 50001,
+      "maxWords": 75000,
+      "basePoints": 400
+    },
+    {
+      "minWords": 75001,
+      "maxWords": null,
+      "basePoints": 500
+    }
+  ],
+  "difficulty": {
+    "familiar": 0.75,
+    "atLevel": 1,
+    "challenging": 1.5,
+    "ambitious": 2
+  },
+  "firstReadRounding": "nearest_half_up",
+  "rereadRule": "floor(previousAward / 2)",
+  "rooms": [
+    {
+      "id": "sitting",
+      "label": "Sitting room",
+      "lifetimePoints": 0
+    },
+    {
+      "id": "bedroom",
+      "label": "Bedroom",
+      "lifetimePoints": 80
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "lifetimePoints": 240
+    },
+    {
+      "id": "studio",
+      "label": "Art studio",
+      "lifetimePoints": 480
+    },
+    {
+      "id": "conservatory",
+      "label": "Conservatory",
+      "lifetimePoints": 960
+    }
+  ],
+  "sampleShopPrices": {
+    "print": 8,
+    "lamp": 16,
+    "rug": 32,
+    "floor": 48,
+    "wallpaper": 64,
+    "anchorFurniture": 120
+  }
+}

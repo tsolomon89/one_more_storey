@@ -1,0 +1,464 @@
+{
+  "house-complete": {
+    "status": "pass",
+    "digest": "aa9c53f7c56c81ea35c9c135dfca40daa1fd703fdb5e75096d760a6b706154f1",
+    "observation": "All 15 unlocked rooms across 5 storeys match House/One-More-Storey.png positions and silhouettes; honey-oak frame, star medallions, glasshouse gable, observatory dome, garden plinth, and title ribbon are crisp at both laptop and phone widths.",
+    "action": "Verified Phase 1 title ribbon leaf clearance and twilight bottom-gap fixes, plus Phase 5 Round 2 Enchanted Library lantern foot, Bedroom right nightstand/lamp, and Potion Kitchen opaque plinth updates."
+  },
+  "house-new": {
+    "status": "pass",
+    "digest": "6dbeb14e5a8f8d99087ccd048544ee65a77133a0d4c59aa633880a42d2cdd1a5",
+    "observation": "Living Room is open at bottom-left while the other 14 bays display navy, emerald, and claret keyhole velvet curtains cleanly inside the carved frame at both laptop and phone sizes.",
+    "action": "Verified Phase 1 fixes (ribbon text clear of leaves, zero twilight gap below garden plinth); archived before-capture at docs/qa/one-more-storey/corrections/before--house-new--laptop.png."
+  },
+  "living-room-a": {
+    "status": "pass",
+    "digest": "89d47f739405b93d012199be76e9d16b0a70a5224f2bae13ca56d94fa937fc99",
+    "observation": "Strawberry Garden Living Room matches 01-Living-Room.png left plate: warm strawberry wallpaper, arched garden window, scalloped crimson chair with turned bun feet and ruffled cushion, glowing mushroom lamp on stool, braided meadow rug, and wooden functional bookshelf.",
+    "action": "Verified Phase 1 arch transparency fix, soft lamp glow without circular wall clipping, and Nano Banana refined strawberry armchair."
+  },
+  "living-room-b": {
+    "status": "pass",
+    "digest": "2acedc423d7fa2e294a58416bb3537fdd3fe4a3f7a17d8c663b5ca0166037901",
+    "observation": "Starlight Nook Living Room matches 01-Living-Room.png right plate: starry midnight wallpaper, navy curtains, arched moon-and-stars portrait, indigo armchair with cloud pillow, cloud-shade lamp, crescent rug, and built-in bookshelf.",
+    "action": "Verified Phase 1 fixes removing dark square arch corners and hard circular lamp halo clip on blue wall; before-capture archived in corrections/."
+  },
+  "living-room-items": {
+    "status": "pass",
+    "digest": "0553c31f1714b5718b6de95222d09c1cf8ee6360214366c5dc2f4d20c45dde50",
+    "observation": "All 6 standalone Living Room items (strawberry armchair, indigo armchair, mushroom lamp, cloud lamp, braided meadow rug, starry crescent rug) render crisply at shared scale on warm parchment with zero dev badge leakage.",
+    "action": "Verified Phase 1 capture fix hiding Next.js dev indicator overlay and updated strawberry armchair vector."
+  },
+  "enchanted-library-a": {
+    "status": "pass",
+    "digest": "78e919f27ae8c7817b352effd298e46238061ad58032e9becc812460f8d1a240",
+    "observation": "Starlight Study matches 02-Enchanted-Library.png left plate: curved arched bookshelves packed with multi-coloured books, glowing floating crescent spellbook over wooden lectern, sunburst rug, and two glowing brass lanterns.",
+    "action": "Verified Phase 5 Round 2 fix closing the vertical gap between enchanted-library-lantern-a body and its oval brass base foot; before-capture archived as before--r2--enchanted-library-a--laptop.png."
+  },
+  "enchanted-library-b": {
+    "status": "pass",
+    "digest": "5319030ef06fdd848d5bee22bc4ef8c4ade6cbaf38a35c2a70c0c43cb18cb4a2",
+    "observation": "Woodland Grove Library matches 02-Enchanted-Library.png right plate: sunlit ivy-draped wooden arch, floating green botanical tome over carved tree-stump pedestal with tiny mushrooms, mossy braided rug, and glowing firefly jars.",
+    "action": "No further action needed."
+  },
+  "enchanted-library-items": {
+    "status": "pass",
+    "digest": "806d6b5e8a01e66ded92542613b52ffcee0aeaabea0b0435863d85d4d7a5f5eb",
+    "observation": "All 6 Enchanted Library items (wooden lectern, mossy stump pedestal, brass lantern, firefly jar, open spellbook, green botanical tome) are crisp, balanced, and grounded.",
+    "action": "Verified Phase 5 Round 2 solid neck collar join on brass lantern; before-capture archived as before--r2--enchanted-library-items--strip.png."
+  },
+  "reading-room-a": {
+    "status": "pass",
+    "digest": "4b1ab310e8e5fb35fec35e34fe431acc3009f6b358a895581199aa3d3a76482d",
+    "observation": "Sunlit Bay matches 03-Reading-Room.png left plate: twin arched windows with trailing ivy, sage window bench with curled ginger cat and lemon-sprig cushions, braided tan rug, and wooden side table holding book basket.",
+    "action": "No further action needed."
+  },
+  "reading-room-b": {
+    "status": "pass",
+    "digest": "c1e095b65c1ffa9f3c28dcc76dbfb24f03a7193eb0c9c9a0542ae4615b1e436d",
+    "observation": "Wisteria Bower matches 03-Reading-Room.png right plate: lavender wisteria clusters arching over twin windows, plum panelled window seat with sleeping grey cat and botanical cushion, lilac daisy rug, and pitcher of daisies on side table.",
+    "action": "No further action needed."
+  },
+  "reading-room-items": {
+    "status": "pass",
+    "digest": "2d88946ce2781ecfc839c0b748b4ee520448258b96a841b0e2e5e8dcc6f730f4",
+    "observation": "All 6 Reading Room items (ginger cat, grey cat, lemon cushion, wildflower cushion, woven book basket, daisy pitcher) match proportions and palette cleanly.",
+    "action": "No further action needed."
+  },
+  "bedroom-a": {
+    "status": "pass",
+    "digest": "064dae01ab7778d819551856153a4c44d2e55e1273b8a996ebf2d221f73c7665",
+    "observation": "Rose Cottage Bedroom matches 04-Bedroom.png left plate: blush rose curtains and crimson velvet right drape, brass bed with red-and-cream rose patchwork quilt, glass rose vase on left walnut nightstand, and pleated brass lamp resting dead-centre and flush on the honey-oak right nightstand clear of the brass bedpost finial.",
+    "action": "Verified two Phase 5 repair passes extracting bedroom-right-stand in front of the right drape and seating bedroom-bedside-a flush on the tabletop; before-capture archived as before--r2--bedroom-a--laptop.png."
+  },
+  "bedroom-b": {
+    "status": "pass",
+    "digest": "e86f1fe75822c5883113f88b42f6e9df25206733dff6996ed5376e3761f3c5ba",
+    "observation": "Bluebell Bedroom matches 04-Bedroom.png right plate: bluebell-patterned curtains, painted periwinkle spindle bed with striped duvet, oval blue rug, and bluebell pottery lamp resting cleanly on a cream lace doily on the blue nightstand with zero rose vase behind it.",
+    "action": "Verified Phase 5 Round 2 fix adding bedroom-tabletop-doily for Look B so bedroom-roses-vase never leaks behind bedroom-bedside-b; before-capture archived as before--r2--bedroom-b--laptop.png."
+  },
+  "bedroom-items": {
+    "status": "pass",
+    "digest": "cf33f9b377c7695c363c2c84c7c2b6eb5b5e4c0276c1db8c4be6c7ee2774924d",
+    "observation": "All 6 Bedroom contract items (brass bed frame, bluebell wooden bed, rose patchwork quilt, bluebell striped duvet, pleated brass lamp, bluebell pottery lamp) render with crisp line weight and balanced scale.",
+    "action": "No further action needed."
+  },
+  "cloud-bedroom-a": {
+    "status": "pass",
+    "digest": "5a0e396f65a672b5752a110ad1e446dedcbf221d655b803711191c1a769dbe9f",
+    "observation": "Moonbeam Cloud Bedroom matches 05-Cloud-Bedroom.png left plate: sheer lavender canopy curtains, twilight sky wall, puffy white cloud bed with gold star pillow, crescent-and-stars hanging mobile, and crescent moon rug.",
+    "action": "No further action needed."
+  },
+  "cloud-bedroom-b": {
+    "status": "pass",
+    "digest": "301bdb0113af6250dbd012a112d54ebb23da7cb85070b82891792c7c1e429208",
+    "observation": "Sunrise Cloud Bedroom matches 05-Cloud-Bedroom.png right plate: warm peach canopy drapes, sunset-pink sky, scalloped sunrise shell cloud bed with rainbow cloud pillow, radiant golden sun mobile, and pom-pom fringed mat.",
+    "action": "No further action needed."
+  },
+  "cloud-bedroom-items": {
+    "status": "pass",
+    "digest": "29b8a754e4db838d22efe19c315026d016b62d81ba3f60639cfc7de05dc0baa4",
+    "observation": "All 6 Cloud Bedroom items (lilac cloud bed, peach sunrise bed, moon mobile, sun mobile, star pillow, rainbow pillow) render cleanly with soft storybook highlights.",
+    "action": "No further action needed."
+  },
+  "dream-bedroom-a": {
+    "status": "pass",
+    "digest": "6b2d3107afe112b75e95ad699221e7e5ae8f0346d371481ca4a5dd072be60d04",
+    "observation": "Treehouse Hideaway matches 06-Dream-Bedroom.png left plate: pitched-roof timber loft bed with book cubby, ladder, teal slide, festive bunting, mint pouffe, coral braided rug, and star desk light.",
+    "action": "No further action needed."
+  },
+  "dream-bedroom-b": {
+    "status": "pass",
+    "digest": "da5ac2804281283635fcf9ae228a5f7bb157e86aea4613a8ac53bb47ef2e6848",
+    "observation": "Sail Loft matches 06-Dream-Bedroom.png right plate: navy wooden sailboat loft with ship's wheel, porthole, cream sail, maritime signal flags, recessed book hull, curved slide, wave rug, trunk, and red-striped lighthouse lamp.",
+    "action": "No further action needed."
+  },
+  "dream-bedroom-items": {
+    "status": "pass",
+    "digest": "a3207f7cea9afa06d3c2386c4dac1de89ac2b671c2c1f70d419518139425844e",
+    "observation": "All 6 Dream Bedroom items (treehouse loft, sailboat loft, star bedside light, lighthouse lamp, coral braided rug, ocean wave rug) render cleanly at cohesive line weight.",
+    "action": "No further action needed."
+  },
+  "kitchen-a": {
+    "status": "pass",
+    "digest": "e5598186d1481d644ba04fd080491466f2200824d6e60dfc731527aadfcc0188",
+    "observation": "Lemon Drizzle Kitchen matches 07-Kitchen.png left plate: powder-blue tiled wall, hanging copper saucepans, sage-and-cream range cooker with copper kettle flush on hob, wooden prep island with lemon bowl and striped cloth.",
+    "action": "No further action needed."
+  },
+  "kitchen-b": {
+    "status": "pass",
+    "digest": "a0262215cc87d49a925b764eb060db9f2c80600db3bc048a3690940eb0537b4b",
+    "observation": "Cherry Pie Kitchen matches 07-Kitchen.png right plate: dusty-rose checked tiles, red gingham curtains, cherry canisters and daisy jug, ruby-red range cooker with cherry teapot on hob, and lattice cherry pie flush on timber island.",
+    "action": "No further action needed."
+  },
+  "kitchen-items": {
+    "status": "pass",
+    "digest": "dfe29c20d98bd7cff9a72efca2199ceb22679ed0df3055ba1d954b34ef72804f",
+    "observation": "All 6 Kitchen items (cream range, cherry red range, copper kettle, cherry teapot, bowl of lemons, lattice cherry pie) are crisp and proportionally consistent.",
+    "action": "No further action needed."
+  },
+  "potion-kitchen-a": {
+    "status": "pass",
+    "digest": "473d95b0ad0a3b4dda9d9b245e16da6464cff2e69e1d32d41faee9c1e3733ed2",
+    "observation": "Moonlight Cauldron matches 08-Potion-Kitchen.png left plate: purple stone alcove, glowing bottles on shelves, amethyst crystal cluster, bubbling midnight cauldron with rising mint vapour, golden starry hanging lantern, and solid opaque carved stone grimoire plinth.",
+    "action": "Verified Phase 5 Round 2 fix making the lower-right stone plinth fully opaque with zero wall mortar bleed-through; before-capture archived as before--r2--potion-kitchen-a--laptop.png."
+  },
+  "potion-kitchen-b": {
+    "status": "pass",
+    "digest": "44879c778af9f4b1967c112fcd6105455c809f000ff1e2c1023b7ef23ed55816",
+    "observation": "Copper Alembic Kitchen matches 08-Potion-Kitchen.png right plate: warm herbal shelves, gleaming copper cauldron over glowing fire stones, glass coil still, glowing moon crystal cluster, and hanging herbal chandelier.",
+    "action": "No further action needed."
+  },
+  "potion-kitchen-items": {
+    "status": "pass",
+    "digest": "3ce81457607bb97dc8730d6bc25a3d1c11dd4e14edce2fa9c9aab806ba02f4f6",
+    "observation": "All 6 Potion Kitchen items (midnight crescent cauldron, copper fire cauldron, amethyst cluster, glowing teal moonstone cluster, starry brass lantern, hanging herb bundle) render cleanly.",
+    "action": "No further action needed."
+  },
+  "art-studio-a": {
+    "status": "pass",
+    "digest": "03fcfd7901a39fb64d493b9160d32642a28940946abb941937ef7b3ca2ffdd41",
+    "observation": "Sunny Painter's Studio matches 09-Art-Studio.png left plate: butter-yellow wall, arched garden window, sunflower ceramic jug, rainbow paint pots on windowsill, wooden tripod easel with landscape painting, wooden palette, stool, and braided coral rug.",
+    "action": "No further action needed."
+  },
+  "art-studio-b": {
+    "status": "pass",
+    "digest": "9b5225acda4d5f12e33bb10aea6d4eb973351d706e616a76466d5a771640c946",
+    "observation": "Printmaker's Studio matches 09-Art-Studio.png right plate: slate-blue wall, hanging fish linocut prints on twine, printing press table with red ink brayer tray and apron, gingham rug, and cobalt-blue wildflower ceramic brush pot.",
+    "action": "Verified Phase 5 Round 2 fix replacing the face-like ceramic motif on art-studio-pot-b with delicate blue wildflower blossoms; before-capture archived as before--r2--art-studio-b--laptop.png."
+  },
+  "art-studio-items": {
+    "status": "pass",
+    "digest": "17aa49841e56dd19f6aa0dd4d98d8647f91c89ec37675cd69cab0ea08e44f7f8",
+    "observation": "All 6 Art Studio items (wooden easel, printing press table, paint palette, ink roller tray, sunflower jug, blue floral brush pot) render crisply with refined shading.",
+    "action": "Verified Phase 5 Round 2 floral motif update on art-studio-pot-b; before-capture archived as before--r2--art-studio-items--strip.png."
+  },
+  "playroom-a": {
+    "status": "pass",
+    "digest": "c35f26c6a669b3cadd03430bf0283c58287c89eee7680a050dcf4fad2e59dc24",
+    "observation": "Toy Box Playroom matches 10-Playroom.png left plate: sunny striped wallpaper, colourful bunting, arched window, carved crimson rocking horse with gold stars, striped rug, wooden train, block castle, and teddy shelf.",
+    "action": "No further action needed."
+  },
+  "playroom-b": {
+    "status": "pass",
+    "digest": "9ba1ef8a533727e8864dddd064fd4a9d096f07ac0b968feefc9c45d57866f4c9",
+    "observation": "Puppet Theatre Playroom matches 10-Playroom.png right plate: blue-and-gold starry puppet stage with crimson curtains, red parade drum with drumsticks, checkerboard red-and-cream rug, and fox hand puppet beside books.",
+    "action": "No further action needed."
+  },
+  "playroom-items": {
+    "status": "pass",
+    "digest": "6390c19a3cc1999ff6bbd5a23453d0995fbcad4638fb1118bf239bd6070ab051",
+    "observation": "All 6 Playroom items (crimson rocking horse, puppet theatre, wooden toy train, snare drum, teddy bear, fox puppet) match the board silhouettes and warmth cleanly.",
+    "action": "No further action needed."
+  },
+  "secret-garden-a": {
+    "status": "pass",
+    "digest": "34dbda6707abd46b3b205285d97491d4cbfc6504a879ca951eaf847c6759590a",
+    "observation": "Fairy Door Garden matches 11-Secret-Garden.png left plate: lush ivy-covered dark greenery with fairy lights, round timber fairy door framed in blossom vines, stepping stones, carved stone birdbath with perched songbird, yellow watering can, and pink foxgloves.",
+    "action": "No further action needed."
+  },
+  "secret-garden-b": {
+    "status": "pass",
+    "digest": "4f23ffa2fa21e7619418238cd6c1490b2267a562727f9110f61d84bd5a1e6e47",
+    "observation": "Twilight Wisteria Garden matches 11-Secret-Garden.png right plate: deep indigo evening sky, trailing purple wisteria clusters, teal round garden door with glowing window, glowing fireflies, blue ceramic lily fountain, brass ground lantern, and blue hydrangea pot.",
+    "action": "No further action needed."
+  },
+  "secret-garden-items": {
+    "status": "pass",
+    "digest": "9184605def57dd155acf773b56afc8edd7288ad603a8f3d10b98cb458e8ae561",
+    "observation": "All 6 Secret Garden items (green fairy door, teal round door, stone birdbath, blue lily fountain, brass watering can, brass garden lantern) are richly detailed and crisp.",
+    "action": "No further action needed."
+  },
+  "music-room-a": {
+    "status": "pass",
+    "digest": "32e76e002a0528a3a840b882968bc79032b95fb9fd655db9ab218b972dd98d4a",
+    "observation": "Concert Parlour matches 12-Music-Room.png left plate: claret striped wallpaper, crimson curtain, glossy black grand piano with sheet music and bench, upright violin, brass floor lamp, crimson bordered rug, and side table with pink flowers.",
+    "action": "No further action needed."
+  },
+  "music-room-b": {
+    "status": "pass",
+    "digest": "2916d2dca9a55fc9a422e2b02a6ff36c858bfb77dec785da0387b6329bb7089f",
+    "observation": "Golden Harp Parlour matches 12-Music-Room.png right plate: sage-blue wall, sunlit sheer curtains, carved golden concert harp with floral stool, wooden music stand with sheet music, vintage brass gramophone, and pale floral rug.",
+    "action": "No further action needed."
+  },
+  "music-room-items": {
+    "status": "pass",
+    "digest": "4064431da36520944b5fd9530237eeeb4d350b1e792fb014390a95c7f9002024",
+    "observation": "All 6 Music Room items (grand piano, golden concert harp, violin, sheet-music stand, floor lamp, brass gramophone) match proportions and craftsmanship cleanly.",
+    "action": "No further action needed."
+  },
+  "conservatory-a": {
+    "status": "pass",
+    "digest": "dbd45978708655db6c918673e1b17da9908674eff39f0b8f56942314e96752ce",
+    "observation": "Citrus Glasshouse matches 13-Conservatory.png left plate: arched iron-and-glass dome ceiling with soft botanical backdrop, checkerboard tile floor, orange tree in terracotta pot, tiered corner plant stand, and wicker armchair with floral cushion and folded blanket.",
+    "action": "No further action needed."
+  },
+  "conservatory-b": {
+    "status": "pass",
+    "digest": "4b4af78208212d480e01c4680e30e1b98b49c0c869d3a815ff34d2e231e5d246",
+    "observation": "Fern Solarium matches 13-Conservatory.png right plate: vaulted glass roof with ceiling-hung trailing ivy baskets (using ceiling subAnchor), lush potted fern urn, circular daisy tile inlay, woven rattan loveseat with leaf pillows, and blue watering can.",
+    "action": "No further action needed."
+  },
+  "conservatory-items": {
+    "status": "pass",
+    "digest": "f72403422007276671f834cbb7cf8f8c44f33006ef5eec44460a16b1688d3558",
+    "observation": "All 6 Conservatory items (wicker armchair, rattan loveseat, potted citrus tree, terracotta fern urn, tiered plant stand, hanging trailing basket) render crisply at unified scale.",
+    "action": "No further action needed."
+  },
+  "observatory-a": {
+    "status": "pass",
+    "digest": "a6df32c1c91d4d06cb5103ce9c7aa3a35124786a3cf756c0304cc66efbb0feef",
+    "observation": "Starlight Dome matches 14-Observatory.png left plate: ribbed cobalt dome glittering with stars, Nano Banana refined brass tripod telescope, celestial globe on oak desk, constellation wall chart, brass dome lantern, starry circular rug, and bookcase.",
+    "action": "No further action needed."
+  },
+  "observatory-b": {
+    "status": "pass",
+    "digest": "bab191761c96da856edfd51ff9ad6fff560655b2a1b188977588d0e036d5d198",
+    "observation": "Aurora Observatory matches 14-Observatory.png right plate: teal-and-emerald aurora ribbons across the dome sky, sleek silver refractor telescope, rotating brass solar system orrery on desk, luminous glass moon lamp, and ringed-planet rug.",
+    "action": "No further action needed."
+  },
+  "observatory-items": {
+    "status": "pass",
+    "digest": "71f7c5b8bac97d9f6ed16f6c61818e759233dc658bb2244631504925c67abebc",
+    "observation": "All 6 Observatory items (brass telescope, silver telescope, celestial globe, brass orrery, brass lantern, glowing moon sphere lamp) look refined and readable.",
+    "action": "No further action needed."
+  },
+  "rooftop-garden-a": {
+    "status": "pass",
+    "digest": "e5518664a352bcc4aea8831203f95a02b07002c27734e08a0c090fef202fd36d",
+    "observation": "Rose Pergola Terrace matches 15-Rooftop-Garden.png left plate: sunlit blue sky over village rooftops, pink-rose wooden pergola, wrought-iron bistro table and two cushioned chairs, rose teapot service, topiary pots, and pink flower planters.",
+    "action": "No further action needed."
+  },
+  "rooftop-garden-b": {
+    "status": "pass",
+    "digest": "d4c34d8f4e8f12186eafe3b0ea8d79349c957726841763ac69f3d352540ac7a4",
+    "observation": "Sunset Wisteria Terrace matches 15-Rooftop-Garden.png right plate: peach-and-lavender dusk sunset sky, purple wisteria pergola with hanging golden lanterns, suspended wooden porch swing with striped cushions, wooden bench with woven picnic basket and peach plate, and lavender/hydrangea ceramic planters.",
+    "action": "No further action needed."
+  },
+  "rooftop-garden-items": {
+    "status": "pass",
+    "digest": "9217bad4a963a53b4aa6e0ba01353adfb67092f1f04bdd628dcaf9a632494ffe",
+    "observation": "All 6 Rooftop Garden items (bistro set, hanging porch swing, rose tea service, woven picnic basket, rose planter pot, lavender ceramic pot) are cleanly shaded and grounded.",
+    "action": "No further action needed."
+  },
+  "sign-in": {
+    "status": "pass",
+    "digest": "0c4583c318c65dd7471d8544cb80a87f535c0e42441b489568b06717ab4e8698",
+    "observation": "Matches Views/01-Sign-in-House-Living.png panel 1: arched honey-oak parchment card with brass star crown, One More Storey ribbon, illustrated green arched cottage door, Username and Password inputs with Show toggle, and Come in button.",
+    "action": "No further action needed."
+  },
+  "cutaway": {
+    "status": "pass",
+    "digest": "ea46741478d56f7963f7d8e461253240d95b3f76904314182541d47c88b004af",
+    "observation": "Matches Views/01-Sign-in-House-Living.png panel 2: mobile cutaway view displays all 15 open rooms cleanly with points/keys pills, Cutaway/Room list and Storey 1-5 selectors, quick house summary actions, and unobstructed bottom navigation bar.",
+    "action": "Verified Phase 5 Round 2 sticky mobile bottom nav + full-page scroll capture fix eliminating mid-page nav bar overlap; before-capture archived as before--r2--cutaway--phone.png."
+  },
+  "living-room-focus": {
+    "status": "pass",
+    "digest": "e19f1a77ca33681ed70dd5a613d62745e2ad6df051311ab5f80d9196bc199e28",
+    "observation": "Matches Views/01-Sign-in-House-Living.png panel 3: focused Living Room arch card with Golden Bookmark displayed on the shelf, Meadow rug equipped, and large Open bookshelf, Decorate, My house, and My books actions.",
+    "action": "No further action needed."
+  },
+  "bookshelf": {
+    "status": "pass",
+    "digest": "2f7e4e754fa9a9901e341101c34f8f84c6685340a514bc0d2447aceb9b8d1b24",
+    "observation": "Matches Views/02-Bookshelf-and-Find.png panel 1: Reading/Finished/Want to read/Favourites tabs with counts, title filter, Willow Wood card with illustrated cover, 60% read badge, Log progress button, heart icon, and Find a book CTA.",
+    "action": "No further action needed."
+  },
+  "find-book": {
+    "status": "pass",
+    "digest": "668f55996c666d593957af5707dd2d9502c174dc0796b1a46ec173366f55573e",
+    "observation": "Matches Views/02-Bookshelf-and-Find.png panel 2: Willow query returns Willow Wood, Willow Lake, and Little Willow with distinct vector covers, page counts, green + buttons, Add by hand CTA, and Back to My bookshelf completely unobstructed above bottom nav.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix so Back to My bookshelf renders cleanly in full."
+  },
+  "book-detail": {
+    "status": "pass",
+    "digest": "8440829d145b1cf414f7c27d7e5ac90b839cffb4299fbbc1adb8774c0c1b1991",
+    "observation": "Matches Views/02-Bookshelf-and-Find.png panel 3: Willow Wood large illustrated cover on wooden shelf ledge, author, 687 known words, At my level, Willow Tales (1 of 3), 40 points preview, Start reading, Save for later, Add to favourites, and Back link all crisp.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix clearing Add to favourites and Back link completely."
+  },
+  "choose-format": {
+    "status": "pass",
+    "digest": "b8ad96d12e07adf6d686b5b7e3846902b2160ec9721d02f67640bd61ddb4dec3",
+    "observation": "Matches Views/10-Reading-Modes.png panel 1: How are you reading? chooser displays Willow Wood cover above crisp vector Paper book and Kindle buttons.",
+    "action": "Verified Phase 1 fix replacing raw emoji with library-reading-paper and library-reading-device SVG artwork."
+  },
+  "log-paper": {
+    "status": "pass",
+    "digest": "8a768e06a7f38bf0805ab1ac33e694e42173c4804856bf3485267fbba459d6ce",
+    "observation": "Matches Views/10-Reading-Modes.png panel 2: 60% progress bar, explicit zero-incremental-points explanation, Current page (24) and Total pages (40) inputs, Save progress and I finished it! buttons, and side-by-side Switch to Kindle / Back to book links.",
+    "action": "No further action needed."
+  },
+  "log-kindle": {
+    "status": "pass",
+    "digest": "9ef471b4d60b6859b774ac5cec65b6d367297d9840f8304647e547a7dfff50f5",
+    "observation": "Matches Views/10-Reading-Modes.png panel 3: 60% progress bar, centered 60 value between circular - and + steppers, manual entry reassurance, Save progress, I finished it!, and horizontally paired Switch to Paper book / Back to book links.",
+    "action": "Verified Phase 5 Round 2 fixes centering the Kindle percentage input (hiding spinbuttons) and aligning bottom links side-by-side; before-capture archived as before--r2--log-kindle--phone.png."
+  },
+  "finish-ready": {
+    "status": "pass",
+    "digest": "0116bbd00fd70a8df0a460694b888968db2361a80aa25e696de8319d489c79f0",
+    "observation": "Matches Views/03-Finish-and-Choose-Room.png panel 1: Ready to finish this book? shows full 100% bar, explicit +40 points first-completion confirmation box, primary I finished it! CTA, and Cancel button.",
+    "action": "No further action needed."
+  },
+  "finish-celebrate": {
+    "status": "pass",
+    "digest": "e75c68f1fd865a98c93ef15e8e3516c7fac5fcf18c62b5f043ce770abe0dac39",
+    "observation": "Matches Views/03-Finish-and-Choose-Room.png panel 2: Book finished! shows Willow Wood with golden bookmark ribbon, +40 points (40 available / 40 lifetime), Golden Bookmark treasure banner, and Choose a room, See my shelf, and Decorate actions unobstructed.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix so Decorate CTA sits cleanly above bottom bar."
+  },
+  "choose-room": {
+    "status": "pass",
+    "digest": "6b7818d9e17b1d5d778af5c75d5585bf0cc267beeab166d9afabcdb415f9475c",
+    "observation": "Matches Views/03-Finish-and-Choose-Room.png panel 3: A new room! presents non-sequential choices (Enchanted Library, Observatory, Art Studio) with live room previews, See all (14 rooms), Open Enchanted Library, and Choose later unobstructed.",
+    "action": "Verified Phase 5 Round 2 Enchanted Library lantern fix and sticky bottom nav capture fix."
+  },
+  "work-history": {
+    "status": "pass",
+    "digest": "ee97c05b9346117d1ca931751dfc779dffd8ac1947f2dacb233c4c40ead8f55f",
+    "observation": "Matches Views/09-Reread.png panel 1: Finished Willow Wood displays Read once / 40 points earned, Read again button, In favourites toggle, and Reading history card showing Read #1 Paper book with date and +40 points pill.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix clearing In favourites and Back to My bookshelf."
+  },
+  "reread-start": {
+    "status": "pass",
+    "digest": "0284d5f84c04c04a3cd56741ccb9f54de6b5e22aa6de625761d8b84b5cbe8192",
+    "observation": "Matches Views/09-Reread.png panel 2: Second read confirmation clearly shows Willow Wood cover, Second read pill, 20 points half-reward preview, Start again CTA, and Back button.",
+    "action": "No further action needed."
+  },
+  "reread-progress": {
+    "status": "pass",
+    "digest": "9492b070b6efff59143aaadcde63aec8ff42651992914ba084031bbf5894e611",
+    "observation": "Matches Views/09-Reread.png panel 3: My progress golden reread bar at 60% with centered Kindle percentage input, -/+ steppers, Save progress, I finished it!, and side-by-side footer links.",
+    "action": "Verified Phase 5 Round 2 Kindle percentage centering and side-by-side footer links fix."
+  },
+  "edit-slots": {
+    "status": "pass",
+    "digest": "3df26e23b5a7be22bc3ec4982801b427bf9dbe621f20923c2d2571dba5e9dd36",
+    "observation": "Matches Views/04-Decorate-Room.png panel 1: Living Room displays + badges on available slots and green check on Rug, 40 available / 40 lifetime pills, slot selector chips, style filters, custom rug previews with point costs, and Done button.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix removing mid-page overlap over style filters."
+  },
+  "rug-preview": {
+    "status": "pass",
+    "digest": "55b1c3b22e7a7a8e801fd3668a1a8a726455681c51a887ecba3da2a44193d4af",
+    "observation": "Matches Views/04-Decorate-Room.png panel 2: Try rug renders Meadow rug live on the Living Room floorboards before purchase, highlights Meadow rug, states cancel any time for free, and shows Buy for 25 ★ and Cancel buttons cleanly.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix removing mid-page overlap."
+  },
+  "rug-saved": {
+    "status": "pass",
+    "digest": "8bb0c9ae1a8cf5b60ecb77701072e7227ee54b9ce4889c79ea75abcf0dbbafe9",
+    "observation": "Matches Views/04-Decorate-Room.png panel 3: Post-purchase state shows 15 available / 40 lifetime, Meadow rug permanently equipped with ✓ Saved banner and In room pill, and clean Done CTA.",
+    "action": "No further action needed."
+  },
+  "treasures": {
+    "status": "pass",
+    "digest": "402efb931aa847555206457ffab2eba2e906b6e55836cc3b7bb98f19701fe603",
+    "observation": "Matches Views/06-Treasures.png panel 1: All 8 reading treasures render with custom vector art, progress meters, Golden Bookmark unlocked and marked In Living Room, and remaining 7 locked with clear lock badges and honest progress counts.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix clearing Reading Chair card completely."
+  },
+  "treasure-detail": {
+    "status": "pass",
+    "digest": "7f0d1eaf7d4bfcfde0a793e8855bf28529c3124fd15e0979e76d822f9b5d3044",
+    "observation": "Matches Views/06-Treasures.png panel 2: Golden Bookmark medallion, First finished book milestone card (1 of 1 book), room selector, Display CTA, Keep in My treasures instead, and Back to My treasures all crisp and unobstructed.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix clearing lower action buttons."
+  },
+  "treasure-equipped": {
+    "status": "pass",
+    "digest": "31b3a8a5f349ff2717204e535f48b8c716eca5780a70c103d9047e12fa97832a",
+    "observation": "Matches Views/06-Treasures.png panel 3: On my shelf confirms Golden Bookmark displayed inside Living Room's bookshelf with Done and Back to My treasures buttons.",
+    "action": "No further action needed."
+  },
+  "visit-settings": {
+    "status": "pass",
+    "digest": "3bd003e8ca158c7f3236a3cf77dd5e9f8d5eaa20c9bbbfcdd66d544d9e979c4d",
+    "observation": "Matches Views/05-Visits.png panel 1: My house key with ribboned brass key illustration, Allow visits toggle, Player ID pill (RBN-75), masked visit secret, opt-in finished-books toggle with privacy note, and Change secret / Close visits / Visit a house actions.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix clearing Close visits and Visit a house buttons."
+  },
+  "visit-enter": {
+    "status": "pass",
+    "digest": "07c6aaaab3c40819862a2897a467f74d739b1e847f3a02bb3210c9d7450b7a46",
+    "observation": "Matches Views/05-Visits.png panel 2: Visit a house gate shows cottage door art, Player ID and Visit secret inputs with Show toggle, explicit reminder never to enter a login password, and Visit / Go home buttons unobstructed.",
+    "action": "Verified Phase 5 Round 2 sticky bottom nav fix clearing Visit and Go home buttons."
+  },
+  "visit-guest": {
+    "status": "pass",
+    "digest": "3e631ba2a34a955e699efc8013ca882989a655f093c4c3e27683fc47e27db088",
+    "observation": "Matches Views/05-Visits.png panel 3: Read-only guest room view displays ★ Guest ★ badges, Robin's Enchanted Library (with fixed solid lantern feet), zero edit controls or private points, and Back to Robin's house / Go home buttons.",
+    "action": "Verified Enchanted Library lantern fix propagated into guest room view."
+  },
+  "desktop-choose": {
+    "status": "pass",
+    "digest": "c6d7380ce9361fac5f3fd254a051b4f63f05499e73cd6f3fbe1dde315ba66921",
+    "observation": "Matches Views/07-Desktop-Choose-Room.png: 1440px laptop top bar with available/lifetime/3 room keys pills, left 15-room cutaway showing 3 open rooms and highlighted Observatory curtain, and right 3 new rooms! chooser with Observatory and Secret Garden previews.",
+    "action": "Verified Bedroom A nightstand/lamp fix propagated into cutaway on desktop chooser."
+  },
+  "desktop-decorate": {
+    "status": "pass",
+    "digest": "e66575cdf9804bb4eb5e7e02d298220add5e820600f17d35583aaa3cf3b9d6ab",
+    "observation": "Matches Views/08-Desktop-Decorate.png: 1440px laptop two-column decorator pairs the large Living Room live Meadow rug preview + slot chips on the left with style filters, custom rug thumbnails, Buy for 25 ★, and Cancel on the right.",
+    "action": "No further action needed."
+  },
+  "parent-readers": {
+    "status": "pass",
+    "digest": "4329dd1a8b4e9e7e00eeab410fbbb61cf966d2ca37bc652f8d311a1a20ca40bc",
+    "observation": "Supporting parent screen renders cleanly in 3-column laptop grid and single-column phone stack, showing each reader's balances, open rooms, challenge selector, Reset login, View bookshelf, Close visits on open host, and Add a reader form with full 8+ characters placeholder visible beside Show.",
+    "action": "Verified Phase 5 Round 2 password placeholder clearance and mobile sticky bottom nav fix; before-capture archived as before--r2--parent-readers--laptop.png."
+  },
+  "parent-queue": {
+    "status": "pass",
+    "digest": "15134d3fcd43d084a0bfbdb6794ed84201c7bf3954b691f77f7f6114375b8a96",
+    "observation": "Supporting pending & metadata queue displays all 6 family catalogue works cleanly without truncation, pending impact preview for The Lantern Mystery, wordless checkbox, word-band and exact word-count inputs, series fields, per-reader difficulty selectors, and duplicate work merge controls at both laptop and phone sizes.",
+    "action": "Verified Phase 5 Round 2 fix removing the tight inner max-height clip on Family catalogue and mobile sticky bottom nav fix; before-capture archived as before--r2--parent-queue--laptop.png."
+  },
+  "parent-balance": {
+    "status": "pass",
+    "digest": "7db60df2d300699fc4002b984f48d827a616b9951b2f52818575ccb43d6b07ce",
+    "observation": "Supporting balance & export screen presents all 15 room thresholds, all 10 shop categories across Standard/Special/Luxury tiers (4-column desktop table and stacked 3-column mobile cards with zero horizontal clipping), all 13 word bands, Preview effect, Save balance settings, and Export family reading history (JSON).",
+    "action": "Verified Phase 5 Round 2 responsive Shop prices mobile layout fix and mobile sticky bottom nav fix; before-capture archived as before--r2--parent-balance--phone.png."
+  },
+  "vectors": {
+    "status": "pass",
+    "digest": "cece9f8f8e9c4501c38623a8a3f1c85affc58429bbf1d221a1479215a6ac561f",
+    "observation": "All 318 standalone exported SVGs in artifacts/oms/svg/ (155/155 required contract IDs plus 163 room-support and shared-shop vectors) pass strict XML/security/zero-raster validation (npm run art:check) and were visually examined across the 75-asset shared contact sheet, 30 room renders, 15 6-item strips, 2 cutaway house states, and 5 mixed-storey captures.",
+    "action": "Full 318-SVG batch review recorded in docs/qa/one-more-storey/vector-batch-log.md; all Phase 1 and Phase 5 Round 2 vector corrections verified in fresh captures."
+  }
+}

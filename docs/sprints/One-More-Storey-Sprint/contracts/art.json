@@ -1,0 +1,914 @@
+{
+  "usage": "IDs are export names. Match the figures in the plates. Named positions are semantic. Add surfaces, trim, props, states and UI beyond the enumerated minimum.",
+  "rooms": [
+    {
+      "room": "living-room",
+      "plate": "design/Rooms/01-Living-Room.png",
+      "page": 2,
+      "shell": "living-room-shell",
+      "lookNames": [
+        "Strawberry Sunday",
+        "Moonbeam Velvet"
+      ],
+      "pairs": [
+        {
+          "position": "seat",
+          "a": {
+            "id": "living-room-seat-a",
+            "name": "Strawberry wing chair"
+          },
+          "b": {
+            "id": "living-room-seat-b",
+            "name": "Blueberry star chair"
+          }
+        },
+        {
+          "position": "side-light",
+          "a": {
+            "id": "living-room-side-light-a",
+            "name": "Toadstool lamp"
+          },
+          "b": {
+            "id": "living-room-side-light-b",
+            "name": "Crescent lamp"
+          }
+        },
+        {
+          "position": "rug",
+          "a": {
+            "id": "living-room-rug-a",
+            "name": "Meadow rug"
+          },
+          "b": {
+            "id": "living-room-rug-b",
+            "name": "Stardust rug"
+          }
+        }
+      ],
+      "artDirection": "Keep the arched window, shelf opening and seat baseline fixed. Include berry and star wallpaper, matching wall art and brass reading light. The pictured shelf is a live reading record."
+    },
+    {
+      "room": "enchanted-library",
+      "plate": "design/Rooms/02-Enchanted-Library.png",
+      "page": 3,
+      "shell": "enchanted-library-shell",
+      "lookNames": [
+        "The Golden Pages",
+        "Firefly Hollow"
+      ],
+      "pairs": [
+        {
+          "position": "lectern",
+          "a": {
+            "id": "enchanted-library-lectern-a",
+            "name": "Mahogany star lectern"
+          },
+          "b": {
+            "id": "enchanted-library-lectern-b",
+            "name": "Tree root lectern"
+          }
+        },
+        {
+          "position": "lantern",
+          "a": {
+            "id": "enchanted-library-lantern-a",
+            "name": "Brass lantern"
+          },
+          "b": {
+            "id": "enchanted-library-lantern-b",
+            "name": "Firefly jar"
+          }
+        },
+        {
+          "position": "book",
+          "a": {
+            "id": "enchanted-library-book-a",
+            "name": "Celestial spellbook"
+          },
+          "b": {
+            "id": "enchanted-library-book-b",
+            "name": "Leaf-bound tome"
+          }
+        }
+      ],
+      "artDirection": "Protect the circular oak arch. Layer hovering books, shelf contents, light pools, ivy, rug and motes independently. The loose illustrated covers can open on the lectern."
+    },
+    {
+      "room": "reading-room",
+      "plate": "design/Rooms/03-Reading-Room.png",
+      "page": 4,
+      "shell": "reading-room-shell",
+      "lookNames": [
+        "The Orchard Window",
+        "Wildflower Window"
+      ],
+      "pairs": [
+        {
+          "position": "bench",
+          "a": {
+            "id": "reading-room-bench-a",
+            "name": "Sage window chest"
+          },
+          "b": {
+            "id": "reading-room-bench-b",
+            "name": "Plum window chest"
+          }
+        },
+        {
+          "position": "cushion",
+          "a": {
+            "id": "reading-room-cushion-a",
+            "name": "Pear cushion"
+          },
+          "b": {
+            "id": "reading-room-cushion-b",
+            "name": "Wildflower cushion"
+          }
+        },
+        {
+          "position": "tabletop",
+          "a": {
+            "id": "reading-room-tabletop-a",
+            "name": "Book basket"
+          },
+          "b": {
+            "id": "reading-room-tabletop-b",
+            "name": "Daisy pitcher"
+          }
+        }
+      ],
+      "artDirection": "Keep the arched window and glazing visible. Allow switched bench upholstery, sleeping cat, vines, mat, cushion and side accessories."
+    },
+    {
+      "room": "bedroom",
+      "plate": "design/Rooms/04-Bedroom.png",
+      "page": 5,
+      "shell": "bedroom-shell",
+      "lookNames": [
+        "Rose Quilt",
+        "Bluebell Cottage"
+      ],
+      "pairs": [
+        {
+          "position": "bed",
+          "a": {
+            "id": "bedroom-bed-a",
+            "name": "Brass bed"
+          },
+          "b": {
+            "id": "bedroom-bed-b",
+            "name": "Blue spindle bed"
+          }
+        },
+        {
+          "position": "bedside",
+          "a": {
+            "id": "bedroom-bedside-a",
+            "name": "Pleated lamp"
+          },
+          "b": {
+            "id": "bedroom-bedside-b",
+            "name": "Bluebell lamp"
+          }
+        },
+        {
+          "position": "linen",
+          "a": {
+            "id": "bedroom-linen-a",
+            "name": "Rose quilt"
+          },
+          "b": {
+            "id": "bedroom-linen-b",
+            "name": "Blue striped quilt"
+          }
+        }
+      ],
+      "artDirection": "Layer the selected quilt on the selected frame. Include curtains, side tables, picture and rug. Never double-render bedding."
+    },
+    {
+      "room": "cloud-bedroom",
+      "plate": "design/Rooms/05-Cloud-Bedroom.png",
+      "page": 6,
+      "shell": "cloud-bedroom-shell",
+      "lookNames": [
+        "Moon Milk",
+        "Peach Sunrise"
+      ],
+      "pairs": [
+        {
+          "position": "bed",
+          "a": {
+            "id": "cloud-bedroom-bed-a",
+            "name": "Lilac cloud bed"
+          },
+          "b": {
+            "id": "cloud-bedroom-bed-b",
+            "name": "Peach shell cloud bed"
+          }
+        },
+        {
+          "position": "mobile",
+          "a": {
+            "id": "cloud-bedroom-mobile-a",
+            "name": "Moon mobile"
+          },
+          "b": {
+            "id": "cloud-bedroom-mobile-b",
+            "name": "Sun mobile"
+          }
+        },
+        {
+          "position": "cushion",
+          "a": {
+            "id": "cloud-bedroom-cushion-a",
+            "name": "Star pillow"
+          },
+          "b": {
+            "id": "cloud-bedroom-cushion-b",
+            "name": "Rainbow pillow"
+          }
+        }
+      ],
+      "artDirection": "Align soft clouds with the same floor. Match canopy, curtains and ceiling support across both sky palettes. Separate the glow from the mobile."
+    },
+    {
+      "room": "dream-bedroom",
+      "plate": "design/Rooms/06-Dream-Bedroom.png",
+      "page": 7,
+      "shell": "dream-bedroom-shell",
+      "lookNames": [
+        "Treehouse Hideaway",
+        "The Sail Loft"
+      ],
+      "pairs": [
+        {
+          "position": "loft",
+          "a": {
+            "id": "dream-bedroom-loft-a",
+            "name": "Treehouse with slide"
+          },
+          "b": {
+            "id": "dream-bedroom-loft-b",
+            "name": "Sailboat with slide"
+          }
+        },
+        {
+          "position": "lamp",
+          "a": {
+            "id": "dream-bedroom-lamp-a",
+            "name": "Star light"
+          },
+          "b": {
+            "id": "dream-bedroom-lamp-b",
+            "name": "Lighthouse light"
+          }
+        },
+        {
+          "position": "rug",
+          "a": {
+            "id": "dream-bedroom-rug-a",
+            "name": "Coral braid"
+          },
+          "b": {
+            "id": "dream-bedroom-rug-b",
+            "name": "Wave rug"
+          }
+        }
+      ],
+      "artDirection": "Build both lofts as silhouettes with integrated slide bounds. Preserve floor space for the mat. Include shelf books, windows, bunting and trim."
+    },
+    {
+      "room": "kitchen",
+      "plate": "design/Rooms/07-Kitchen.png",
+      "page": 8,
+      "shell": "kitchen-shell",
+      "lookNames": [
+        "Lemon Drizzle",
+        "Cherry Pie"
+      ],
+      "pairs": [
+        {
+          "position": "cooker",
+          "a": {
+            "id": "kitchen-cooker-a",
+            "name": "Cream range"
+          },
+          "b": {
+            "id": "kitchen-cooker-b",
+            "name": "Cherry range"
+          }
+        },
+        {
+          "position": "hob",
+          "a": {
+            "id": "kitchen-hob-a",
+            "name": "Copper kettle"
+          },
+          "b": {
+            "id": "kitchen-hob-b",
+            "name": "Cherry teapot"
+          }
+        },
+        {
+          "position": "island",
+          "a": {
+            "id": "kitchen-island-a",
+            "name": "Lemon bowl"
+          },
+          "b": {
+            "id": "kitchen-island-b",
+            "name": "Lattice pie"
+          }
+        }
+      ],
+      "artDirection": "Keep the hob and island tops aligned. Include tile, cabinetry, window, pans, island, tea towel and compatible independent countertop decor."
+    },
+    {
+      "room": "potion-kitchen",
+      "plate": "design/Rooms/08-Potion-Kitchen.png",
+      "page": 9,
+      "shell": "potion-kitchen-shell",
+      "lookNames": [
+        "Moonwater",
+        "Sunbeam Cordials"
+      ],
+      "pairs": [
+        {
+          "position": "vessel",
+          "a": {
+            "id": "potion-kitchen-vessel-a",
+            "name": "Midnight cauldron"
+          },
+          "b": {
+            "id": "potion-kitchen-vessel-b",
+            "name": "Copper sun cauldron"
+          }
+        },
+        {
+          "position": "bottle",
+          "a": {
+            "id": "potion-kitchen-bottle-a",
+            "name": "Green crystal flask"
+          },
+          "b": {
+            "id": "potion-kitchen-bottle-b",
+            "name": "Amber flask"
+          }
+        },
+        {
+          "position": "pendant",
+          "a": {
+            "id": "potion-kitchen-pendant-a",
+            "name": "Star pendant"
+          },
+          "b": {
+            "id": "potion-kitchen-pendant-b",
+            "name": "Bee lantern"
+          }
+        }
+      ],
+      "artDirection": "Keep a fixed shelf and stone opening. Tint steam and crystals to suit each vessel. Bottles, overhead pendant, vessel, steam and glow need distinct layers."
+    },
+    {
+      "room": "art-studio",
+      "plate": "design/Rooms/09-Art-Studio.png",
+      "page": 10,
+      "shell": "art-studio-shell",
+      "lookNames": [
+        "Sunny Landscapes",
+        "The Printmaker"
+      ],
+      "pairs": [
+        {
+          "position": "workstation",
+          "a": {
+            "id": "art-studio-workstation-a",
+            "name": "Landscape easel"
+          },
+          "b": {
+            "id": "art-studio-workstation-b",
+            "name": "Printing press table"
+          }
+        },
+        {
+          "position": "tools",
+          "a": {
+            "id": "art-studio-tools-a",
+            "name": "Oval palette"
+          },
+          "b": {
+            "id": "art-studio-tools-b",
+            "name": "Roller and tray"
+          }
+        },
+        {
+          "position": "pot",
+          "a": {
+            "id": "art-studio-pot-a",
+            "name": "Sunflower jug"
+          },
+          "b": {
+            "id": "art-studio-pot-b",
+            "name": "Brush pot"
+          }
+        }
+      ],
+      "artDirection": "Reserve the whole easel or press footprint. Include hanging artwork, window and pot ledge. A palette can rest on a low support if the easel has no table."
+    },
+    {
+      "room": "playroom",
+      "plate": "design/Rooms/10-Playroom.png",
+      "page": 11,
+      "shell": "playroom-shell",
+      "lookNames": [
+        "The Toybox",
+        "The Puppet Show"
+      ],
+      "pairs": [
+        {
+          "position": "toy",
+          "a": {
+            "id": "playroom-toy-a",
+            "name": "Rocking horse"
+          },
+          "b": {
+            "id": "playroom-toy-b",
+            "name": "Puppet stage"
+          }
+        },
+        {
+          "position": "floor-toy",
+          "a": {
+            "id": "playroom-floor-toy-a",
+            "name": "Wooden train"
+          },
+          "b": {
+            "id": "playroom-floor-toy-b",
+            "name": "Striped drum"
+          }
+        },
+        {
+          "position": "shelf",
+          "a": {
+            "id": "playroom-shelf-a",
+            "name": "Teddy bear"
+          },
+          "b": {
+            "id": "playroom-shelf-b",
+            "name": "Fox puppet"
+          }
+        }
+      ],
+      "artDirection": "Keep wood-panel walls and pennants. Allow different rug, toys, curtain and stage details without blocking selectable pieces."
+    },
+    {
+      "room": "secret-garden",
+      "plate": "design/Rooms/11-Secret-Garden.png",
+      "page": 12,
+      "shell": "secret-garden-shell",
+      "lookNames": [
+        "The Hidden Door",
+        "Waterlily Wishes"
+      ],
+      "pairs": [
+        {
+          "position": "door",
+          "a": {
+            "id": "secret-garden-door-a",
+            "name": "Ivy garden door"
+          },
+          "b": {
+            "id": "secret-garden-door-b",
+            "name": "Wisteria door"
+          }
+        },
+        {
+          "position": "water",
+          "a": {
+            "id": "secret-garden-water-a",
+            "name": "Bird bath"
+          },
+          "b": {
+            "id": "secret-garden-water-b",
+            "name": "Lily fountain"
+          }
+        },
+        {
+          "position": "accent",
+          "a": {
+            "id": "secret-garden-accent-a",
+            "name": "Watering can"
+          },
+          "b": {
+            "id": "secret-garden-accent-b",
+            "name": "Garden lantern"
+          }
+        }
+      ],
+      "artDirection": "Keep path, door, foliage arch and pool distinct. Use fitted ground surfaces in place of indoor rugs. Anchor light around the frame rather than in front of the door."
+    },
+    {
+      "room": "music-room",
+      "plate": "design/Rooms/12-Music-Room.png",
+      "page": 13,
+      "shell": "music-room-shell",
+      "lookNames": [
+        "Velvet Recital",
+        "The Record Club"
+      ],
+      "pairs": [
+        {
+          "position": "instrument",
+          "a": {
+            "id": "music-room-instrument-a",
+            "name": "Black grand piano"
+          },
+          "b": {
+            "id": "music-room-instrument-b",
+            "name": "Painted upright piano"
+          }
+        },
+        {
+          "position": "stool",
+          "a": {
+            "id": "music-room-stool-a",
+            "name": "Burgundy stool"
+          },
+          "b": {
+            "id": "music-room-stool-b",
+            "name": "Plaid stool"
+          }
+        },
+        {
+          "position": "side",
+          "a": {
+            "id": "music-room-side-a",
+            "name": "Violin and bow"
+          },
+          "b": {
+            "id": "music-room-side-b",
+            "name": "Gramophone"
+          }
+        }
+      ],
+      "artDirection": "Reserve enough space for the grand piano with lid up. Include curtain, wall pattern, rug and stool. Check seating for both keyboard heights."
+    },
+    {
+      "room": "conservatory",
+      "plate": "design/Rooms/13-Conservatory.png",
+      "page": 14,
+      "shell": "conservatory-shell",
+      "lookNames": [
+        "Orange Blossom",
+        "Fern House"
+      ],
+      "pairs": [
+        {
+          "position": "seat",
+          "a": {
+            "id": "conservatory-seat-a",
+            "name": "Wicker chair"
+          },
+          "b": {
+            "id": "conservatory-seat-b",
+            "name": "Cane loveseat"
+          }
+        },
+        {
+          "position": "planter",
+          "a": {
+            "id": "conservatory-planter-a",
+            "name": "Orange tree"
+          },
+          "b": {
+            "id": "conservatory-planter-b",
+            "name": "Potted fern"
+          }
+        },
+        {
+          "position": "garden-display",
+          "a": {
+            "id": "conservatory-garden-display-a",
+            "name": "Plant stand"
+          },
+          "b": {
+            "id": "conservatory-garden-display-b",
+            "name": "Hanging basket"
+          }
+        }
+      ],
+      "artDirection": "Keep glass ribs and wall geometry readable. The hanging basket needs a ceiling anchor and the stand a ground anchor. Use two subanchors for one display choice."
+    },
+    {
+      "room": "observatory",
+      "plate": "design/Rooms/14-Observatory.png",
+      "page": 15,
+      "shell": "observatory-shell",
+      "lookNames": [
+        "The Stargazer",
+        "Aurora Workshop"
+      ],
+      "pairs": [
+        {
+          "position": "scope",
+          "a": {
+            "id": "observatory-scope-a",
+            "name": "Brass telescope"
+          },
+          "b": {
+            "id": "observatory-scope-b",
+            "name": "Verdigris telescope"
+          }
+        },
+        {
+          "position": "desk",
+          "a": {
+            "id": "observatory-desk-a",
+            "name": "Celestial globe"
+          },
+          "b": {
+            "id": "observatory-desk-b",
+            "name": "Brass orrery"
+          }
+        },
+        {
+          "position": "light",
+          "a": {
+            "id": "observatory-light-a",
+            "name": "Gold lantern"
+          },
+          "b": {
+            "id": "observatory-light-b",
+            "name": "Moon crystal"
+          }
+        }
+      ],
+      "artDirection": "The open dome must show sky. Provide star and aurora skies, telescope stand, charts and rug. Lock curtains must conceal the instrument in the cutaway."
+    },
+    {
+      "room": "rooftop-garden",
+      "plate": "design/Rooms/15-Rooftop-Garden.png",
+      "page": 16,
+      "shell": "rooftop-garden-shell",
+      "lookNames": [
+        "Rose Terrace",
+        "The Sky Picnic"
+      ],
+      "pairs": [
+        {
+          "position": "seating",
+          "a": {
+            "id": "rooftop-garden-seating-a",
+            "name": "Bistro set"
+          },
+          "b": {
+            "id": "rooftop-garden-seating-b",
+            "name": "Striped swing"
+          }
+        },
+        {
+          "position": "accessory",
+          "a": {
+            "id": "rooftop-garden-accessory-a",
+            "name": "Tea set"
+          },
+          "b": {
+            "id": "rooftop-garden-accessory-b",
+            "name": "Picnic basket"
+          }
+        },
+        {
+          "position": "pot",
+          "a": {
+            "id": "rooftop-garden-pot-a",
+            "name": "Rose pot"
+          },
+          "b": {
+            "id": "rooftop-garden-pot-b",
+            "name": "Lavender tub"
+          }
+        }
+      ],
+      "artDirection": "Preserve the parapet and skyline. The swing attaches at the pergola beam. Keep a small table with the swing so the tea set and basket always land on a surface."
+    }
+  ],
+  "shared": {
+    "architecture": [
+      "architecture-house-shell",
+      "architecture-house-roof",
+      "architecture-house-plinth",
+      "architecture-house-twilight",
+      "architecture-house-shutters",
+      "architecture-room-frame",
+      "architecture-bookshelf-empty",
+      "architecture-bookshelf-spines",
+      "architecture-door-arch",
+      "architecture-open-book-panel"
+    ],
+    "interface": [
+      "interface-app-mark",
+      "interface-title-ribbon",
+      "interface-brass-star",
+      "interface-key-room",
+      "interface-key-visit",
+      "interface-nav-house",
+      "interface-nav-books",
+      "interface-nav-visit",
+      "interface-lock",
+      "interface-plus",
+      "interface-check",
+      "interface-heart",
+      "interface-back",
+      "interface-bookmark-progress",
+      "interface-price-star"
+    ],
+    "library": [
+      "library-book-fallback",
+      "library-book-willow-wood",
+      "library-reading-paper",
+      "library-reading-device",
+      "library-completed-book",
+      "library-closed-door",
+      "library-guest-badge"
+    ],
+    "awards": [
+      "awards-golden-bookmark",
+      "awards-trophy",
+      "awards-chair",
+      "awards-clock",
+      "awards-writing-desk",
+      "awards-special-bookcase",
+      "awards-golden-library",
+      "awards-luxury-set"
+    ],
+    "detail": [
+      "detail-cherry-rug",
+      "detail-wall-strawberries",
+      "detail-wall-stars",
+      "detail-frame-botanical",
+      "detail-frame-moon",
+      "detail-oak-floor",
+      "detail-pale-floor",
+      "detail-lamp-reading",
+      "detail-side-table",
+      "detail-window-arch"
+    ]
+  },
+  "requiredExports": [
+    "living-room-shell",
+    "living-room-seat-a",
+    "living-room-seat-b",
+    "living-room-side-light-a",
+    "living-room-side-light-b",
+    "living-room-rug-a",
+    "living-room-rug-b",
+    "enchanted-library-shell",
+    "enchanted-library-lectern-a",
+    "enchanted-library-lectern-b",
+    "enchanted-library-lantern-a",
+    "enchanted-library-lantern-b",
+    "enchanted-library-book-a",
+    "enchanted-library-book-b",
+    "reading-room-shell",
+    "reading-room-bench-a",
+    "reading-room-bench-b",
+    "reading-room-cushion-a",
+    "reading-room-cushion-b",
+    "reading-room-tabletop-a",
+    "reading-room-tabletop-b",
+    "bedroom-shell",
+    "bedroom-bed-a",
+    "bedroom-bed-b",
+    "bedroom-bedside-a",
+    "bedroom-bedside-b",
+    "bedroom-linen-a",
+    "bedroom-linen-b",
+    "cloud-bedroom-shell",
+    "cloud-bedroom-bed-a",
+    "cloud-bedroom-bed-b",
+    "cloud-bedroom-mobile-a",
+    "cloud-bedroom-mobile-b",
+    "cloud-bedroom-cushion-a",
+    "cloud-bedroom-cushion-b",
+    "dream-bedroom-shell",
+    "dream-bedroom-loft-a",
+    "dream-bedroom-loft-b",
+    "dream-bedroom-lamp-a",
+    "dream-bedroom-lamp-b",
+    "dream-bedroom-rug-a",
+    "dream-bedroom-rug-b",
+    "kitchen-shell",
+    "kitchen-cooker-a",
+    "kitchen-cooker-b",
+    "kitchen-hob-a",
+    "kitchen-hob-b",
+    "kitchen-island-a",
+    "kitchen-island-b",
+    "potion-kitchen-shell",
+    "potion-kitchen-vessel-a",
+    "potion-kitchen-vessel-b",
+    "potion-kitchen-bottle-a",
+    "potion-kitchen-bottle-b",
+    "potion-kitchen-pendant-a",
+    "potion-kitchen-pendant-b",
+    "art-studio-shell",
+    "art-studio-workstation-a",
+    "art-studio-workstation-b",
+    "art-studio-tools-a",
+    "art-studio-tools-b",
+    "art-studio-pot-a",
+    "art-studio-pot-b",
+    "playroom-shell",
+    "playroom-toy-a",
+    "playroom-toy-b",
+    "playroom-floor-toy-a",
+    "playroom-floor-toy-b",
+    "playroom-shelf-a",
+    "playroom-shelf-b",
+    "secret-garden-shell",
+    "secret-garden-door-a",
+    "secret-garden-door-b",
+    "secret-garden-water-a",
+    "secret-garden-water-b",
+    "secret-garden-accent-a",
+    "secret-garden-accent-b",
+    "music-room-shell",
+    "music-room-instrument-a",
+    "music-room-instrument-b",
+    "music-room-stool-a",
+    "music-room-stool-b",
+    "music-room-side-a",
+    "music-room-side-b",
+    "conservatory-shell",
+    "conservatory-seat-a",
+    "conservatory-seat-b",
+    "conservatory-planter-a",
+    "conservatory-planter-b",
+    "conservatory-garden-display-a",
+    "conservatory-garden-display-b",
+    "observatory-shell",
+    "observatory-scope-a",
+    "observatory-scope-b",
+    "observatory-desk-a",
+    "observatory-desk-b",
+    "observatory-light-a",
+    "observatory-light-b",
+    "rooftop-garden-shell",
+    "rooftop-garden-seating-a",
+    "rooftop-garden-seating-b",
+    "rooftop-garden-accessory-a",
+    "rooftop-garden-accessory-b",
+    "rooftop-garden-pot-a",
+    "rooftop-garden-pot-b",
+    "architecture-house-shell",
+    "architecture-house-roof",
+    "architecture-house-plinth",
+    "architecture-house-twilight",
+    "architecture-house-shutters",
+    "architecture-room-frame",
+    "architecture-bookshelf-empty",
+    "architecture-bookshelf-spines",
+    "architecture-door-arch",
+    "architecture-open-book-panel",
+    "interface-app-mark",
+    "interface-title-ribbon",
+    "interface-brass-star",
+    "interface-key-room",
+    "interface-key-visit",
+    "interface-nav-house",
+    "interface-nav-books",
+    "interface-nav-visit",
+    "interface-lock",
+    "interface-plus",
+    "interface-check",
+    "interface-heart",
+    "interface-back",
+    "interface-bookmark-progress",
+    "interface-price-star",
+    "library-book-fallback",
+    "library-book-willow-wood",
+    "library-reading-paper",
+    "library-reading-device",
+    "library-completed-book",
+    "library-closed-door",
+    "library-guest-badge",
+    "awards-golden-bookmark",
+    "awards-trophy",
+    "awards-chair",
+    "awards-clock",
+    "awards-writing-desk",
+    "awards-special-bookcase",
+    "awards-golden-library",
+    "awards-luxury-set",
+    "detail-cherry-rug",
+    "detail-wall-strawberries",
+    "detail-wall-stars",
+    "detail-frame-botanical",
+    "detail-frame-moon",
+    "detail-oak-floor",
+    "detail-pale-floor",
+    "detail-lamp-reading",
+    "detail-side-table",
+    "detail-window-arch"
+  ]
+}

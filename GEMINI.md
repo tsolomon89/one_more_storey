@@ -1,0 +1,7 @@
+# One More Storey · Gemini workspace
+
+Read the neighbouring AGENTS.md in full and follow it. For this build, open docs/sprints/One-More-Storey-Sprint/RUN.md and carry it through all phases. If implementation has already begun, read docs/implementation/STATUS.md and use the sprint's RESUME.md before continuing. Avoid restarting the scaffold.
+
+Use this environment's available image-generation AI, image input, editor, terminal and browser tools. Read the actual board files rather than guessing from their filenames. Follow briefs/03-Artwork.md for the reference, generation, SVG reconstruction, render and critique loop. Keep generation model selection configurable and local to development. Access to an image output API and access to a text model can differ. Never put API secrets or generation calls into the reader application. When a generator returns pixels, reconstruct the object as named editable vector layers and compare it with the original board. If an image service is unavailable, continue authoring the SVG markup and reviewing rendered work with tools you have. Report unavailable capabilities precisely.
+
+When context fills, record the last proven feature, unfinished rooms, comparison failures and exact next command in STATUS.md before resuming. Do not stop at a planning summary, an attractive demo or a successful compilation. Never claim a screenshot was examined if you only checked its existence.

@@ -1,0 +1,548 @@
+{
+  "purpose": "Fixed expected results against unmodified version 2 defaults. Exercise production logic from tests. Do not generate expectations at test time.",
+  "awardByWords": [
+    {
+      "words": 0,
+      "points": {
+        "familiar": 8,
+        "atLevel": 10,
+        "challenging": 15,
+        "ambitious": 20
+      }
+    },
+    {
+      "words": 50,
+      "points": {
+        "familiar": 8,
+        "atLevel": 10,
+        "challenging": 15,
+        "ambitious": 20
+      }
+    },
+    {
+      "words": 51,
+      "points": {
+        "familiar": 12,
+        "atLevel": 16,
+        "challenging": 24,
+        "ambitious": 32
+      }
+    },
+    {
+      "words": 100,
+      "points": {
+        "familiar": 12,
+        "atLevel": 16,
+        "challenging": 24,
+        "ambitious": 32
+      }
+    },
+    {
+      "words": 101,
+      "points": {
+        "familiar": 18,
+        "atLevel": 24,
+        "challenging": 36,
+        "ambitious": 48
+      }
+    },
+    {
+      "words": 250,
+      "points": {
+        "familiar": 18,
+        "atLevel": 24,
+        "challenging": 36,
+        "ambitious": 48
+      }
+    },
+    {
+      "words": 251,
+      "points": {
+        "familiar": 24,
+        "atLevel": 32,
+        "challenging": 48,
+        "ambitious": 64
+      }
+    },
+    {
+      "words": 500,
+      "points": {
+        "familiar": 24,
+        "atLevel": 32,
+        "challenging": 48,
+        "ambitious": 64
+      }
+    },
+    {
+      "words": 501,
+      "points": {
+        "familiar": 30,
+        "atLevel": 40,
+        "challenging": 60,
+        "ambitious": 80
+      }
+    },
+    {
+      "words": 687,
+      "points": {
+        "familiar": 30,
+        "atLevel": 40,
+        "challenging": 60,
+        "ambitious": 80
+      }
+    },
+    {
+      "words": 1000,
+      "points": {
+        "familiar": 30,
+        "atLevel": 40,
+        "challenging": 60,
+        "ambitious": 80
+      }
+    },
+    {
+      "words": 1001,
+      "points": {
+        "familiar": 45,
+        "atLevel": 60,
+        "challenging": 90,
+        "ambitious": 120
+      }
+    },
+    {
+      "words": 2500,
+      "points": {
+        "familiar": 45,
+        "atLevel": 60,
+        "challenging": 90,
+        "ambitious": 120
+      }
+    },
+    {
+      "words": 2501,
+      "points": {
+        "familiar": 60,
+        "atLevel": 80,
+        "challenging": 120,
+        "ambitious": 160
+      }
+    },
+    {
+      "words": 5000,
+      "points": {
+        "familiar": 60,
+        "atLevel": 80,
+        "challenging": 120,
+        "ambitious": 160
+      }
+    },
+    {
+      "words": 5001,
+      "points": {
+        "familiar": 90,
+        "atLevel": 120,
+        "challenging": 180,
+        "ambitious": 240
+      }
+    },
+    {
+      "words": 9387,
+      "points": {
+        "familiar": 90,
+        "atLevel": 120,
+        "challenging": 180,
+        "ambitious": 240
+      }
+    },
+    {
+      "words": 10000,
+      "points": {
+        "familiar": 90,
+        "atLevel": 120,
+        "challenging": 180,
+        "ambitious": 240
+      }
+    },
+    {
+      "words": 10001,
+      "points": {
+        "familiar": 135,
+        "atLevel": 180,
+        "challenging": 270,
+        "ambitious": 360
+      }
+    },
+    {
+      "words": 20000,
+      "points": {
+        "familiar": 135,
+        "atLevel": 180,
+        "challenging": 270,
+        "ambitious": 360
+      }
+    },
+    {
+      "words": 20001,
+      "points": {
+        "familiar": 180,
+        "atLevel": 240,
+        "challenging": 360,
+        "ambitious": 480
+      }
+    },
+    {
+      "words": 35000,
+      "points": {
+        "familiar": 180,
+        "atLevel": 240,
+        "challenging": 360,
+        "ambitious": 480
+      }
+    },
+    {
+      "words": 35001,
+      "points": {
+        "familiar": 240,
+        "atLevel": 320,
+        "challenging": 480,
+        "ambitious": 640
+      }
+    },
+    {
+      "words": 40009,
+      "points": {
+        "familiar": 240,
+        "atLevel": 320,
+        "challenging": 480,
+        "ambitious": 640
+      }
+    },
+    {
+      "words": 50000,
+      "points": {
+        "familiar": 240,
+        "atLevel": 320,
+        "challenging": 480,
+        "ambitious": 640
+      }
+    },
+    {
+      "words": 50001,
+      "points": {
+        "familiar": 300,
+        "atLevel": 400,
+        "challenging": 600,
+        "ambitious": 800
+      }
+    },
+    {
+      "words": 75000,
+      "points": {
+        "familiar": 300,
+        "atLevel": 400,
+        "challenging": 600,
+        "ambitious": 800
+      }
+    },
+    {
+      "words": 75001,
+      "points": {
+        "familiar": 375,
+        "atLevel": 500,
+        "challenging": 750,
+        "ambitious": 1000
+      }
+    },
+    {
+      "words": 999999,
+      "points": {
+        "familiar": 375,
+        "atLevel": 500,
+        "challenging": 750,
+        "ambitious": 1000
+      }
+    }
+  ],
+  "rereads": [
+    {
+      "first": 8,
+      "awards": [
+        8,
+        4,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "first": 10,
+      "awards": [
+        10,
+        5,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "first": 15,
+      "awards": [
+        15,
+        7,
+        3,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "first": 40,
+      "awards": [
+        40,
+        20,
+        10,
+        5,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "first": 75,
+      "awards": [
+        75,
+        37,
+        18,
+        9,
+        4,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "first": 320,
+      "awards": [
+        320,
+        160,
+        80,
+        40,
+        20,
+        10,
+        5,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "first": 1000,
+      "awards": [
+        1000,
+        500,
+        250,
+        125,
+        62,
+        31,
+        15,
+        7,
+        3,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "lifetime": 0,
+      "entitlementsIncludingStarter": 1
+    },
+    {
+      "lifetime": 39,
+      "entitlementsIncludingStarter": 1
+    },
+    {
+      "lifetime": 40,
+      "entitlementsIncludingStarter": 2
+    },
+    {
+      "lifetime": 99,
+      "entitlementsIncludingStarter": 2
+    },
+    {
+      "lifetime": 100,
+      "entitlementsIncludingStarter": 3
+    },
+    {
+      "lifetime": 159,
+      "entitlementsIncludingStarter": 3
+    },
+    {
+      "lifetime": 160,
+      "entitlementsIncludingStarter": 4
+    },
+    {
+      "lifetime": 219,
+      "entitlementsIncludingStarter": 4
+    },
+    {
+      "lifetime": 220,
+      "entitlementsIncludingStarter": 5
+    },
+    {
+      "lifetime": 299,
+      "entitlementsIncludingStarter": 5
+    },
+    {
+      "lifetime": 300,
+      "entitlementsIncludingStarter": 6
+    },
+    {
+      "lifetime": 320,
+      "entitlementsIncludingStarter": 6
+    },
+    {
+      "lifetime": 379,
+      "entitlementsIncludingStarter": 6
+    },
+    {
+      "lifetime": 380,
+      "entitlementsIncludingStarter": 7
+    },
+    {
+      "lifetime": 479,
+      "entitlementsIncludingStarter": 7
+    },
+    {
+      "lifetime": 480,
+      "entitlementsIncludingStarter": 8
+    },
+    {
+      "lifetime": 599,
+      "entitlementsIncludingStarter": 8
+    },
+    {
+      "lifetime": 600,
+      "entitlementsIncludingStarter": 9
+    },
+    {
+      "lifetime": 749,
+      "entitlementsIncludingStarter": 9
+    },
+    {
+      "lifetime": 750,
+      "entitlementsIncludingStarter": 10
+    },
+    {
+      "lifetime": 899,
+      "entitlementsIncludingStarter": 10
+    },
+    {
+      "lifetime": 900,
+      "entitlementsIncludingStarter": 11
+    },
+    {
+      "lifetime": 960,
+      "entitlementsIncludingStarter": 11
+    },
+    {
+      "lifetime": 1049,
+      "entitlementsIncludingStarter": 11
+    },
+    {
+      "lifetime": 1050,
+      "entitlementsIncludingStarter": 12
+    },
+    {
+      "lifetime": 1199,
+      "entitlementsIncludingStarter": 12
+    },
+    {
+      "lifetime": 1200,
+      "entitlementsIncludingStarter": 13
+    },
+    {
+      "lifetime": 1349,
+      "entitlementsIncludingStarter": 13
+    },
+    {
+      "lifetime": 1350,
+      "entitlementsIncludingStarter": 14
+    },
+    {
+      "lifetime": 1499,
+      "entitlementsIncludingStarter": 14
+    },
+    {
+      "lifetime": 1500,
+      "entitlementsIncludingStarter": 15
+    },
+    {
+      "lifetime": 65535,
+      "entitlementsIncludingStarter": 15
+    }
+  ],
+  "stories": [
+    {
+      "case": "Willow Wood, 687 words, at level",
+      "steps": [
+        "create reader A",
+        "read page 24/40",
+        "set 100 percent",
+        "finish",
+        "buy Meadow for 25",
+        "choose Observatory",
+        "reread and finish",
+        "switch to reader B"
+      ],
+      "expected": [
+        "one room",
+        "0 earned",
+        "0 earned",
+        "40 earned and one unspent key",
+        "40 lifetime and 15 available",
+        "two open and no key",
+        "60 lifetime, 35 available and one spine",
+        "zero points, no owned rug, one room"
+      ]
+    },
+    {
+      "case": "unknown is not zero",
+      "steps": [
+        "finish unknown",
+        "finish reread pending",
+        "parent chooses 501 to 1000 at level",
+        "duplicate save",
+        "exact count 687 confirmed later"
+      ],
+      "expected": [
+        "pending, one spine",
+        "2 pending, no award",
+        "40 then 20, 60 lifetime, one choice",
+        "no new grant",
+        "1374 known words, still 60 points"
+      ]
+    },
+    {
+      "case": "grants never shrink",
+      "steps": [
+        "earn 320",
+        "claim one of five choices",
+        "raise thresholds so 320 lies below second new threshold",
+        "restore original thresholds"
+      ],
+      "expected": [
+        "6 entitlements",
+        "2 open and 4 waiting",
+        "still 2 open and 4 waiting",
+        "still 2 open and 4 waiting"
+      ]
+    }
+  ]
+}
