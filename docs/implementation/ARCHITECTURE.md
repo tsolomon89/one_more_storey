@@ -26,14 +26,17 @@ src/
     catalogue/               # Open Library & Google Books discovery, cover host allowlist, non-prod fixture provider
     services/                # Atomic transactional services (reading, house, shop, books, treasures, visits, parent)
   artwork/
-    types.ts, tokens.ts, sanitize.ts
-    shared/                  # 50+ shared architecture, interface, library, award & detail SVGs
-    rooms/                   # 15 room modules (shell, overlay, 6 pair items, supporting layers, slots, lookA/B, starter)
+    types.ts, tokens.ts, storybook.ts, sanitize.ts
+    shared/                  # 75 shared architecture, interface, library, award & detail SVGs
+    rooms/                   # 15 room modules (243 SVGs: shell, overlay, 6 pair items, supporting layers, slots/subAnchors)
     registry.ts, catalogue.ts
   rendering/                 # SvgAssetView, RoomScene, HouseCutaway, LivingRoomShelf, ItemStrip, BookCoverView
-  components/                # Storybook UI chrome, modals, pickers, forms, error recovery ("Still to save")
+  components/                # Storybook UI chrome (AppShell, StorybookChrome), modals, pickers, forms, error recovery
   app/                       # Next.js App Router pages, PWA manifest, and /api/** route handlers
-  tests/                     # domain/ (Vitest), integration/ (Vitest + isolated DB), e2e/ (Playwright)
+  tests/                     # domain/ & unit/ (Vitest, 119 tests), integration/ (Vitest + isolated DB, 12 tests), e2e/ (Playwright, 12 tests)
+scripts/
+  build-icons.mjs            # Deterministic Sharp generator: interface-app-mark -> public/icons/{icon.svg,*.png}
+  art-check.mjs, art-export.mjs, art-capture.mjs, db-migrate.mjs, parent-create.mjs, verify.mjs
 ```
 
 ---
@@ -81,12 +84,15 @@ All mutations persist to PostgreSQL with explicit foreign keys, check constraint
 
 ## 4. Vector Artwork & Rendering Pipeline
 
-- **Zero Raster Policy:** Every asset in `src/artwork/` is pure editable vector SVG with `{{id}}` prefixed internal definitions (`defs`, gradients, clipPaths). `scripts/art-check.mjs` parses every exported SVG with `fast-xml-parser` and enforces a strict tag/attribute allowlist (rejecting `<image>`, `<feImage>`, `<script>`, `<foreignObject>`, `data:`, external URLs, event handlers, and duplicate internal IDs).
+- **Zero Raster Policy & Shared Storybook Library (`src/artwork/storybook.ts`):** Every asset in `src/artwork/` (all **318** registered SVGs) is pure editable vector SVG built on deterministic storybook primitives (coprime paper/velvet/woodgrain tooth patterns, warm sepia ink contours, honey-oak/walnut/pale timber gradients, foreshortened braided rugs, and live-shelf bookcase geometry) with `{{id}}` prefixed internal definitions. `scripts/art-check.mjs` parses every exported SVG with `fast-xml-parser` and enforces a strict tag/attribute allowlist (rejecting `<image>`, `<feImage>`, `<script>`, `<foreignObject>`, `data:`, external URLs, event handlers, and duplicate internal IDs).
 - **Shared Renderer (`src/rendering/*`):**
-  - `SvgAssetView` renders any `SvgAssetDef` with React `useId()` replacing `{{id}}` so repeated items never collide in the DOM.
-  - `RoomScene` composites any room in `0 0 1000 800` in strict numeric `zIndex` order (`wallpaper:10 -> floor:15 -> shell:20 -> curtains/art:30 -> rug:40 -> furniture:50 -> linen/cushions:60 -> lamps/props:70 -> Living Room live book spines:82 -> displayed treasures:86 -> glow:90 -> carved oak shellOverlay:100`), automatically resolving `subAnchorKey` against `slot.subAnchors`.
-  - `HouseCutaway` renders the 5-storey × 3-column dollhouse (`0 0 1200 1600`), drawing live miniature `RoomScene` instances for unlocked rooms and draped curtains for locked rooms.
-- **Export & Capture:** `npm run art:export` exports standalone self-contained SVGs to `artifacts/oms/svg/<id>.svg` directly from runtime sources. `npm run art:capture` captures deterministic phone (`390×844`), laptop (`1440×960`), and 6-item strip (`1500×300`) PNGs using the real application and renderer.
+  - `SvgAssetView`: Renders any `SvgAssetDef` with React `useId()` replacing `{{id}}` plus a hardened single-pass fallback rewriter in `resolveSvgAssetBody()` that deterministically scopes any stray local `id` and matching `url(#...)` / `href="#..."` / `xlink:href="#..."` references across repeated mounts (`0` duplicate DOM IDs verified across the 12,614-node 15-room cutaway).
+  - `RoomScene`: Composites any room in `0 0 1000 800` in strict numeric `zIndex` order (`wallpaper:10 -> floor:15 -> shell:20 -> curtains/art:30 -> rug:40 -> furniture:50 -> linen/cushions:60 -> lamps/props:70 -> Living Room live book spines:82 -> displayed treasures:86 -> glow:90 -> carved oak shellOverlay:100`), automatically resolving `subAnchorKey` against `slot.subAnchors`. Exposes `hideShellOverlay` so cutaway bays omit duplicate room frames while standalone `/rooms/[roomId]` views retain the carved `rx=44` frame.
+  - `HouseCutaway`: Renders the 5-storey × 3-column dollhouse (`0 0 1200 1600`), drawing edge-to-edge miniature `RoomSceneLayers` (`hideShellOverlay`, `viewBox="64 64 872 686"`) for unlocked rooms, full-bleed pleated velvet curtains for locked rooms, dual-stroke high-contrast active selection frames, and subtle unlock-ready key cues.
+  - `LivingRoomShelf`: Preserves exact `SHELF_BASELINES = [151, 253, 355, 457, 559]` inside `320×620` with `useId()`-scoped gradients, dynamic reader spines (empty starter state with zero fake books), and real shelf treasure upgrades (`showGoldenBookmark`, `specialBookcaseStyle`, `goldenLibraryStyle`).
+  - `BookCoverView` & `src/server/catalogue/covers.ts`: Synchronized client and server fallback hardcover SVG renderers sharing 10 deterministic `deriveBookColourSeed` themes, illustrated vignette medallions, smart title wrapping/hyphenation, and strict XML escaping (`sanitizeCoverUrl` host allowlist preserved).
+- **Inline Chrome & PWA Icons:** `AppShell.tsx` and `StorybookChrome.tsx` draw `useId()`-scoped storybook navigation/ribbon/star/key/sprig vectors matching the registered interface set (`src/artwork/shared/interface.ts`). `scripts/build-icons.mjs` deterministically builds `public/icons/icon.svg` and `icon-512.png`, `icon-192.png`, and opaque edge-to-edge `apple-touch-icon.png` (`180×180`) from `buildAppMarkBody()` in `interface.ts`.
+- **Export, Capture & Regression Tests:** `npm run art:export` exports all 318 standalone SVGs to `artifacts/oms/svg/<id>.svg`; `npm run art:capture` captures deterministic phone (`390×844`), laptop (`1440×960`), and 6-item strip (`1500×300`) PNGs; `src/tests/unit/full-graphics.test.ts` and `src/tests/domain/svg-scoping-and-renderers.test.ts` continuously verify generator determinism, ID isolation, all 240 room pair swaps, cover XSS escaping, and zero-leak bundle hygiene.
 
 ---
 

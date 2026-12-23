@@ -95,12 +95,14 @@ Open `http://localhost:3000/login`. Press `Ctrl+C` in the terminal to stop the s
 | `npm run lint` | ESLint check across the codebase |
 | `npm test` | Deterministic unit & domain tests (Vitest, no watch mode) |
 | `npm run test:integration` | Transactional, concurrency, auth & boundary tests against isolated databases |
-| `npm run test:e2e` | Playwright browser E2E flows across phone & laptop viewports |
+| `npm run test:e2e` | Playwright browser E2E flows across phone & laptop viewports *(on Node 24 LTS, prefix `$env:NODE_OPTIONS='--import tsx'; npm run test:e2e` to avoid Playwright's CJS `import.meta` loader error)* |
 | `npm run art:check` | Validate all 318 SVG assets (155/155 contract IDs) & runtime catalogue XML/security rules |
 | `npm run art:export` | Export all 318 standalone self-contained SVGs to `artifacts/oms/svg/` |
+| `node scripts/build-icons.mjs` | Deterministically rebuild `public/icons/icon.svg` and PWA PNGs (`apple-touch-icon.png` 180×180, `icon-192.png`, `icon-512.png`) from `src/artwork/shared/interface.ts` |
 | `npm run art:capture` | Capture deterministic phone, laptop & strip visual evidence (`artifacts/oms/captures/`, 111 baseline PNGs + 10 extras) |
 | `npm run verify` | Full automated release pipeline (typecheck, lint, unit, integration, art check/export, build, clean-bundle audit, E2E) |
 | `node .\docs\sprints\One-More-Storey-Sprint\tools\review.mjs --final` | Strict visual review gallery & digest check (`artifacts/oms/index.html`) |
+| `node .\artifacts\oms\full-graphics\build-results-zip.mjs --round final --verify` | Package & offline-verify the local full-graphics results archive (`artifacts/oms/OMS-Graphics-Results.zip`) |
 
 ### Isolated Test Fixtures
 
@@ -113,9 +115,15 @@ Test fixtures (`src/db/fixtures.ts`, `src/db/seed-capture.ts`, and `src/server/c
 - **Implementation Status:** [docs/implementation/STATUS.md](docs/implementation/STATUS.md)
 - **Architecture Reference:** [docs/implementation/ARCHITECTURE.md](docs/implementation/ARCHITECTURE.md)
 - **Gameplay Specification:** [docs/implementation/GAMEPLAY.md](docs/implementation/GAMEPLAY.md)
-- **Artwork Pipeline & Asset Mapping:** [docs/implementation/ART-PIPELINE.md](docs/implementation/ART-PIPELINE.md)
+- **Artwork Pipeline & Asset Mapping:** [docs/implementation/ART-PIPELINE.md](docs/implementation/ART-PIPELINE.md) *(includes the Living Room pilot decision, `src/artwork/storybook.ts` pure-SVG workflow, icon generator, and how to author the next interchangeable piece)*
 - **Production Deployment Runbook (Vercel + Neon):** [docs/implementation/DEPLOYMENT.md](docs/implementation/DEPLOYMENT.md)
+- **Full-Graphics Overhaul Progress & Scorecard:** [docs/qa/one-more-storey/graphics-progress.md](docs/qa/one-more-storey/graphics-progress.md)
 - **QA Test Matrix & Clean-Room Log:** [docs/qa/one-more-storey/test-matrix.md](docs/qa/one-more-storey/test-matrix.md)
 - **Visual Corrections Log:** [docs/qa/one-more-storey/corrections-log.md](docs/qa/one-more-storey/corrections-log.md)
 - **Vector Batch Review Log:** [docs/qa/one-more-storey/vector-batch-log.md](docs/qa/one-more-storey/vector-batch-log.md)
-- **Visual Comparison Gallery (local generated):** `artifacts/oms/index.html`
+- **Local Visual Review Galleries & Results Archive (local generated, gitignored):**
+  - Main review gallery: `artifacts/oms/index.html`
+  - Extended 491-item full-graphics gallery: `artifacts/oms/full-graphics/atlas/reviews/final/index.html`
+  - Portable Living Room 4-method pilot gallery: `artifacts/oms/full-graphics/pilot/reviews/r2/portable/index.html`
+  - Full 15-room swap contact sheets (221 sheets / 1,904 renders): `artifacts/oms/full-graphics/swaps/final/index.html`
+  - Self-contained offline results archive: `artifacts/oms/OMS-Graphics-Results.zip` *(local deliverable; no push or deploy performed during the graphics overhaul)*

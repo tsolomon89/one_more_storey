@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Storey · Living Room review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf4e7;color:#3e291e;font:16px/1.48 system-ui,sans-serif}main{max-width:1500px;padding:24px 4%;margin:auto}header,nav,.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}h1{font:normal clamp(28px,4vw,48px) Georgia,serif;margin:0}small{letter-spacing:.09em;text-transform:uppercase;font-weight:bold;color:#915327}select,button{background:#fffbf1;border:1px solid #b87743;color:#3b2215;font:inherit;max-width:100%;border-radius:10px;padding:8px 12px;min-height:44px}button{cursor:pointer}button:hover,button[aria-pressed="true"]{color:white;background:#184b3c}nav{justify-content:start;padding:18px 0 8px}select{font-weight:600}.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0;background:#fffbf1;border:1px solid #dfc5a4;border-radius:14px;overflow:hidden}figcaption{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 14px;font:20px Georgia,serif}figure img{width:100%;height:100%;display:block;object-fit:contain}.pic{position:relative;aspect-ratio:1.19;background:#f9edd7}#overlay{position:absolute;inset:0;pointer-events:none}a{color:inherit}#rail figcaption{font-size:17px}#rail{margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}#rail figure{cursor:pointer}#rail .active{border:2px solid #145b41}#rail img{aspect-ratio:1.25;height:auto}.bar{margin:12px 0}input{vertical-align:middle}#detail{font-size:14px;color:#6d4830}.strip .pic,#rail.strip img{aspect-ratio:3.4}.house .pic,#rail.house img{aspect-ratio:.62}summary{cursor:pointer}code{overflow-wrap:anywhere}#hint{margin:8px 0;font-size:14px}#refbox,#outbox{display:block;height:100%}button:focus-visible,select:focus-visible{outline:3px solid #2c826a} @media(max-width:720px){main{padding:15px}.grid{grid-template-columns:1fr}#rail{grid-template-columns:1fr 1fr}#rail figcaption{font-size:15px}nav{gap:7px}figcaption{font-size:17px}}
+</style>
+<main>
+<header><h1>Living Room <i>·</i> art review</h1><small id="round"></small></header>
+<nav><select id="key" aria-label="View"></select><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button><select id="candidate" aria-label="Method"></select><button id="blind" aria-pressed="false">Hide method labels</button></nav>
+<div class="bar"><strong id="title"></strong><label>Concept overlay <input id="opacity" aria-label="Concept overlay" type="range" min="0" max="100" value="0"><output id="amount">0%</output></label></div>
+<div id="hero" class="grid">
+<figure><figcaption>Reference <small>Open for detail ↗</small></figcaption><div class="pic"><a id="refbox" target="_blank" rel="noopener"><img id="board" alt="Original concept"></a></div></figure>
+<figure><figcaption id="method"></figcaption><div class="pic"><a id="outbox" target="_blank" rel="noopener"><img id="actual" alt="Rendered view"></a><img id="overlay" alt=""></div></figure>
+</div>
+<p id="hint"></p>
+<div class="grid" id="rail"></div>
+<p id="detail"></p>
+<details><summary>Recording the review</summary><p>Open both images at native resolution. Record concrete differences and evidence in the accompanying <code>judgements.json</code>. Only add a key to <code>seen</code> after actually viewing it. Selection in this page does not sign off any image. A and B support opacity overlay at the original aspect ratios. Differences in outer framing stay visible.</p></details>
+</main>
+<script>
+const data=/*PAYLOAD*/null;
+if(data){
+ const el=id=>document.getElementById(id);
+ const names=Object.keys(data.rows);
+ let order=[...names],hide=false;
+ const display=id=>hide?'Option '+String.fromCharCode(65+order.indexOf(id)):data.rows[id].title;
+ el('round').textContent='One More Storey  /  '+data.round;
+ for(const k of data.targets)el('key').add(new Option(k,k));
+ function menu(active){
+  el('candidate').replaceChildren();
+  order.forEach(id=>el('candidate').add(new Option(display(id),id)));el('candidate').value=active;
+ }
+ function opacity(){
+   el('overlay').style.opacity=Number(el('opacity').value)/100;
+   el('amount').textContent=el('opacity').value+'%';
+ }
+ function show(){
+  const k=el('key').value, id=el('candidate').value, row=data.rows[id], state=k.split('-')[0];
+  const link=data.refs[state],real=row.urls[k];
+  el('title').textContent=data.states[state]||'Six interchangeable items';
+  el('board').src=el('refbox').href=link;el('actual').src=el('outbox').href=real;el('overlay').src=link;
+  el('method').textContent=display(id)+'  ↗';
+  const exact=['a','b'].includes(state);
+  el('opacity').disabled=!exact;el('opacity').value=0;opacity();
+  el('hint').textContent=exact?'Check both object silhouettes and surface detail. The images keep their aspect ratios.':'This board guides style and composition. Book count, framing and interface state can differ.';
+  el('rail').replaceChildren();
+  for(const group of ['rail','hero'])el(group).className='grid'+(state==='items'?' strip':state==='mini'?' house':'');
+  order.forEach(cur=>{
+   const f=document.createElement('figure'),tag=document.createElement('figcaption'),img=new Image();
+   tag.textContent=display(cur);img.src=data.rows[cur].urls[k];img.alt=display(cur);
+   f.append(tag,img);if(cur===id)f.className='active';
+   f.onclick=()=>{el('candidate').value=cur;show()};el('rail').append(f);
+  });
+  el('detail').textContent=hide?'Compare by eye before revealing the labels.':Object.keys(row.stats.files).length+' replacement assets · '+(row.stats.rawBytes/1024).toFixed(1)+' KiB of replacement files · '+(row.stats.rasterPixels*4/1048576).toFixed(1)+' MiB estimated decoded RGBA · '+row.digest.slice(0,12)+' · excludes unchanged assets and runtime overhead';
+ }
+ el('blind').onclick=()=>{
+   hide=!hide;order=[...names];
+   if(hide)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+   el('blind').setAttribute('aria-pressed',String(hide));el('blind').textContent=hide?'Show method labels':'Hide method labels';
+   menu(hide?order[0]:el('candidate').value);show()
+ };
+ function move(n){el('key').selectedIndex=(el('key').selectedIndex+n+data.targets.length)%data.targets.length;show()}
+ el('key').onchange=el('candidate').onchange=show;el('opacity').oninput=opacity;
+ el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);menu(names[1]||names[0]);el('key').value='a-master';show();
+}
+</script></html>

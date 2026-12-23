@@ -28,6 +28,8 @@ export interface RoomSceneLayersProps {
   displayedTreasures?: readonly DisplayedTreasureItem[];
   /** When true (lookbook reference captures), show the full decorative bookcase spines. */
   useFullLookbookShelf?: boolean;
+  /** When true (inside 5-storey HouseCutaway bays), omit each room's outer oak frame overlay to avoid duplicate frames. */
+  hideShellOverlay?: boolean;
   /** Salt for unique SVG IDs when multiple copies of the same room are mounted. */
   instanceSalt?: string;
 }
@@ -73,6 +75,7 @@ export function RoomSceneLayers({
   anonymousBookshelf = false,
   displayedTreasures = [],
   useFullLookbookShelf = false,
+  hideShellOverlay = false,
   instanceSalt = '',
 }: RoomSceneLayersProps) {
   const rawClipId = useId();
@@ -137,15 +140,15 @@ export function RoomSceneLayers({
     const list: RenderItem[] = [];
     let order = 0;
 
-    // 1. Warm interior backing (zIndex 0) strictly inside oak pilasters & curved crown
+    // 1. Warm interior backing (zIndex 0) filling the full interior clip seamlessly
     list.push({
       key: 'base-backdrop',
       zIndex: 0,
       order: order++,
       node: (
         <g key="base-backdrop" aria-hidden="true">
-          <rect x="64" y="76" width="872" height="544" fill="#F4E3C2" />
-          <rect x="64" y="620" width="872" height="126" fill="#B98047" />
+          <rect x="44" y="48" width="912" height="572" fill="#F4E3C2" />
+          <rect x="44" y="620" width="912" height="140" fill="#B98047" />
         </g>
       ),
     });
@@ -245,19 +248,19 @@ export function RoomSceneLayers({
       });
     }
 
-    // 5. Displayed standalone reading treasures (zIndex 86)
+    // 5. Displayed standalone reading treasures (zIndex 86, clamped inside safe interior bounds)
     standaloneTreasures.forEach((treasure, idx) => {
       const asset = getAsset(treasure.assetId);
       if (!asset) return;
       const box = treasureSlot
         ? {
-            x: treasureSlot.x + idx * 96,
+            x: Math.min(820, treasureSlot.x + idx * 96),
             y: treasureSlot.y,
             width: treasureSlot.width,
             height: treasureSlot.height,
           }
         : {
-            x: 84 + idx * 124,
+            x: Math.min(816, 84 + idx * 124),
             y: 500,
             width: 120,
             height: 150,
@@ -281,8 +284,8 @@ export function RoomSceneLayers({
       });
     });
 
-    // 6. Carved honey-oak foreground arch overlay at zIndex 100
-    if (room.shellOverlay) {
+    // 6. Carved honey-oak foreground arch overlay at zIndex 100 (omitted inside HouseCutaway bays)
+    if (room.shellOverlay && !hideShellOverlay) {
       list.push({
         key: `overlay-${room.shellOverlay.id}`,
         zIndex: 100,
@@ -317,6 +320,7 @@ export function RoomSceneLayers({
     hasGoldenBookmark,
     hasGoldenLibrary,
     hasSpecialBookcase,
+    hideShellOverlay,
     instanceSalt,
     room.roomId,
     room.shell,
@@ -340,7 +344,14 @@ export function RoomSceneLayers({
     <g>
       <defs>
         <clipPath id={interiorClipId}>
-          <rect x="44" y="48" width="912" height="712" rx="44" ry="44" />
+          <rect
+            x="44"
+            y="48"
+            width="912"
+            height="712"
+            rx={hideShellOverlay ? 0 : 44}
+            ry={hideShellOverlay ? 0 : 44}
+          />
         </clipPath>
       </defs>
       <g clipPath={`url(#${interiorClipId})`}>

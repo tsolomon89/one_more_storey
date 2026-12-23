@@ -3,91 +3,205 @@
 import React, { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 
+function useSvgIdPrefix(tag: string): string {
+  const raw = useId();
+  return `oms-${tag}-${raw.replace(/[^a-zA-Z0-9_-]/g, '') || '0'}`;
+}
+
 export function BrassStarIcon({ size = 18 }: { size?: number }) {
+  const uid = useSvgIdPrefix('star');
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       aria-hidden="true"
+      focusable="false"
       style={{ flexShrink: 0, display: 'inline-block' }}
     >
+      <defs>
+        <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFF9C4" />
+          <stop offset="38%" stopColor="#F8D258" />
+          <stop offset="78%" stopColor="#D49422" />
+          <stop offset="100%" stopColor="#945C10" />
+        </linearGradient>
+      </defs>
       <path
-        d="M12 2.2l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16l-5.6 3.2 1.3-6.2L3 8.7l6.3-.7L12 2.2z"
-        fill="#F4C752"
-        stroke="#7A4C18"
+        d="M12 2.1l2.85 5.85 6.45.88-4.7 4.52 1.16 6.4L12 16.65l-5.76 3.1 1.16-6.4L2.7 8.83l6.45-.88L12 2.1z"
+        fill={`url(#${uid}-g)`}
+        stroke="#62390E"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
+      {/* Sunlit upper-left bevel facet & warm centre catchlight */}
       <path
-        d="M12 4.5l1.6 3.5 3.7.4-2.8 2.6.7 3.6L12 12.8"
-        fill="#FFF3B0"
-        opacity="0.65"
+        d="M12 3.8l1.95 4.25 4.55.62-3.35 3.18L12 11.9z"
+        fill="#FFFCE2"
+        opacity="0.62"
       />
+      <path
+        d="M12 11.9l-3.25 3.15.65-3.95-2.85-2.65 3.9-.55L12 3.8z"
+        fill="#FFF4AE"
+        opacity="0.34"
+      />
+      <circle cx="11.2" cy="9.6" r="1.15" fill="#FFFFFF" opacity="0.72" />
     </svg>
   );
 }
 
 export function LeafSprig({ flip = false }: { flip?: boolean }) {
+  const uid = useSvgIdPrefix('sprig');
   return (
     <svg
-      width="28"
+      width="30"
       height="16"
-      viewBox="0 0 28 16"
+      viewBox="0 0 30 16"
       aria-hidden="true"
+      focusable="false"
       style={{
         flexShrink: 0,
         transform: flip ? 'scaleX(-1)' : undefined,
         display: 'inline-block',
       }}
     >
+      <defs>
+        <linearGradient id={`${uid}-lf1`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#A6C874" />
+          <stop offset="100%" stopColor="#5D843B" />
+        </linearGradient>
+        <linearGradient id={`${uid}-lf2`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#8DB65C" />
+          <stop offset="100%" stopColor="#4A6F30" />
+        </linearGradient>
+      </defs>
+      {/* Gracefully arching hand-drawn botanical stem */}
       <path
-        d="M2 12 C9 11, 17 8, 26 4"
+        d="M1.8 12.6 C8.5 11.6, 17.5 8.4, 27.5 3.4"
         fill="none"
-        stroke="#4E6F3A"
-        strokeWidth="1.6"
+        stroke="#466530"
+        strokeWidth="1.55"
         strokeLinecap="round"
       />
+      {/* Five alternating slender pointed watercolour sage leaves */}
       <path
-        d="M8 10 C6 5, 11 3, 14 7 C12 9, 10 10, 8 10 Z"
-        fill="#82A65D"
-        stroke="#3F5C2D"
-        strokeWidth="1"
+        d="M6.2 11.2 C4.2 6.8, 8.8 4.2, 12.4 8.2 C10.4 10.2, 8.2 11.2, 6.2 11.2 Z"
+        fill={`url(#${uid}-lf1)`}
+        stroke="#365224"
+        strokeWidth="0.95"
+        strokeLinejoin="round"
       />
       <path
-        d="M15 7.5 C15 3, 20 2, 22 5.5 C20 7.5, 17 8, 15 7.5 Z"
-        fill="#6F944C"
-        stroke="#3F5C2D"
-        strokeWidth="1"
+        d="M13.2 8.4 C12.4 3.8, 17.4 2.0, 20.4 5.8 C18.2 7.8, 15.6 8.8, 13.2 8.4 Z"
+        fill={`url(#${uid}-lf2)`}
+        stroke="#365224"
+        strokeWidth="0.95"
+        strokeLinejoin="round"
       />
       <path
-        d="M12 10.5 C14 14, 19 14, 20 10 C17.5 9.5, 14.5 9.8, 12 10.5 Z"
-        fill="#8FB368"
-        stroke="#3F5C2D"
-        strokeWidth="1"
+        d="M20.6 5.6 C21.2 1.8, 25.8 1.2, 28.2 3.4 C26.2 5.4, 23.2 6.2, 20.6 5.6 Z"
+        fill={`url(#${uid}-lf1)`}
+        stroke="#365224"
+        strokeWidth="0.9"
+        strokeLinejoin="round"
       />
+      <path
+        d="M10.4 11.2 C12.2 14.8, 17.2 14.8, 18.6 10.4 C16.0 9.8, 12.8 10.2, 10.4 11.2 Z"
+        fill={`url(#${uid}-lf2)`}
+        stroke="#365224"
+        strokeWidth="0.95"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18.2 8.4 C20.4 11.6, 24.8 11.4, 25.6 7.4 C23.2 7.0, 20.4 7.4, 18.2 8.4 Z"
+        fill={`url(#${uid}-lf1)`}
+        stroke="#365224"
+        strokeWidth="0.9"
+        strokeLinejoin="round"
+      />
+      {/* Delicate golden bud accent */}
+      <circle cx="27.8" cy="3.1" r="1.45" fill="#FCE27C" stroke="#7A4C18" strokeWidth="0.7" />
     </svg>
   );
 }
 
 export function BrassKeyIcon({ size = 22 }: { size?: number }) {
+  const uid = useSvgIdPrefix('key');
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 20"
+      viewBox="0 0 34 22"
       aria-hidden="true"
+      focusable="false"
       style={{ flexShrink: 0, display: 'inline-block' }}
     >
-      <circle cx="8" cy="10" r="6" fill="#F2C655" stroke="#7A4C18" strokeWidth="1.8" />
-      <circle cx="8" cy="10" r="2.3" fill="#FDF5E6" stroke="#7A4C18" strokeWidth="1.2" />
+      <defs>
+        <linearGradient id={`${uid}-g`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFF7BC" />
+          <stop offset="42%" stopColor="#F4C750" />
+          <stop offset="84%" stopColor="#C8881C" />
+          <stop offset="100%" stopColor="#8A5210" />
+        </linearGradient>
+      </defs>
+      {/* Ornate storybook trefoil/clover bow matching Boards 01, 03, 05 & 07 */}
+      <g stroke="#62390E" strokeWidth="1.6" strokeLinejoin="round">
+        <circle cx="8.4" cy="6.6" r="4.1" fill={`url(#${uid}-g)`} />
+        <circle cx="8.4" cy="15.4" r="4.1" fill={`url(#${uid}-g)`} />
+        <circle cx="4.8" cy="11.0" r="3.9" fill={`url(#${uid}-g)`} />
+      </g>
+      {/* Seamless inner trefoil body fill & cream center cutout */}
+      <circle cx="8.4" cy="6.6" r="3.3" fill={`url(#${uid}-g)`} />
+      <circle cx="8.4" cy="15.4" r="3.3" fill={`url(#${uid}-g)`} />
+      <circle cx="5.2" cy="11.0" r="3.2" fill={`url(#${uid}-g)`} />
+      <circle cx="8.6" cy="11.0" r="3.9" fill={`url(#${uid}-g)`} />
+      <circle cx="8.0" cy="11.0" r="2.2" fill="#FDF5E6" stroke="#62390E" strokeWidth="1.2" />
+      {/* Turned brass collar ring & stepped key blade */}
+      <rect x="12.6" y="7.8" width="3.0" height="6.4" rx="1.3" fill={`url(#${uid}-g)`} stroke="#62390E" strokeWidth="1.3" />
       <path
-        d="M14 10h15v3h-3v2.5h-2.5V13H21v2h-2.5v-2H14z"
-        fill="#E5B03B"
-        stroke="#7A4C18"
+        d="M15.4 9.2 H31.4 C32.2 9.2 32.5 9.8 32.5 10.6 C32.5 11.4 32.2 12.2 31.4 12.2 H29.5 V16.4 H26.8 V14.1 H25.2 V16.4 H22.4 V12.2 H15.4 Z"
+        fill={`url(#${uid}-g)`}
+        stroke="#62390E"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
+      {/* Sunlit specular highlight along shaft & upper lobe */}
+      <line x1="17.0" y1="10.4" x2="30.6" y2="10.4" stroke="#FFFCE2" strokeWidth="1.15" strokeLinecap="round" opacity="0.82" />
+      <circle cx="7.8" cy="5.6" r="1.1" fill="#FFFCE2" opacity="0.72" />
+    </svg>
+  );
+}
+
+function RibbonCurl({ flip = false }: { flip?: boolean }) {
+  const uid = useSvgIdPrefix('rib');
+  return (
+    <svg
+      width="18"
+      height="22"
+      viewBox="0 0 18 22"
+      aria-hidden="true"
+      focusable="false"
+      style={{
+        flexShrink: 0,
+        transform: flip ? 'scaleX(-1)' : undefined,
+        display: 'inline-block',
+      }}
+    >
+      <defs>
+        <linearGradient id={`${uid}-p`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#F5E1B8" />
+          <stop offset="68%" stopColor="#DFBA7C" />
+          <stop offset="100%" stopColor="#B88440" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M17 4 L3 2 L7.5 11 L2 20 L17 17.5 Z"
+        fill={`url(#${uid}-p)`}
+        stroke="#8C5826"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path d="M17 17.5 L12.5 19.8 L17 13.5 Z" fill="#9E682C" opacity="0.58" />
     </svg>
   );
 }
@@ -112,7 +226,7 @@ export function ArchFrame({
     >
       {showCrown ? (
         <div className="oms-arch-crown" aria-hidden="true">
-          <BrassStarIcon size={20} />
+          <BrassStarIcon size={21} />
         </div>
       ) : null}
       <div className="oms-arch-inner">{children}</div>
@@ -132,13 +246,24 @@ export function RibbonBanner({
   const Heading = as;
   return (
     <div style={{ textAlign: 'center', marginBottom: '12px' }}>
-      <div className="oms-ribbon">
-        <LeafSprig />
-        <Heading className="oms-ribbon-title">{title}</Heading>
-        <LeafSprig flip />
+      <div
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          maxWidth: '100%',
+        }}
+      >
+        <RibbonCurl />
+        <div className="oms-ribbon" style={{ margin: '0 -4px', position: 'relative', zIndex: 1 }}>
+          <LeafSprig />
+          <Heading className="oms-ribbon-title">{title}</Heading>
+          <LeafSprig flip />
+        </div>
+        <RibbonCurl flip />
       </div>
       {subtitle ? (
-        <p className="oms-help" style={{ marginTop: '4px', fontSize: '0.92rem' }}>
+        <p className="oms-help" style={{ marginTop: '6px', fontSize: '0.92rem' }}>
           {subtitle}
         </p>
       ) : null}

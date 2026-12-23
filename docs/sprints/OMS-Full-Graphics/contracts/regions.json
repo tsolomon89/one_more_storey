@@ -1,0 +1,90 @@
+{
+  "master": "reference/boards/01-Living-Room.png",
+  "boardSizes": {
+    "01-Living-Room.png": [
+      1536,
+      1024
+    ],
+    "01-Welcome-Home.png": [
+      1536,
+      1024
+    ],
+    "04-Decorating.png": [
+      1536,
+      1024
+    ],
+    "05-House-Visits.png": [
+      1536,
+      1024
+    ],
+    "07-House-on-a-laptop.png": [
+      1536,
+      1024
+    ],
+    "08-Decorating-on-a-laptop.png": [
+      1536,
+      1024
+    ],
+    "One-More-Storey.png": [
+      1024,
+      1536
+    ]
+  },
+  "format": "x, y, width, height in original board pixels, from top left. Crops retain paper and cast shadows. Visual reference use only.",
+  "crops": {
+    "look-a": [
+      28,
+      73,
+      732,
+      645
+    ],
+    "look-b": [
+      773,
+      73,
+      736,
+      645
+    ],
+    "living-room-seat-a": [
+      23,
+      746,
+      264,
+      263
+    ],
+    "living-room-seat-b": [
+      295,
+      757,
+      242,
+      249
+    ],
+    "living-room-side-light-a": [
+      537,
+      795,
+      149,
+      200
+    ],
+    "living-room-side-light-b": [
+      696,
+      783,
+      149,
+      209
+    ],
+    "living-room-rug-a": [
+      848,
+      795,
+      326,
+      202
+    ],
+    "living-room-rug-b": [
+      1175,
+      786,
+      336,
+      210
+    ],
+    "items": [
+      16,
+      745,
+      1506,
+      271
+    ]
+  }
+}

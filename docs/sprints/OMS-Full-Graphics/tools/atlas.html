@@ -1,0 +1,66 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Storey | Art comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#34231b;background:#fbf6ea}main{width:min(1600px,95vw);margin:28px auto}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font:normal clamp(30px,3.2vw,51px) Georgia,serif;letter-spacing:-.04em;margin:4px 0}h2{font:normal clamp(22px,2.2vw,32px) Georgia,serif;overflow-wrap:anywhere;margin:16px 0 4px}small{font-weight:bold;letter-spacing:.09em;color:#935521;text-transform:uppercase}button,select,input{font:inherit;min-width:0;max-width:100%;border:1px solid #b89a71;color:#274137;background:#fffdf3;border-radius:8px;padding:9px 11px;min-height:44px}input[type=range]{min-height:22px;vertical-align:middle}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#224939;color:white}nav{margin:18px 0 8px;justify-content:flex-start}#row{flex:1 1 250px}#hint{margin:12px 0;color:#6c503e;overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0;background:#fff8e9;border:1px solid #d5b78d;overflow:hidden;border-radius:12px}figcaption{font:normal 21px Georgia,serif;padding:14px}figure:last-child figcaption{background:#214638;color:white}.canvas{margin:6px;display:block;position:relative;overflow:hidden}.canvas img{display:block;width:100%;height:auto}.canvas img.part{position:absolute;height:auto;max-width:none}.coat{position:absolute;inset:0;width:100%;height:100%;display:grid;align-items:center;pointer-events:none}.coat div{position:relative;overflow:hidden}.coat img{display:block;width:100%}body.dark figure{background:#1f2e44;color:white}body.dark figure figcaption{color:white}p{margin:6px 0}a{color:inherit}.muted{color:#76533c;font-size:14px}#focal{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#focal .msg{background:#f6dfbd;padding:7px 12px;border-radius:10px}#info{font-size:14px;max-width:96ch;margin:18px 0}details{margin:20px 0;max-width:90ch}summary{cursor:pointer;color:#254736}#tip{padding:8px 0}.hide{display:none}@media(max-width:800px){.cards,.cards.four{grid-template-columns:1fr}figure{margin:auto;width:min(100%,560px)}nav{gap:6px}button,input,select{font-size:14px}main{margin-top:16px}#filter{flex-grow:1}}
+</style>
+<main>
+<header><div><small>One More Storey &nbsp; / &nbsp; Art comparison</small><h1>From board to browser</h1></div><span id="summary"></span></header>
+<nav><select aria-label="Scope" id="scope"><option value="scenes">Rooms and house</option><option value="assets">All SVG artwork</option><option value="ui">App captures</option></select>
+<select aria-label="Filter by change" id="status"><option value="all">All results</option><option value="same">Unchanged</option><option value="diff">Changed</option></select>
+<input placeholder="Find a room, asset or route" type=search id="filter" aria-label="Filter by room, asset or route">
+<select id="row" aria-label="Comparison"></select><button id="prev" aria-label="Previous comparison">←</button><button id="next" aria-label="Next comparison">→</button></nav>
+<div class="bar"><div id="focal"><h2 id="id"></h2><span id="state" class="msg"></span></div>
+<div><button id="dark" aria-pressed="false">Dark ground</button> <label id="opacity">Overlay <input aria-label="Show reference over new drawing" type="range" min="0" max="100" value="0" id="mix"><output id="amount">0%</output></label></div></div>
+<p id="hint"></p>
+<div id="cards" class="cards"></div>
+<p id="tip" class="muted"></p>
+<p id="info">Open each picture at full resolution. The sheet and artwork keep their proportions. The overlay fits the reference to the candidate width and centres it vertically. Frame differences remain visible. On a mixed layout or an item without a dedicated illustration, the full board guides style.</p>
+<details><summary>How to review</summary><p>Open both looks and the item strip. Follow visible edges, placement, detail and light back to their layer in the drawing. Inspect the small house view and real app captures. A changed pixel is evidence of a difference only. Record the result in judgements.json. Opening this viewer never marks work as approved.</p></details>
+</main>
+<script>
+const data=/*DATA*/null;
+if(data){
+const $=id=>document.getElementById(id);
+let list=[],overlay,active;
+const node=(name,cls,content)=>{const e=document.createElement(name);if(cls)e.className=cls;if(content)e.textContent=content;return e};
+function frame(parent,src,crop,title){
+ const pic=new Image();pic.alt=title;pic.onload=()=>{
+ if(crop){const [x,y,w,h]=crop;parent.style.aspectRatio=String(pic.naturalWidth*w/(pic.naturalHeight*h));pic.className='part';Object.assign(pic.style,{width:100/w+'%',left:(-100*x/w)+'%',top:(-100*y/h)+'%'})}
+ };pic.src=src;parent.append(pic);
+}
+function card(title,src,crop=null){
+ const fig=node('figure'),a=node('a','canvas');
+ fig.append(node('figcaption',null,title));if(src){a.href=src;a.target='_blank';a.rel='noopener';frame(a,src,crop,title)}
+ else a.textContent='No corresponding source image.';
+ fig.append(a);$('cards').append(fig);return a;
+}
+function blend(){if(overlay)overlay.style.opacity=String(Number($('mix').value)/100);$('amount').textContent=$('mix').value+'%'}
+function show(){
+ $('cards').replaceChildren();overlay=null;active=list[$('row').selectedIndex];$('opacity').classList.add('hide');
+ $('state').textContent='';$('hint').textContent='';$('tip').textContent='';
+ if(!active){$('id').textContent='No matching comparisons';return}
+ const r=active;$('id').textContent=r.id;$('state').textContent=r.original?(r.changed?'Changed':'Unchanged'):'New';
+ $('hint').textContent=r.check;$('cards').classList.toggle('four',!!r.study);
+ card(r.kind==='assets'?'Source board':'Concept',r.ref,r.crop);card('Before',r.original);
+ if(r.study)card('Earlier SVG study',r.study);
+ const next=card('New render',r.candidate);
+ if(r.ref&&r.crop&&r.kind!=='assets'&&!r.id.includes('items')){
+   overlay=node('div','coat');const inner=node('div');overlay.append(inner);next.append(overlay);
+   frame(inner,r.ref,r.crop,'Overlay');$('mix').value=0;blend();$('opacity').classList.remove('hide')
+ }
+ $('tip').textContent=r.study?'Use the original painting as the target. Identify where the new result beats the prior study and where it still falls short.':(r.kind==='assets'?'Review the isolated shape against both grounds and its in-room appearance.':'Inspect the complete composition. Use real reader state when judging functional differences.');
+}
+function populate(wanted){
+ const search=$('filter').value.toLowerCase().trim(),status=$('status').value;
+ list=data.filter(r=>r.kind===$('scope').value&&(status==='all'||r.changed===(status==='diff'))&&(r.id+' '+r.group+' '+r.check).toLowerCase().includes(search));
+ $('row').replaceChildren();list.forEach((r,i)=>$('row').add(new Option((i+1)+' · '+r.id,r.id)));
+ if(wanted&&list.some(r=>r.id===wanted))$('row').value=wanted;
+ $('summary').textContent=list.length+' shown  /  '+data.length+' total';show()
+}
+function step(n){if(!list.length)return;$('row').selectedIndex=($('row').selectedIndex+list.length+n)%list.length;show()}
+$('scope').onchange=()=>{$('filter').value='';$('status').value='all';populate()};$('filter').oninput=()=>populate();$('status').onchange=()=>populate();$('row').onchange=show;
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('mix').oninput=blend;$('dark').onclick=()=>$('dark').setAttribute('aria-pressed',String(document.body.classList.toggle('dark')));
+populate('living-room-a');
+}
+</script></html>

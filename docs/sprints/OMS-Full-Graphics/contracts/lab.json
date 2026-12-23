@@ -1,0 +1,31 @@
+{
+ "baseline": "6595fd672f667bd2c9352b865e0d189a80596065",
+ "methods": {
+    "base": "Current renderer",
+    "drawn": "Authored SVG",
+    "layered": "AI layered SVG",
+    "hybrid": "Painted layers + SVG"
+ },
+ "canvas":[1000,800],
+ "viewports":{"phone":[390,844,354],"laptop":[1440,960,680],"master":[1440,960,1000]},
+ "states":{
+    "a":"Strawberry Sunday, full comparison bookcase",
+    "b":"Moonbeam Velvet, full comparison bookcase",
+    "mixed":"A with crescent lamp, full comparison bookcase",
+    "starter":"Starter, zero finished books, no rug",
+    "one":"Starter, one distinct finished book, no rug",
+    "eight":"Look A with eight recent books",
+    "guest":"Mixed, anonymous spines for eight recent works",
+    "preview":"Starter, Meadow preview with a single book",
+    "mini":"Look A in the 15-room house with eight works"
+ },
+ "pairIds":["living-room-seat-a","living-room-seat-b","living-room-side-light-a","living-room-side-light-b","living-room-rug-a","living-room-rug-b"],
+ "supportIds":["living-room-shell","living-room-frame","detail-wall-strawberries","detail-wall-stars","detail-frame-botanical","detail-frame-moon","detail-oak-floor","architecture-bookshelf-empty","architecture-bookshelf-spines"],
+ "weights":{"composition":25,"forms":20,"materials":20,"lighting":20,"ornament":10,"smallScale":5},
+ "referenceBoxes":{
+  "note":"Approximate visible paint bounds on the 1536 x 1024 design board. Inclusive artistry varies by a few pixels. Exclude floor shadows and respect overlaps. For local fractions subtract the relevant outer frame origin and divide by that frame size per axis.",
+  "coordinates":"left, top, right, bottom",
+  "a":{"frame":[30,70,759,715],"seat":[87,329,376,623],"rug":[181,596,637,694],"lamp":[373,358,481,484],"case":[500,162,736,591],"picture":[326,166,464,297],"tableContact":[380,483,499,483]},
+  "b":{"frame":[776,70,1504,715],"seat":[834,330,1111,625],"rug":[924,596,1381,695],"lamp":[1118,353,1209,483],"case":[1245,161,1477,591],"picture":[1073,166,1204,297],"tableContact":[1117,483,1238,483]}
+ }
+}

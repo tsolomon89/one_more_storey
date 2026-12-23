@@ -1,46 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="One More Storey storybook dollhouse app icon">
+  <title>One More Storey</title>
   <defs>
-    <linearGradient id="icon-oak-h" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F7DAA1"/>
-      <stop offset="30%" stop-color="#E7B770"/>
-      <stop offset="70%" stop-color="#CC8E44"/>
-      <stop offset="100%" stop-color="#6F4017"/>
-    </linearGradient>
-    <radialGradient id="icon-brass-disc" cx="38%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#FFF7C2"/>
-      <stop offset="45%" stop-color="#F9DC6D"/>
-      <stop offset="82%" stop-color="#E0AA35"/>
-      <stop offset="100%" stop-color="#B37B1C"/>
-    </radialGradient>
-    <radialGradient id="icon-bg" cx="50%" cy="38%" r="65%">
-      <stop offset="0%" stop-color="#5D64A6"/>
-      <stop offset="100%" stop-color="#292D5C"/>
-    </radialGradient>
-    <linearGradient id="icon-house" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F7DAA1"/>
-      <stop offset="100%" stop-color="#CC8E44"/>
-    </linearGradient>
-    <radialGradient id="icon-glow" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#FFFBD6"/>
-      <stop offset="100%" stop-color="#F6C84C"/>
-    </radialGradient>
+    <linearGradient id="icon-wood-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAD586"/><stop offset="0.22" stop-color="#ECB259"/><stop offset="0.58" stop-color="#D58C38"/><stop offset="0.88" stop-color="#B36A22"/><stop offset="1" stop-color="#8B4C16"/></linearGradient>
+<linearGradient id="icon-wood-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B06922"/><stop offset="0.22" stop-color="#E5A850"/><stop offset="0.48" stop-color="#F8CF7D"/><stop offset="0.78" stop-color="#CD8434"/><stop offset="1" stop-color="#8F5019"/></linearGradient>
+<linearGradient id="icon-wood-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A35E20"/><stop offset="0.5" stop-color="#824616"/><stop offset="1" stop-color="#5D2E0E"/></linearGradient>
+    <radialGradient id="icon-brass-fill" cx="0.34" cy="0.28" r="0.76"><stop offset="0" stop-color="#FFFDF2"/><stop offset="0.28" stop-color="#FCE488"/><stop offset="0.64" stop-color="#E2A634"/><stop offset="0.9" stop-color="#B87419"/><stop offset="1" stop-color="#8D5210"/></radialGradient>
+    <linearGradient id="icon-brass-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF2"/><stop offset="0.24" stop-color="#FCE282"/><stop offset="0.58" stop-color="#DF9F2E"/><stop offset="0.88" stop-color="#AE6C17"/><stop offset="1" stop-color="#854D10"/></linearGradient>
+    <linearGradient id="icon-brass-v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A5C14"/><stop offset="0.24" stop-color="#E8AE3C"/><stop offset="0.44" stop-color="#FFF8CC"/><stop offset="0.72" stop-color="#D79526"/><stop offset="1" stop-color="#8B5010"/></linearGradient>
+    <radialGradient id="icon-sky" cx="0.5" cy="0.32" r="0.72"><stop offset="0" stop-color="#6B72B8"/><stop offset="0.48" stop-color="#464A88"/><stop offset="0.86" stop-color="#2B2E62"/><stop offset="1" stop-color="#1E2048"/></radialGradient>
+    <linearGradient id="icon-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0C6"/><stop offset="0.42" stop-color="#F4CF8A"/><stop offset="0.85" stop-color="#DA9E52"/><stop offset="1" stop-color="#BC7C34"/></linearGradient>
+    <linearGradient id="icon-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E7BA6"/><stop offset="0.45" stop-color="#4C5680"/><stop offset="1" stop-color="#313758"/></linearGradient>
+    <radialGradient id="icon-glow" cx="0.5" cy="0.45" r="0.62"><stop offset="0" stop-color="#FFFDF2"/><stop offset="0.42" stop-color="#FFE98E"/><stop offset="0.82" stop-color="#F2B938"/><stop offset="1" stop-color="#D2881E"/></radialGradient>
+    <radialGradient id="icon-halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6BD" stop-opacity="0.42"/><stop offset="0.55" stop-color="#F6C652" stop-opacity="0.14"/><stop offset="1" stop-color="#F6C652" stop-opacity="0"/></radialGradient>
+    <linearGradient id="icon-door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#638C4D"/><stop offset="0.48" stop-color="#456B35"/><stop offset="1" stop-color="#2D4A22"/></linearGradient>
+    <linearGradient id="icon-chimney" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DE7E5D"/><stop offset="0.55" stop-color="#BA583E"/><stop offset="1" stop-color="#8C3825"/></linearGradient>
+    
+  <pattern id="icon-tooth" width="73" height="61" patternUnits="userSpaceOnUse">
+    <path d="M2.34 42.67l0.05 1.48M20.58 7.94l1.27 -0.36M58.97 60.64l1.38 0.78M61.63 50.52l-0.53 -0.84M49.67 33.91l-0.37 -1.3M13.65 37.78l-0.29 0.99M38.75 6.43l1.48 -0.56M30.03 42.18l-0.81 -0.32M26.29 21.83l-0.14 -1.19M67.89 29.96l-0.76 0.1M46.44 43.28l1.71 0.02M31.2 58.48l-0.77 -0.13M3.77 33.55l-0.57 0.73M48.01 9.78l-0.01 -0.92M62.01 51.46l-0.39 -1.19M4 59.49l-0.84 -1.06M69.69 19.42l-0.6 0.26M71.64 0.91l-0.53 -0.62M21.74 20.86l-0.84 0.53M11.52 24.17l0.02 1.47M0.01 15.06l-1.06 -0.02M35.86 48.12l1 0.41M19.49 13.94l0.78 -1.06M14.93 28.26l0.76 0.69M23.13 20.31l0.78 0.45M30.25 8.21l-0.92 0.84M26.66 57.29l1.05 -1.25M30.57 43.21l1.28 0.51M30.63 26.87l-0.45 0.5M41.66 23.1l0.34 -1.62M20.26 45.5l0.96 0.07M10.97 30.87l1.04 -1.22M6.84 42.54l-0.84 -0.05M50.55 18.24l-1.04 -0.5M21.42 1.01l-0.09 -1.47M42.52 58.19l-1.25 1.21M0.45 43.63l-0.83 -0.02M56.25 46.22l0.49 -0.58M51.69 7.04l-1.63 -0.43M15.46 28.99l0.7 0.83M10.26 54.05l-1.51 0.74M10.57 41.54l1 -1.22M18.22 15.58l-0.97 -1.2M5.01 3.62l0.08 1.01M63.7 56.85l-1.08 -0.97M28.07 5.66l-0.89 -0.84M38.49 52.16l-0.43 0.79M66.35 16.83l0.18 1.64M41.27 7.63l1.44 -0.72M22.08 53.14l-0.78 0.47M9.88 19.37l0.98 0.21M61.37 18.09l-0.73 0.61M57.5 19.07l1 0.99M66.94 27.11l0.84 -1.12M9.48 15.04l0.07 1.03M69.57 10.56l-0.85 -0.66M16.03 6.49l0.91 -0.58M65.22 12.41l-0.58 0.49M23.75 34.71l0.37 -1.17M35.94 26.01l-1.17 -0.49M34.21 40.17l-1.23 -0.41M46.99 17.29l0.46 -1.04M9.85 58.75l1.73 -0.28M32.79 26.67l0.2 -1.24M71.66 53.04l0.18 1.76M9.04 27.62l-0.76 -0.17M7.68 10.21l0.17 -1.46M13.01 17.04l1.46 0.35M51.55 47.91l-1.21 0.33M3.28 31.16l-0.01 0.92M15.33 49.16l0.46 0.59M42.8 24.29l-0.86 0.74M28.89 33.53l0.8 -0.19M50.53 56.12l-0.8 0.16M19.59 3.46l0.88 1.49M12.98 3.51l-0.23 1.2M39.68 11.13l-1.39 0.27M25.41 3.65l-1.43 0.28M64.27 56.52l1.48 -0.81M69.61 41.18l-1.34 0.17M56.48 18.51l-0.37 0.81M60.99 15.89l0.82 -0.73M26.75 34.53l1.3 -0.55M51.69 47.19l-0.19 -1.52M22.55 1.6l-1.11 -0.51M26.1 60.25l1.24 0.22M1.93 58.07l-1.34 -1.05M36.13 56.84l1.09 -0.77M31.87 21.95l-1.04 -0.74M30.25 43.65l0.6 1.08M14.72 21.74l0.83 1.53M0.13 56.85l-0.04 -1.18M41.35 6.18l-1.68 0.02M47.3 8.69l0.92 0.87M2.58 31.17l1.05 0.25" fill="none" stroke="#FFFBF0" stroke-width="0.78" opacity="0.14" stroke-linecap="round"/>
+    <path d="M19.25 52.42l-0.48 -1.32M56.14 48.56l0.28 1.21M21.58 11.62l0.97 0.02M34.6 2.79l0.88 -1.55M1.7 35.21l1.49 0.42M32.19 25.17l0.76 -0.92M13.27 26.13l0.07 0.79M15.1 13.26l-0.98 0.57M50.37 50.85l0.53 1.65M61.25 53.9l1.07 -0.56M70.25 33.93l0.66 -0.73M10.75 48.21l1.25 -0.63M3.46 28.17l-0.34 -1.14M13.05 51.09l0.29 0.7M17.26 39.39l1.54 0.47M26.2 42.73l-1.38 0.26M58.77 35.59l0.09 -0.8M29.99 40.09l-0.54 -0.41M20.13 12.7l0.42 1.22M44.97 10.35l-0.25 0.77M70.74 1.2l-0.81 0.94M51.93 21.32l0.91 -0.28M68.87 38.11l-1.24 0.72M31.1 13.45l-1.47 -0.27M54.06 9.49l0.65 0.61M36.26 59.47l-0.02 -0.98M20.45 19.93l-0.91 1.31M31.89 29.41l0.08 -1.23M43.64 14.34l0.91 -0.24M71.97 59.85l0.37 -0.64M6.96 13.62l0.05 1.52M15.41 0.78l0.6 -1.39M5.59 50.38l-1.23 -0.83M20.76 23.56l0.95 -0.41M33.74 4.54l-1.25 1.03M46.87 21.19l-0.85 -0.3M4.62 59.89l-0.83 -0.06M24.1 47.19l-0.32 -0.66M14.82 34.19l0.65 -0.48M22.88 39.95l-1.33 0.82M47.37 17.48l0.73 0.57M44.42 37.6l0.61 -0.6M67.45 48.68l0.73 -0.75M21.98 4.36l1.5 0.55M63.72 47.91l0.17 1.21M55.38 15.15l1.2 -1.12M10.03 1.58l0.63 0.73M43.38 32.65l-1.4 0.74M18.33 16.29l0.68 -1.58M4.67 22.89l0.9 -1.07M66.49 5.55l-0.8 0.28M14.11 60.63l0.62 0.47M7.33 1.24l0.66 0.4M14.26 50.51l-0.16 0.81M71.52 2.15l-0.47 -1.58M48.55 59.28l-0.3 -1.53M49.66 16.15l-0.4 -1.2M25.68 15.64l1.59 0.57M40.74 33.18l-0.31 -0.82M30.45 45.64l-0.66 -0.01M60.2 5.52l-0.24 -0.96M22.83 19.88l0.83 0.9M27.82 8.93l-0.3 1.34M34.72 43.04l-1.5 0.01M1.44 41.69l-0.7 -0.55M14.26 58.55l0.94 -0.1M7.21 56.97l-1.17 -1.29M42.23 22.13l0.04 0.82M41.07 14.21l1.23 -1.07M16.63 43.65l-0.15 -0.77M22.19 58.25l0.07 0.68M20.87 37.16l0.4 -0.97M0.09 35.65l0.92 -0.08M9.4 13.3l0.64 -0.92M6.32 14.78l1.1 1.03M46.55 44.29l0.54 -0.45M23.29 8.15l0.02 -0.94M66.84 53.31l-1.31 -0.18M10.14 40.97l-1.25 -0.37M71.5 45.72l0.67 0.01M61.69 55.38l-1.71 0.48M20.06 19.42l1 0.73M59.25 42.21l0.39 -1.06M1.69 11.11l0.87 0.98M58.02 1.07l-1.39 0.13M55.93 3.39l-0.32 1.31M0.18 26.14l-1.57 0.61M65.85 18l-0.8 1.12M34.08 19.84l0.04 -0.7M63.64 40.26l0.3 0.61M20.05 10.96l0.76 0.94M49.93 31.7l-1.29 -0.13M38.65 0.37l1.46 -0.52M31.68 46.08l1.07 0.35M17.71 0.18l-0.01 -0.96" fill="none" stroke="#5A3214" stroke-width="0.74" opacity="0.12" stroke-linecap="round"/>
+  </pattern>
   </defs>
-  <g id="icon-badge">
-    <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#icon-bg)" stroke="#CC8E44" stroke-width="5"/>
-    <rect x="10" y="10" width="108" height="108" rx="24" fill="none" stroke="#361F15" stroke-width="2"/>
-    <path d="M 26 22 Q 27 27 32 28 Q 27 29 26 34 Q 25 29 20 28 Q 25 27 26 22 Z" fill="#FFF7C2" stroke="#DFAC38" stroke-width="1"/>
-    <path d="M 102 24.5 Q 103 29 107.5 30 Q 103 31 102 35.5 Q 101 31 96.5 30 Q 101 29 102 24.5 Z" fill="#FFF7C2" stroke="#DFAC38" stroke-width="1"/>
+  <g id="icon-badge" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#icon-wood-h)" stroke="#4B240E" stroke-width="2.6"/>
+    <rect x="7" y="7" width="114" height="114" rx="25" fill="none" stroke="#FFF4CE" stroke-width="1.5" opacity="0.64"/>
+    <rect x="10" y="10" width="108" height="108" rx="22" fill="url(#icon-sky)" stroke="#4B240E" stroke-width="2.2"/>
+    <!-- Soft dusk horizon glow behind cottage -->
+    <ellipse cx="64" cy="74" rx="44" ry="32" fill="url(#icon-halo)"/>
+    <!-- Twilight stars & slim crescent moon tucked comfortably inside 80% maskable safe circle -->
+    <g transform="translate(64 65) scale(0.9) translate(-64 -64)">
+      <path d="M29 35 A7.2 7.2 0 1 0 38 43.5 A5.6 5.6 0 1 1 29 35 Z" fill="#FFF7CA" stroke="#B68022" stroke-width="0.9"/>
+      <path d="M96 30 Q96.63 34.38 101 35 Q96.63 35.63 96 40 Q95.38 35.63 91 35 Q95.38 34.38 96 30 Z" fill="#FFF9D2" stroke="#C58B22" stroke-width="0.7"/>
+      <path d="M42 23.6 Q42.43 26.58 45.4 27 Q42.43 27.43 42 30.4 Q41.58 27.43 38.6 27 Q41.58 26.58 42 23.6 Z" fill="#FFF8CE" opacity="0.9"/>
+      <path d="M85 22.8 Q85.4 25.6 88.2 26 Q85.4 26.4 85 29.2 Q84.6 26.4 81.8 26 Q84.6 25.6 85 22.8 Z" fill="#FFF8CE" opacity="0.88"/>
+      <circle cx="25" cy="50" r="1.4" fill="#FFF5C4" opacity="0.78"/>
+      <circle cx="102" cy="48" r="1.4" fill="#FFF5C4" opacity="0.78"/>
+    </g>
   </g>
-  <g id="icon-house-silhouette">
-    <rect x="82" y="34" width="12" height="24" rx="2" fill="#C4684B" stroke="#361F15" stroke-width="2"/>
-    <path d="M 28 60 L 64 32 L 100 60 L 100 104 L 28 104 Z" fill="url(#icon-house)" stroke="#361F15" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M 18 64 L 64 26 L 110 64 L 102 70 L 64 38 L 26 70 Z" fill="#525C82" stroke="#361F15" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M 52 68 L 52 58 C 52 50 76 50 76 58 L 76 68 Z" fill="url(#icon-glow)" stroke="#361F15" stroke-width="2"/>
-    <line x1="64" y1="52" x2="64" y2="68" stroke="#A36627" stroke-width="1.8"/>
-    <rect x="35" y="76" width="16" height="16" rx="2" fill="url(#icon-glow)" stroke="#361F15" stroke-width="1.8"/>
-    <rect x="77" y="76" width="16" height="16" rx="2" fill="url(#icon-glow)" stroke="#361F15" stroke-width="1.8"/>
-    <path d="M 56 104 L 56 82 C 56 75 72 75 72 82 L 72 104 Z" fill="#385A34" stroke="#361F15" stroke-width="2"/>
-    <circle cx="68" cy="92" r="2" fill="#F9DC6D"/>
-    <polygon points="64,12 66.6,18.4 73.5,18.9 68.2,23.4 69.9,30.1 64,26.4 58.1,30.1 59.8,23.4 54.5,18.9 61.4,18.4" fill="url(#icon-brass-disc)" stroke="#4B3022" stroke-width="1.8" stroke-linejoin="round"/>
+  <g id="icon-house-silhouette" transform="translate(64 65) scale(0.9) translate(-64 -64)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Brick chimney with mortar cap -->
+    <rect x="82" y="37" width="11" height="23" rx="1.8" fill="url(#icon-chimney)" stroke="#4B240E" stroke-width="2.1"/>
+    <rect x="80.5" y="35.5" width="14" height="4.2" rx="1.5" fill="#E89A78" stroke="#4B240E" stroke-width="1.7"/>
+    <!-- Warm plaster & honey-oak cottage walls -->
+    <path d="M30 62 L64 34 L98 62 L98 103 L30 103 Z" fill="url(#icon-wall)" stroke="#4B240E" stroke-width="2.5"/>
+    <path d="M30 62 L64 34 L98 62 L98 103 L30 103 Z" fill="url(#icon-tooth)" opacity="0.55"/>
+    <!-- Subtle storey stringcourse timber band -->
+    <rect x="30" y="72.5" width="68" height="3.8" fill="url(#icon-wood-h)" stroke="#4B240E" stroke-width="1.3"/>
+    <!-- Slate roof with scalloped ridge highlight and oak bargeboards -->
+    <path d="M19 64.5 L64 28.5 L109 64.5 L102.5 71 L64 40 L25.5 71 Z" fill="url(#icon-roof)" stroke="#4B240E" stroke-width="2.5"/>
+    <path d="M23 64 L64 31.5 L105 64" fill="none" stroke="#9EAAD0" stroke-width="1.6" opacity="0.78"/>
+    <path d="M26.5 69.5 L64 39.5 L101.5 69.5" fill="none" stroke="#F8D892" stroke-width="2" opacity="0.84"/>
+    <!-- Glowing arched upper storybook attic window -->
+    <path d="M53.5 68.5 L53.5 57.5 C53.5 49 74.5 49 74.5 57.5 L74.5 68.5 Z" fill="url(#icon-glow)" stroke="#4B240E" stroke-width="2"/>
+    <line x1="64" y1="51.5" x2="64" y2="68.5" stroke="#6B3819" stroke-width="1.7"/>
+    <line x1="53.5" y1="60.5" x2="74.5" y2="60.5" stroke="#6B3819" stroke-width="1.5"/>
+    <rect x="51.5" y="68" width="25" height="3.2" rx="1.2" fill="url(#icon-wood-h)" stroke="#4B240E" stroke-width="1.3"/>
+    <!-- Ground-floor warm lit mullioned windows -->
+    <rect x="35.5" y="80" width="15.5" height="15" rx="2" fill="url(#icon-glow)" stroke="#4B240E" stroke-width="1.9"/>
+    <line x1="43.25" y1="80" x2="43.25" y2="95" stroke="#6B3819" stroke-width="1.3"/>
+    <line x1="35.5" y1="87.5" x2="51" y2="87.5" stroke="#6B3819" stroke-width="1.3"/>
+    <rect x="77" y="80" width="15.5" height="15" rx="2" fill="url(#icon-glow)" stroke="#4B240E" stroke-width="1.9"/>
+    <line x1="84.75" y1="80" x2="84.75" y2="95" stroke="#6B3819" stroke-width="1.3"/>
+    <line x1="77" y1="87.5" x2="92.5" y2="87.5" stroke="#6B3819" stroke-width="1.3"/>
+    <!-- Arched forest-green storybook cottage door with tiny lit porthole & brass handle -->
+    <path d="M56 103 L56 84 C56 76.5 72 76.5 72 84 L72 103 Z" fill="url(#icon-door)" stroke="#4B240E" stroke-width="2"/>
+    <circle cx="64" cy="85.5" r="3.6" fill="url(#icon-glow)" stroke="#4B240E" stroke-width="1.3"/>
+    <circle cx="68.5" cy="94" r="1.8" fill="#FFF7C8" stroke="#4B240E" stroke-width="0.9"/>
+    <!-- Mossy garden tufts & warm stone threshold -->
+    <ellipse cx="29" cy="102" rx="10" ry="5.5" fill="#5D843B" stroke="#4B240E" stroke-width="1.6"/>
+    <ellipse cx="99" cy="102" rx="10" ry="5.5" fill="#5D843B" stroke="#4B240E" stroke-width="1.6"/>
+    <ellipse cx="33" cy="100" rx="5.5" ry="3.2" fill="#84AD4E"/>
+    <ellipse cx="95" cy="100" rx="5.5" ry="3.2" fill="#84AD4E"/>
+    <circle cx="25" cy="100.5" r="1.8" fill="#F29EB8"/>
+    <circle cx="102" cy="100" r="1.8" fill="#C29CEE"/>
+    <rect x="52" y="102" width="24" height="4.8" rx="2.4" fill="#EBD8B4" stroke="#4B240E" stroke-width="1.5"/>
+    <!-- Sculpted brass crown star above roof peak -->
+    
+    <path d="M64 12.5 L66.94 19.45 L74.46 20.1 L68.76 25.05 L70.47 32.4 L64 28.5 L57.53 32.4 L59.24 25.05 L53.54 20.1 L61.06 19.45 Z" fill="url(#icon-brass-fill)" stroke="#4B240E" stroke-width="2.3" stroke-linejoin="round"/>
+    <polygon points="64,23.5 64,12.5 61.06,19.45" fill="#FFF9D4" opacity="0.88"/>
+    <polygon points="64,23.5 64,12.5 66.94,19.45" fill="#F2C34C" opacity="0.86"/>
+    <polygon points="64,23.5 74.46,20.1 66.94,19.45" fill="#FBE07A" opacity="0.88"/>
+    <polygon points="64,23.5 74.46,20.1 68.76,25.05" fill="#CE891E" opacity="0.86"/>
+    <polygon points="64,23.5 70.47,32.4 68.76,25.05" fill="#E7AB32" opacity="0.88"/>
+    <polygon points="64,23.5 70.47,32.4 64,28.5" fill="#B57016" opacity="0.86"/>
+    <polygon points="64,23.5 57.53,32.4 64,28.5" fill="#E7AB32" opacity="0.88"/>
+    <polygon points="64,23.5 57.53,32.4 59.24,25.05" fill="#B57016" opacity="0.86"/>
+    <polygon points="64,23.5 53.54,20.1 59.24,25.05" fill="#FFF9D4" opacity="0.88"/>
+    <polygon points="64,23.5 53.54,20.1 61.06,19.45" fill="#E2A42C" opacity="0.86"/>
+    <path d="M53.54 20.1 L61.06 19.45 L64 12.5" fill="none" stroke="#FFFDF2" stroke-width="1.11" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+    <path d="M64 12.5 L66.94 19.45 L74.46 20.1 L68.76 25.05 L70.47 32.4 L64 28.5 L57.53 32.4 L59.24 25.05 L53.54 20.1 L61.06 19.45 Z" fill="none" stroke="#4B240E" stroke-width="1.7" stroke-linejoin="round"/>
   </g>
 </svg>

@@ -1,0 +1,45 @@
+# Getting past the previous SVG study
+
+The first pass made the red chair larger and widened the rug. At a glance the window, lamp, woodwork, repeated books, wallpaper and side table still reveal the difference from the painting. A filter over those shapes will leave the same differences. Start where the visible contour, overlap or value changes direction. Keep cutting back to the original board.
+
+## Four pictures for the first review
+
+Open [the original](../reference/boards/01-Living-Room.png), [the existing app capture](../reference/baseline/living-room-a.png), [the earlier study](../reference/study/Strawberry-Sunday.svg) and a newly rendered Look A together. Regenerate the app control first. Compare at equal visible frame width on a neutral ground. The study is static. Fit it as a separate control, never as a production part, and keep UI, background paper and label margins outside the measurement. The new result has to be closer to the **original** than both controls. The earlier study has no matching B room or other 14 rooms. Use the live app as the control for those.
+
+| Area | What gives the earlier drawing away | What to change and check |
+| --- | --- | --- |
+| Chair and pillow | Width alone misses the twist through the seat. Speckle crosses the upholstery too evenly. | Trace the outer crest, the gaps between the five pads, left side panel, near and far rolls, cushion and feet as separate Béziers. Map highlights along the curves, shadow the piping, embroider the two berries and reconstruct the frill. Verify gaps around the back lamp. |
+| Floor and rug | The right width can still give a flat oval with a mechanical border. | Register front and back edges independently. Match foreshortening, number and spacing of lobes, directional braid, dark under-rim, variable plank widths, warm pool and contact. See the assembly before tracing the loose icon. |
+| Case and spines | The sides and shelves are too thin and straight. Even blocks dilute the sense of depth. | Build an overhanging cornice, recessed tiers, turned side posts, plank lips and a wider foot. Use irregular heights, softened spine corners, gilding, cover ribs, slanted books and shadows on the display fixture. Align actual live spine positions to the new openings. |
+| Brass light, mushroom and table | Flat or translucent cap, hard curve on the shade, simple table cylinder and straight legs. | Block opaque cap, underside and stem. Add rib shadows and reflected gold. Make the shade glow inside its rim. Articulate tabletop thickness, perspective and angled legs. The bulb, table and shadow should remain legible after swapping lamps. |
+| Window and wall | Repetitive leaves sit on a sparse landscape. Fruit and stars repeat without perspective or light falloff. | Paint a cool distant valley, middle shrubs and overlapping near vine clusters behind the glazing. Build a deep reveal. Sample the warm paper, draw varied small motifs and darken corners under the oak. |
+| Carving and edges | A continuous dark line and global texture flatten the arch, little picture and trim. | Model the corner scrolls, carved centre leaf, moulding grooves, end grain and small picture frame. Break light-facing edges. Apply separate grain to each wood direction. Keep paper visible between marks. |
+
+### Decide with the board visible
+
+Use the weights in [04](04-Decision.md). Score the prior study and new A **on the same crop at the same sizes**, then inspect unlabelled versions independently. Save one unmodified side-by-side and close-ups of each of the six regions above, plus a sentence naming which is closer and why. Require clear wins over the study in at least four regions, including the chair or case, no conspicuous regression in the others, a better total and lower mean landmark error. Record the worst residual. If the scores disagree with what you see, reopen, investigate and correct. A tie is unfinished. Repeat the direct comparison on phone and laptop before setting `beatsStudy`. Never claim a pixel percentage from this rubric.
+
+For all 30 looks, seek at least 4/5 on every axis and 90/100 overall. Apply this as a refinement target. The critical test is recognisability as the same illustration at actual size. Use accurate silhouettes, room depth, lighting contact, material response, characteristic ornament and small-scale visibility. A large wrong focal object fails even when the score is high. Show the weakest looks separately. Where a board is absent, identify the available analogue, explain the inference and judge fit with its neighbours. Never assign a literal likeness score to an invented view.
+
+## Repeatable process for every asset
+
+1. **Register.** Write down the board, look, asset ID, native slot, final viewBox and z-order. Measure the visible painted bounds as fractions of the room frame. Check real rendered geometry after `preserveAspectRatio` and padding. Choose two fixed landmarks and a support contact. Avoid moving the whole image to fix one object.
+2. **Recover the actual contour.** Enlarge the supplied art. Follow corners, significant inflections, openings, overlaps and shadow boundaries. Fit smooth editable curves against sampled points. Compare a solid silhouette beside the source, including spaces between legs, inside handles, around foliage or under drapery. A path wrapped around a bitmap or an automatic trace of every speck is unusable.
+3. **Separate moving parts.** Make the clean wall, floor and untouched support valid without the object. Reconstruct hidden edges under neighbouring pieces. Give the item its own directional contact shadow and small local light region where appropriate. Share reusable shapes such as spines, leaves and trim profiles with controlled changes of angle and size. Use conditional effects only when mounted. Test removal.
+4. **Match masses, then materials.** Sample shadow, local colour, highlight and bounce light on each important material. Compare greyscale masses first. Use soft washes behind crisp details. Follow the actual board’s local light direction. Add short tapered pencil strokes, grouped marks or clipped repeatable patches to appropriate surfaces. Avoid identical stroke widths throughout, global noise and computationally expensive whole-room blurs. Keep raw versions reversible.
+5. **Use the experiment.** Compare your own path work with an independent model-authored shape from the same crop and a painted extraction or repair for the most difficult regions. Preserve whichever silhouette and internal details fit the board. Transfer the painted surface into editable contour and shading layers. Use the three findings across every family. For tiny icons, simplify only where small-size inspection shows a loss of legibility. Confirm the same visual identity at 1× and 2×.
+6. **Integrate and correct.** Render from production sources in the intended scene, isolated item, alternate finish, permitted foreign slot, thumbnail and app state. Inspect against both light and dark grounds. Make at least one dedicated correction pass for form and another for materials/light per room and shared family. Save round evidence and revisit any regression. Stop refining a given region once no meaningful improvement remains at the intended scale. Continue other assets.
+
+## Reusable agent prompts
+
+**For a supplied object**
+
+> Open the attached furnished view and isolated piece. Identify the visible contour extrema, inflections, support line, overlaps, material, lighting and three identity details of [ID]. Rebuild it on transparent local coordinates in the actual app perspective. Preserve the silhouettes and internal spaces from this exact illustration. Supply editable groups for form, local shading, ornament, edge light and detachable contact. Restore hidden contours only as needed for swaps. Show the result on both backgrounds, in the fitted room and at catalogue size. Trace the largest mismatch back to code and fix it.
+
+**For image generation or repair during development**
+
+> Use [board and crop] as strict visual reference. Preserve the exact palette, hand-drawn edge variation, brush direction, pose, camera, scale and contact of [object]. Deliver only [named missing layer] in registration. Complete [specific obscured area] without redesigning anything visible. Retain a clean alpha edge and a separate ground shadow. Exclude adjacent items, text, frame and paper unless expressly asked for the shell. Supply an independent layered vector output when supported. Identify the output format. Preserve any painted result for surface comparison.
+
+**For the last visual pass**
+
+> With labels hidden, match each candidate to the original. Identify the strongest evidence that it is a different drawing. Give coordinates, name the source group and make a targeted edit. Re-render from the actual component and compare again. Restore the previous version if the change only increased detail or worsened the small view. Show the result in the other look and the full cutaway before declaring it resolved.

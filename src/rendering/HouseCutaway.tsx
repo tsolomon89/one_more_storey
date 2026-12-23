@@ -193,8 +193,8 @@ export function HouseCutaway({
                   y={bayY}
                   width={bay.width}
                   height={bay.height}
-                  viewBox="0 0 1000 800"
-                  preserveAspectRatio="xMidYMid meet"
+                  viewBox="64 64 872 686"
+                  preserveAspectRatio="xMidYMid slice"
                 >
                   <RoomSceneLayers
                     room={roomArt}
@@ -204,20 +204,33 @@ export function HouseCutaway({
                     anonymousBookshelf={anonymousBookshelf}
                     displayedTreasures={displayedTreasuresByRoom[roomId]}
                     useFullLookbookShelf={roomId === 'living-room' && useFullLookbookShelf}
+                    hideShellOverlay
                     instanceSalt={`mini-${roomId}`}
                   />
                 </svg>
                 {isSelected ? (
-                  <rect
-                    x={bay.x + 3}
-                    y={bayY + 3}
-                    width={bay.width - 6}
-                    height={bay.height - 6}
-                    fill="none"
-                    stroke="#FCE181"
-                    strokeWidth="8"
-                    rx="6"
-                  />
+                  <g aria-hidden="true">
+                    <rect
+                      x={bay.x + 4}
+                      y={bayY + 4}
+                      width={bay.width - 8}
+                      height={bay.height - 8}
+                      fill="none"
+                      stroke="#3A2418"
+                      strokeWidth="12"
+                      rx="6"
+                    />
+                    <rect
+                      x={bay.x + 4}
+                      y={bayY + 4}
+                      width={bay.width - 8}
+                      height={bay.height - 8}
+                      fill="none"
+                      stroke="#FFE67A"
+                      strokeWidth="6.5"
+                      rx="6"
+                    />
+                  </g>
                 ) : null}
               </g>
             );
@@ -247,17 +260,44 @@ export function HouseCutaway({
                   fill="#2E3563"
                 />
               )}
-              {isSelected ? (
+              {!artworkOnly && unclaimedKeys > 0 && !isSelected ? (
                 <rect
-                  x={bay.x + 3}
-                  y={bayY + 3}
-                  width={bay.width - 6}
-                  height={bay.height - 6}
+                  x={bay.x + 6}
+                  y={bayY + 6}
+                  width={bay.width - 12}
+                  height={bay.height - 12}
                   fill="none"
-                  stroke="#FCE181"
-                  strokeWidth="8"
-                  rx="6"
+                  stroke="#F8D878"
+                  strokeWidth="3.5"
+                  strokeDasharray="10 6"
+                  opacity="0.72"
+                  rx="5"
+                  aria-hidden="true"
                 />
+              ) : null}
+              {isSelected ? (
+                <g aria-hidden="true">
+                  <rect
+                    x={bay.x + 4}
+                    y={bayY + 4}
+                    width={bay.width - 8}
+                    height={bay.height - 8}
+                    fill="none"
+                    stroke="#3A2418"
+                    strokeWidth="12"
+                    rx="6"
+                  />
+                  <rect
+                    x={bay.x + 4}
+                    y={bayY + 4}
+                    width={bay.width - 8}
+                    height={bay.height - 8}
+                    fill="none"
+                    stroke="#FFE67A"
+                    strokeWidth="6.5"
+                    rx="6"
+                  />
+                </g>
               ) : null}
             </g>
           );
@@ -339,12 +379,13 @@ export function HouseCutaway({
                   top: `${topPct}%`,
                   width: `${widthPct}%`,
                   height: `${heightPct}%`,
-                  background: isSelected ? 'rgba(252, 225, 129, 0.14)' : 'transparent',
-                  border: isSelected ? '3px solid #FCE181' : '2px solid transparent',
+                  background: isSelected ? 'rgba(255, 230, 122, 0.14)' : 'transparent',
+                  border: isSelected ? '3px solid #FFE67A' : '2px solid transparent',
+                  boxShadow: isSelected ? '0 0 0 2px rgba(58, 36, 24, 0.85)' : undefined,
                   borderRadius: '6px',
                   cursor: 'pointer',
                   padding: 0,
-                  zIndex: 10,
+                  zIndex: isSelected ? 12 : 10,
                 }}
               >
                 <span className="sr-only">

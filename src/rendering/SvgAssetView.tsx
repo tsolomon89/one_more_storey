@@ -5,17 +5,50 @@ import type { SvgAssetDef } from '@/artwork/types';
 
 /**
  * Replaces every `{{id}}` token in an SVG asset body with a unique, SVG-safe
- * per-instance prefix so gradients, clipPaths, patterns, and masks NEVER collide
- * when multiple copies of the same asset are rendered simultaneously on screen.
+ * per-instance prefix — and deterministically scopes any stray un-prefixed local
+ * `id="..."` plus its `url(#...)`, `href="#..."`, and `xlink:href="#..."` refs —
+ * so gradients, clipPaths, patterns, filters, and masks NEVER collide when
+ * multiple copies of the same asset are rendered simultaneously on screen.
  */
 export function resolveSvgAssetBody(body: string, instancePrefix: string): string {
-  return body.replaceAll('{{id}}', instancePrefix);
+  const resolved = body.replaceAll('{{id}}', instancePrefix);
+
+  const unprefixed = new Map<string, string>();
+  const idDefRe = /\bid=(["'])([^"']+)\1/g;
+  let match: RegExpExecArray | null;
+  while ((match = idDefRe.exec(resolved)) !== null) {
+    const raw = match[2];
+    if (raw && raw !== instancePrefix && !raw.startsWith(`${instancePrefix}-`)) {
+      unprefixed.set(raw, `${instancePrefix}-${raw}`);
+    }
+  }
+
+  if (unprefixed.size === 0) {
+    return resolved;
+  }
+
+  return resolved
+    .replace(/\bid=(["'])([^"']+)\1/g, (full, q: string, raw: string) => {
+      const mapped = unprefixed.get(raw);
+      return mapped ? `id=${q}${mapped}${q}` : full;
+    })
+    .replace(/url\(\s*#([^)\s"']+)\s*\)/g, (full, raw: string) => {
+      const mapped = unprefixed.get(raw);
+      return mapped ? `url(#${mapped})` : full;
+    })
+    .replace(
+      /(\b(?:xlink:)?href=)(["'])#([^"']+)\2/g,
+      (full, attr: string, q: string, raw: string) => {
+        const mapped = unprefixed.get(raw);
+        return mapped ? `${attr}${q}#${mapped}${q}` : full;
+      },
+    );
 }
 
 /** Sanitises React's useId() output into a clean XML/CSS-safe SVG ID prefix. */
 export function makeSvgInstancePrefix(assetId: string, rawReactId: string): string {
-  const cleanReactId = rawReactId.replace(/[^a-zA-Z0-9_-]/g, '');
-  const cleanAssetId = assetId.replace(/[^a-zA-Z0-9_-]/g, '');
+  const cleanReactId = rawReactId.replace(/[^a-zA-Z0-9_-]/g, '') || '0';
+  const cleanAssetId = assetId.replace(/[^a-zA-Z0-9_-]/g, '') || 'asset';
   return `oms-${cleanAssetId}-${cleanReactId}`;
 }
 

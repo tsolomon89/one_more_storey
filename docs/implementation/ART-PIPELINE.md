@@ -2,43 +2,69 @@
 
 ## 1. Visual Direction & Shared Vector Architecture
 
-All production artwork is stored as strict, editable, self-contained vector geometry in TypeScript modules under `src/artwork/`, never raster embeds and never bundled concept-board PNGs.
+All production artwork is stored as strict, editable, self-contained vector geometry in TypeScript modules under `src/artwork/`, never raster embeds (`<image>` / `<feImage>`) and never bundled concept-board PNGs.
 
 - **Core contract (`src/artwork/types.ts`)**: Typed `SvgAssetDef`, `RoomSlotSpec`, `RoomSlotSubAnchor`, `RoomCatalogueItemMeta`, `RoomArtDefinition`, and `CatalogueItem`.
-- **Shared visual tokens (`src/artwork/tokens.ts`)**: Unified storybook coloured-pencil ink contours (`#4B3022`, `#361F15`), carved honey-oak timber gradients (`#F7DAA1`..`#6F4017`), burnished brass medallions (`#FFF7C2`..`#B37B1C`), upper-right warm key lighting, floor plank builders, and decorative spine helpers.
-- **Deterministic ID isolation (`src/artwork/sanitize.ts`)**: Every gradient, clipPath, pattern, and mask ID inside an asset body uses the `{{id}}` prefix, resolved per mounted instance by `resolveSvgBody()` (using React `useId()` in `SvgAssetView` / `RoomScene`) so multiple copies in `HouseCutaway`, room scenes, and decorator thumbnails never collide.
+- **Storybook vector library (`src/artwork/storybook.ts`, superseding legacy flat helpers in `tokens.ts`)**: Deterministic procedural builders synthesized from the Living Room multi-method pilot:
+  - Warm coloured-pencil ink tokens (`STORYBOOK_INK`: honey-oak `#6B3819`, deep sepia `#4B240E`, crimson `#6B1B17`, twilight blue `#3F4372`, antique gold `#885416`, olive leaf `#475A20`).
+  - Deterministic PRNG (`seededRng`), precision formatter (`round2`), and compact gradient helpers (`linGrad`, `radGrad` using `0..1` stop offsets).
+  - Multi-tone wood palettes (`woodGradients` for `oak`, `walnut`, `pale`) and coprime tile textures with zero visible periodicity: `woodGrainPatterns` (`137×43` horizontal/vertical grain), `paperToothPattern` (`73×61` cold-press watercolour tooth), and `velvetToothPattern` (`29×23` matte velvet nap).
+  - Shared heirloom motifs: `storybookRoomFrameMarkup` (carved honey-oak arch frame with seamless `rx=44` bottom-corner spandrel coverage), `carvedOakBookcaseMarkup` (preserving exact `LivingRoomShelf` `SHELF_BASELINES = [151, 253, 355, 457, 559]` inside `320×620`), `painterlyBookRowMarkup`, `braidedOvalRugMarkup`, `handDrawnStarPath`, `sparkleGlintPath`, and `pointedLeafMarkup`.
+- **Deterministic ID isolation (`src/artwork/sanitize.ts` & `src/rendering/SvgAssetView.tsx`)**: Every internal gradient, clipPath, pattern, filter, and mask ID inside an asset body uses the `{{id}}` prefix, resolved per mounted instance by `resolveSvgBody()` / `resolveSvgAssetBody()` (using React `useId()`). `SvgAssetView.tsx` also applies a deterministic single-pass fallback rewriter so any un-prefixed local `id` and matching `url(#...)` / `href="#..."` / `xlink:href="#..."` reference stays collision-free across repeated mounts and the 15-room cutaway.
 - **Room layering contract (`1000 × 800` logical viewBox)**:
   - `zIndex 10`: wallpaper / sky backdrop
-  - `zIndex 15`: flooring / garden path (floor line `y = 620`)
-  - `zIndex 20`: `room.shell` fixed architectural trim, windows, shelves, arches, dome ribs, pergola (transparent interior wall/floor areas so finishes swap cleanly)
-  - `zIndex 30–80`: curtains/vines, wall-art, rugs, main furniture, bedding/cushions, lamps/tabletop/plants (with `subAnchors` for mount changes such as floor stand vs hanging basket or ground violin vs tabletop gramophone)
+  - `zIndex 15`: flooring / garden path (calibrated to `detail-oak-floor` `1000×260` horizon so boards run edge-to-edge flush into the bottom frame)
+  - `zIndex 20`: `room.shell` fixed architectural trim, windows, arches, shelves, dome ribs, pergola (transparent interior wall/floor regions so finishes swap cleanly)
+  - `zIndex 30–80`: curtains/vines, wall-art, foreshortened rugs, main furniture, bedding/cushions, lamps/tabletop/plants (using `slot.subAnchors` + `asset.subAnchorKey` whenever pair items need distinct mount footprints, such as Conservatory ground plant stand vs ceiling hanging basket, Reading Room book basket vs daisy pitcher, or Music Room violin vs gramophone)
   - `zIndex 82–90`: dynamic Living Room book spines (`LivingRoomShelf`), displayed Reading Treasures, local ambient glow/steam/motes
-  - `zIndex 100`: `room.shellOverlay` carved honey-oak frame
-- **House cutaway alignment**: `HOUSE_BAY_RECTS` in `src/artwork/shared/architecture.ts` defines 15 exact `330 × 264` bays (matching the `1000 × 800` 5:4 room ratio with zero distortion) inside the `0 0 1200 1600` house timber shell.
+  - `zIndex 100`: `room.shellOverlay` carved honey-oak frame (automatically omitted via `hideShellOverlay` inside `HouseCutaway` so the 5-storey dollhouse renders clean edge-to-edge bays with zero duplicate frames)
+- **House cutaway alignment**: `HOUSE_BAY_RECTS` in `src/artwork/shared/architecture.ts` defines 15 exact `330 × 264` bays inside the `0 0 1200 1600` house timber shell; `RoomSceneLayers` mounts each unlocked room with `hideShellOverlay` and `rx=0` clipping inside `viewBox="64 64 872 686"` for seamless bay registration.
+- **Synchronized dynamic fallback book covers (`src/server/catalogue/covers.ts` & `src/rendering/BookCoverView.tsx`)**: Both server-rendered `/api/assets/*` fallback SVGs and client-rendered fallback covers share the exact 10 deterministic `deriveBookColourSeed` hardcover palettes, arched illustrated vignette medallions, sculpted spines, paper-tooth grain, and strict XML escaping (`&amp;`, `&lt;`, `&gt;`, `&quot;`, `&#39;`) with smart hyphenation for long unbroken titles and clean omission of blank authors.
+- **Reproducible PWA App Icon Pipeline (`scripts/build-icons.mjs`)**: Single source of truth in `buildAppMarkBody()` inside `src/artwork/shared/interface.ts` (`interface-app-mark`). Running `node scripts/build-icons.mjs` validates the SVG body against `checkRawSvgSafety`, writes standalone `public/icons/icon.svg` (`512×512`), and rasterizes crisp Lanczos3 PNGs via `sharp`: `public/icons/icon-512.png` (`512×512`, 4ch RGBA, hero tucked inside 80% maskable safe circle), `public/icons/icon-192.png` (`192×192`, 4ch RGBA), and `public/icons/apple-touch-icon.png` (`180×180`, 3ch opaque edge-to-edge carved honey-oak framing so iOS squircle masks never produce black corners).
 
-## 2. Production Route & Capability Record
+## 2. Living Room Pilot Decision & Full-Graphics Production Route
 
-Per `GEMINI.md` and `docs/sprints/One-More-Storey-Sprint/briefs/03-Artwork.md` (step 4):
+Following `docs/sprints/OMS-Full-Graphics/briefs/02-Three-approaches.md` and `04-Decision.md`, three distinct graphics methods were built independently in `artifacts/oms/full-graphics/pilot/` for the 15 Living Room replacement assets, iterated across Rounds 1 and 2 (`r1 -> r2`), independently scored across 88 captures, and benchmarked across Chromium (`1440×960`, `390×844`) and Playwright WebKit (`27.2`, `390×844 @ 2×` DPR):
 
-- **Hybrid image-generation study + direct multimodal vector route**:
-  - **Hero design studies via Nano Banana (`image-generator`)**: Three isolated hero design studies covering all three room families (Traditional, Magical, Creative) were generated during development and archived in gitignored `artifacts/oms/studies/` for local reference-to-SVG reconstruction (never bundled or embedded in production SVGs):
-    1. Traditional — `artifacts/oms/studies/study-nano-banana-strawberry-chair.jpg` → guided editable vector refinement of `living-room-seat-a` (lathe-turned honey-oak baluster bun feet, tailored piped seat seams, and scalloped ruffle frill around the cream strawberry cushion).
-    2. Creative — `artifacts/oms/studies/study-nano-banana-artist-easel.jpg` → guided editable vector refinement of `art-studio-workstation-a` (top wooden clamp block, stretched canvas side bevel, wildflower meadow foreground).
-    3. Magical — `artifacts/oms/studies/study-nano-banana-brass-telescope.jpg` → guided editable vector refinement of `observatory-scope-a` (mounted brass finder scope, star-stamped tube collars, brass tripod spreader & ferrules).
-  - **Direct multimodal concept-plate-to-SVG authoring**: All remaining room shells, 90 pair cutouts, 138 room supporting layers, and 75 shared/shop assets (total 318 pure-vector SVGs) were authored directly from multimodal visual inspection of every supplied source plate (`design/House/One-More-Storey.png`, all 15 `design/Rooms/*.png`, and all 10 `design/Views/*.png`) as named semantic `<g>` layers with local `{{id}}`-prefixed gradients. No external image API keys, generation calls, or reference board paths (`sourcePlate` metadata) exist in runtime `src/artwork/**` or client bundles.
-  - **Rendered study inspection & refinement loop**: Exported SVGs and composed room scenes were rendered via Playwright Chromium into gitignored `artifacts/oms/studies/` PNGs, visually opened alongside the concept plates, and refined before full capture:
-    - Rounded all wallpaper top arches to eliminate ochre/blue rectangular corner bleed outside the curved honey-oak floral frame.
-    - Widened perspective oval rugs (`500 × 200`) so Meadow, Stardust, Cherry, Celestial Sun, Fern, Woven Straw, and Lilac Daisy rugs sweep naturally across the floor planks.
-    - Layered the Reading Room wooden side table in front of the right corner of the window bench (`zIndex: 68`), enriched orchard ivy & lilac wisteria garlands, and elevated Enchanted Library floating spellbooks cleanly above both lecterns.
-    - Addressed Phase 1 & Phase 5 visual QA findings (#27, #39, #44): shifted `interface-title-ribbon` botanical sprigs outward onto the ribbon tails clear of title text, raised `architecture-house-plinth` meadow behind the house foundation beam to eliminate any twilight gap, faded lamp radial glow gradients smoothly to `0` well inside their viewBoxes, closed the brass pedestal joint on `enchanted-library-lantern-a`, and refined Bedroom nightstand layering (`bedroom-tabletop-doily`, `bedroom-right-stand`).
+| Route | Format & Provenance | Pilot `r2` Score (A / B / Mean) | Landmark MAE (A / B) | Brotli Transfer / RGBA RAM | 30-Swap Median (Laptop) / Cold Flicker |
+| --- | --- | :---: | :---: | --- | --- |
+| `base` (Control) | Legacy repo SVGs (`6595fd6`) | `39.0 / 39.0 / 39.0` | `3.25 / 3.41 pp` | `17.7 KB` / `0 MB` | `8.3 ms` / `0/3` |
+| *Earlier Study* (`Strawberry-Sunday.svg`) | Static single-file SVG ref | *~62.5* (A only) | *1.632 pp* (A) | Static ref only | N/A |
+| **`drawn`** (Method A · `assessed`) | Pure procedural editable SVG (`build-drawn.mjs`) | `88.5 / 88.5 / 88.5` | `0.48 / 0.62 pp` | `65.5 KB` / `0 MB` | `11.9 ms` / `0/3` |
+| **`layered`** (Method B · `proxy`) | Pure editable SVG (*native Gemini `svg_layering` API unavailable locally; independent model-authored fallback*) | `91.0 / 91.0 / 91.0` | `0.26 / 0.29 pp` | `99.0 KB` / `0 MB` | `10.3 ms` / `0/3` |
+| **`hybrid`** (Method C · `assessed`) | 15 transparent `1×` WebPs (`2×` PNG masters; *local painted-layer isolation fallback, no external image-gen API available*) | `95.5 / 93.5 / 94.5` | `0.68 / 0.45 pp` | `667.4 KB` / `17.19 MB` | `25.5 ms` / `1/3` laptop, `2/3` phone |
 
-## 3. Automated Validation & Export
+- **Why Editable Pure Vector SVG Won for Production:** While `hybrid` led raw visual scores (`94.5`), it requires relaxing the zero-raster `art:check` policy, costs `10×` more transfer bytes (`667.4 KB` vs `65.5–99.0 KB` Brotli), consumes `17.19 MB` decoded RGBA RAM per room, more than doubles swap latency (`25.5 ms` vs `10.3–11.9 ms`), and showed cold uncached blank frames. Synthesizing `drawn`'s compact TypeScript generators + `layered`'s sub-0.3 pp landmark calibration + `hybrid`'s warm coloured-pencil colour & lighting calibration into `src/artwork/storybook.ts` lifted production Living Room to **`91 / 91` (`beatsStudy: true`, `0.375 / 0.397 pp` MAE, `6/6` regions beating `Strawberry-Sunday.svg`, 0 flags)** with `0` raster pixels and `0` proxy dependencies — then scaled cleanly across all **15 rooms (30 looks, `91–94 / 100`)**, **75 shared illustrations**, and **9 inline/renderer/icon surfaces** (`318/318` improved, `0` retained).
 
-- **`npm run art:check` (`scripts/art-check.mjs`)**: Parses every standalone SVG emitted from `src/artwork/registry.ts` with `fast-xml-parser` + `XMLValidator`, enforces the strict `SVG_ALLOWED_TAGS` allowlist, rejects `<image>`, `<feImage>`, `<script>`, `<foreignObject>`, `on*` event handlers, `data:` / `javascript:` / external `http(s)://` URIs, duplicate internal IDs, unresolved `{{id}}` placeholders, and unresolved local `url(#...)` / `href="#..."` references, and verifies 100% coverage of all 155 required contract IDs.
+## 3. How to Author the Next Interchangeable Piece
+
+To add or refine a room prop, shared shop item, or UI emblem while preserving every visual and safety invariant:
+
+1. **Choose the right module & `viewBox`:**
+   - Room-specific pair/support items live in `src/artwork/rooms/<room>.ts`; cross-room shop items live in `src/artwork/shared/detail.ts` (or `architecture.ts`, `awards.ts`, `interface.ts`, `library.ts`).
+   - Match the slot's foreshortened aspect ratio (e.g., wide shallow rugs `628×132`–`628×148`, perspective floors `1000×260` with `y=42` skirting horizon, framed pictures `202×174`) so `preserveAspectRatio="xMidYMid meet"` fills the slot naturally without shrinking.
+2. **Use `src/artwork/storybook.ts` primitives & strict `{{id}}` prefixing:**
+   - Prefix EVERY `<linearGradient>`, `<radialGradient>`, `<pattern>`, `<clipPath>`, `<mask>`, `<filter>`, and semantic `<g>` with `{{id}}-...` (never share an ID between a gradient and a `<g>`!).
+   - Use presentation attributes only (no `<style>`, no CSS classes, no `<image>`, no `<script>`, no external URLs). Add warm sepia outlines (`STORYBOOK_INK`), coprime tooth (`paperToothPattern`/`velvetToothPattern`/`woodGrainPatterns`), bone-coloured specular catchlights, and grounded soft contact shadows at the exact resting baseline.
+3. **Register `anchor`, `subAnchors`, and catalogue metadata cleanly:**
+   - Set `anchor: { x, y }` at the piece's physical contact point. If two items in one slot rest on different planes (floor vs ceiling, or low table vs tall pedestal), declare named `slot.subAnchors` and tag each asset with `subAnchorKey` — verify EVERY cross-room and pair swap lands solidly on a real support surface (no floating objects!).
+   - Wire cross-room items in `src/artwork/catalogue.ts` (or `room.catalogueItems`) with accurate `slotType`, `category`, `tier`, and `collections`.
+4. **Validate, export, visually inspect, and test:**
+   ```powershell
+   npm run typecheck; npm run art:check; npm run art:export; npm test
+   # If interface-app-mark changed, also regenerate public/icons/*:
+   node scripts/build-icons.mjs
+   ```
+   Inspect rendered scenes across Look A, Look B, mixed swaps, light/dark thumbnail cards, and `354px` phone width (plus `swaps.mjs` when modifying room slots) before finalizing.
+
+## 4. Automated Validation & Export
+
+- **`npm run art:check` (`scripts/art-check.mjs`)**: Parses every standalone SVG emitted from `src/artwork/registry.ts` with `fast-xml-parser` + `XMLValidator`, enforces the strict `SVG_ALLOWED_TAGS` allowlist, rejects `<image>`, `<feImage>`, `<script>`, `<foreignObject>`, `on*` event handlers, `data:` / `javascript:` / external `http(s)://` URIs, duplicate internal IDs, unresolved `{{id}}` placeholders, and unresolved local `url(#...)` / `href="#..."` references, and verifies 100% coverage of all `155/155` required contract IDs (`318/318` PASS).
 - **`npm run art:export` (`scripts/art-export.mjs`)**: Emits all **318** standalone self-contained SVGs into `artifacts/oms/svg/<id>.svg` directly from the live runtime registry plus `artifacts/oms/manifest.json` (deriving `sourcePlate` exclusively at export time from `contracts/art.json` when present, never from runtime bundles).
+- **Regression test suites (`npm test`, `119/119` PASS)**: `src/tests/unit/full-graphics.test.ts` (`21` tests: deterministic `storybook.ts` generators, `SHELF_BASELINES`, repeated-mount & 15-room cutaway ID uniqueness, all `240` A/B pair swap scenes across 15 rooms, Enchanted Library `plant`/`lantern` separation, fallback book cover XSS/diacritic escaping, `318`-asset zero-leak audit) and `src/tests/domain/svg-scoping-and-renderers.test.ts` (`6` tests: `resolveSvgAssetBody`, 8/8 awards, `hideShellOverlay`, `StorybookChrome` / `AppShell` `useId()` scoping).
 - **Catalogue coverage**: **239** equippable items covering all **10 shop categories × 3 price tiers** (`Standard`, `Special`, `Luxury`) and all **10 design collections** (`0` missing category-tiers, `0` missing collections).
 
-## 4. Required Contract ID Mapping (155 / 155)
+## 5. Required Contract ID Mapping (155 / 155)
 
 | # | Export ID | Runtime Source | Primary Use Sites | Export File | Source Board |
 | ---: | --- | --- | --- | --- | --- |
@@ -198,7 +224,7 @@ Per `GEMINI.md` and `docs/sprints/One-More-Storey-Sprint/briefs/03-Artwork.md` (
 | 154 | `detail-side-table` | `src/artwork/shared/detail.ts` | Cross-room shop item (`RoomScene`, `/rooms/[roomId]/decorate`, `HouseCutaway`) | `artifacts/oms/svg/detail-side-table.svg` | `design/Rooms/01-Living-Room.png` |
 | 155 | `detail-window-arch` | `src/artwork/shared/detail.ts` | Cross-room shop item (`RoomScene`, `/rooms/[roomId]/decorate`, `HouseCutaway`) | `artifacts/oms/svg/detail-window-arch.svg` | `design/Rooms/01-Living-Room.png` |
 
-## 5. Additional Production Supporting & Shop SVGs (163 Assets)
+## 6. Additional Production Supporting & Shop SVGs (163 Assets)
 
 Every additional finish, curtain, frame overlay, skylight, pergola, garden path, fixture cover, and cross-room shop item is exported alongside the 155 contract IDs (total **318** validated SVGs):
 
