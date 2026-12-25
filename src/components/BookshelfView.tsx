@@ -94,11 +94,11 @@ export function BookshelfView({
     });
   }, [activeTab, books, filterText]);
 
-  // Chunk into wooden shelves of 3 items per shelf row on phones / responsive grid
+  // Chunk into wooden shelves of 2 items per shelf row (2 columns on desktop/tablet, 1 column on phones)
   const shelfRows = useMemo(() => {
     const rows: ShelfBookItem[][] = [];
-    for (let i = 0; i < filteredBooks.length; i += 3) {
-      rows.push(filteredBooks.slice(i, i + 3));
+    for (let i = 0; i < filteredBooks.length; i += 2) {
+      rows.push(filteredBooks.slice(i, i + 2));
     }
     return rows;
   }, [filteredBooks]);
@@ -189,9 +189,9 @@ export function BookshelfView({
                   <div
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))',
+                      gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
                       gap: '12px',
-                      alignItems: 'end',
+                      alignItems: 'stretch',
                     }}
                   >
                     {row.map((book, colIdx) => {
@@ -200,14 +200,22 @@ export function BookshelfView({
                         activeTab === 'finished' &&
                         rowIdx === 0 &&
                         colIdx === 0;
+                      const showPercentBadge =
+                        book.status === 'reading' && typeof book.percentRead === 'number';
+                      const showReadCountBadge = book.readCount > 0;
+                      const showPendingBadge = Boolean(book.hasPendingAward);
+                      const hasBadges =
+                        showPercentBadge || showReadCountBadge || showPendingBadge;
                       return (
                         <article
                           key={book.workId}
                           className="oms-card"
                           style={{
-                            display: 'grid',
+                            display: 'flex',
+                            flexDirection: 'column',
                             gap: '10px',
                             padding: '12px',
+                            minWidth: 0,
                           }}
                           data-testid={`shelf-book-${book.workId}`}
                         >
@@ -247,36 +255,45 @@ export function BookshelfView({
                                   {book.author}
                                 </span>
                               ) : null}
-
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '4px' }}>
-                                {book.status === 'reading' && typeof book.percentRead === 'number' ? (
-                                  <span className="oms-badge oms-badge--forest">
-                                    {book.percentRead}% read
-                                  </span>
-                                ) : null}
-                                {book.readCount > 0 ? (
-                                  <span className="oms-badge oms-badge--gold">
-                                    <BrassStarIcon size={12} />
-                                    {book.readCount === 1
-                                      ? 'Read once'
-                                      : `Read ${book.readCount} times`}
-                                  </span>
-                                ) : null}
-                                {book.hasPendingAward ? (
-                                  <span className="oms-badge oms-badge--pending">
-                                    Points pending
-                                  </span>
-                                ) : null}
-                              </div>
                             </div>
                           </div>
 
+                          {hasBadges ? (
+                            <div
+                              style={{
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                gap: '6px',
+                              }}
+                            >
+                              {showPercentBadge ? (
+                                <span className="oms-badge oms-badge--forest">
+                                  {book.percentRead}% read
+                                </span>
+                              ) : null}
+                              {showReadCountBadge ? (
+                                <span className="oms-badge oms-badge--gold">
+                                  <BrassStarIcon size={12} />
+                                  {book.readCount === 1
+                                    ? 'Read once'
+                                    : `Read ${book.readCount} times`}
+                                </span>
+                              ) : null}
+                              {showPendingBadge ? (
+                                <span className="oms-badge oms-badge--pending">
+                                  Points pending
+                                </span>
+                              ) : null}
+                            </div>
+                          ) : null}
+
                           <div
                             style={{
+                              marginTop: 'auto',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'space-between',
-                              gap: '6px',
+                              gap: '8px',
                             }}
                           >
                             <StoryLinkButton
@@ -302,13 +319,20 @@ export function BookshelfView({
                                     : `Add ${book.title} to favourites`
                                 }
                                 aria-pressed={book.isFavourite}
-                                style={{ padding: '4px 10px' }}
+                                style={{
+                                  width: '44px',
+                                  height: '44px',
+                                  padding: 0,
+                                  flexShrink: 0,
+                                  borderRadius: '50%',
+                                }}
                               >
                                 <span
                                   aria-hidden="true"
                                   style={{
                                     color: book.isFavourite ? 'var(--oms-berry)' : 'var(--oms-ink-muted)',
-                                    fontSize: '1.2rem',
+                                    fontSize: '1.25rem',
+                                    lineHeight: 1,
                                   }}
                                 >
                                   {book.isFavourite ? '♥' : '♡'}

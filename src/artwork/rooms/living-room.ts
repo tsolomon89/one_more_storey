@@ -71,21 +71,10 @@ function buildLivingRoomShellBody(): string {
     ${linGrad('{{id}}-hill-mid', [[0, '#96B87A'], [1, '#6C9452']], 0, 0, 0, 1)}
     ${linGrad('{{id}}-hill-near', [[0, '#8BAE48'], [1, '#587E2E']], 0, 0, 0, 1)}
     ${linGrad('{{id}}-reveal', [[0, '#9F5F26'], [0.45, '#C4813A'], [1, '#7B4217']], 0, 0, 1, 0)}
-    ${linGrad('{{id}}-shade-dome', [[0, '#FFF2B2'], [0.26, '#FCD772'], [0.68, '#EBAB40'], [1, '#CC8222']], 0, 0, 0, 1)}
-    ${radGrad('{{id}}-shade-inner', [[0, '#FFFFF0'], [0.38, '#FFF5BE'], [0.78, '#F6C456'], [1, '#D38B28']], 0.5, 0.55, 0.6)}
-    ${radGrad('{{id}}-lamp-pool', [[0, '#FFFBE0', 0.6], [0.38, '#FFE58A', 0.22], [0.74, '#FFD668', 0.05], [1, '#FFD668', 0]], 0.5, 0.42, 0.54)}
-    ${radGrad('{{id}}-bulb-glow', [[0, '#FFFFFF', 0.95], [0.45, '#FFF8CC', 0.72], [1, '#FFE074', 0]], 0.5, 0.5, 0.5)}
-    ${radGrad('{{id}}-brass-knob', [[0, '#FFF8C8'], [0.42, '#F2C052'], [0.82, '#B6771E'], [1, '#6D410E']], 0.35, 0.3, 0.68)}
-    ${linGrad('{{id}}-table-top', [[0, '#FCE3A2'], [0.42, '#E5AF5B'], [0.84, '#C48134'], [1, '#9E5E20']], 0, 0, 0, 1)}
-    ${linGrad('{{id}}-table-rim', [[0, '#CF8B3C'], [0.35, '#A76222'], [0.8, '#814616'], [1, '#5D2F0E']], 0, 0, 0, 1)}
-    ${radGrad('{{id}}-contact', [[0, '#3C1808', 0.44], [0.62, '#4A200B', 0.18], [1, '#4A200B', 0]], 0.5, 0.5, 0.5)}
     ${linGrad('{{id}}-sunbeam', [[0, '#FFFCE0', 0.34], [0.6, '#FFF7CC', 0.14], [1, '#FFF7CC', 0]], 0.7, 0, 0.2, 1)}
     ${radGrad('{{id}}-daylight-air', [[0, '#FFF9D6', 0.12], [0.55, '#FFE8A6', 0.04], [1, '#FFE8A6', 0]], 0.28, 0.34, 0.62)}
     <clipPath id="{{id}}-win-glass">
       <path d="M98 434 L98 206 C98 134 138 98 192 98 C246 98 286 134 286 206 L286 434 Z"/>
-    </clipPath>
-    <clipPath id="{{id}}-table-clip">
-      <ellipse cx="549" cy="505" rx="78" ry="15.5"/>
     </clipPath>
   </defs>
   <g stroke-linecap="round" stroke-linejoin="round">
@@ -166,7 +155,22 @@ function buildLivingRoomShellBody(): string {
       </g>
     </g>
 
-    <!-- Curved antique brass arched reading floor lamp (cleanly above both Look A and Look B chairs!) -->
+    <!-- Subtle warm window daylight wash -->
+    <rect x="64" y="60" width="872" height="684" fill="url(#{{id}}-daylight-air)" pointer-events="none"/>
+  </g>`;
+}
+
+function buildLivingRoomReadingLampBody(): string {
+  return `
+  <defs>
+    ${linGrad('{{id}}-shade-dome', [[0, '#FFF2B2'], [0.26, '#FCD772'], [0.68, '#EBAB40'], [1, '#CC8222']], 0, 0, 0, 1)}
+    ${radGrad('{{id}}-shade-inner', [[0, '#FFFFF0'], [0.38, '#FFF5BE'], [0.78, '#F6C456'], [1, '#D38B28']], 0.5, 0.55, 0.6)}
+    ${radGrad('{{id}}-lamp-pool', [[0, '#FFFBE0', 0.6], [0.38, '#FFE58A', 0.22], [0.74, '#FFD668', 0.05], [1, '#FFD668', 0]], 0.5, 0.42, 0.54)}
+    ${radGrad('{{id}}-bulb-glow', [[0, '#FFFFFF', 0.95], [0.45, '#FFF8CC', 0.72], [1, '#FFE074', 0]], 0.5, 0.5, 0.5)}
+    ${radGrad('{{id}}-brass-knob', [[0, '#FFF8C8'], [0.42, '#F2C052'], [0.82, '#B6771E'], [1, '#6D410E']], 0.35, 0.3, 0.68)}
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Curved antique brass arched reading floor lamp (layered above wall art & curtains, behind reading chair) -->
     <g id="{{id}}-reading-lamp">
       <ellipse cx="366" cy="296" rx="126" ry="106" fill="url(#{{id}}-lamp-pool)"/>
       <path d="M286 544 L286 272 C286 176 366 176 366 226"
@@ -199,8 +203,24 @@ function buildLivingRoomShellBody(): string {
       <ellipse cx="366" cy="314" rx="28" ry="9.5" fill="url(#{{id}}-bulb-glow)"/>
       <ellipse cx="366" cy="313" rx="11.5" ry="8" fill="#FFFFF4" stroke="#E4AF44" stroke-width="1.1"/>
     </g>
+  </g>`;
+}
 
-    <!-- Articulated 3-leg splayed turned honey-oak cottage side table (centered at cx=549, top ellipse y=505) -->
+function buildLivingRoomSideTableBody(): string {
+  return `
+  <defs>
+    ${woodGradients('{{id}}', 'oak')}
+    ${woodGrainPatterns('{{id}}', 'oak', 1307)}
+    ${paperToothPattern('{{id}}-tooth', '#FFF2C6', '#693412', 1319, 0.16, 0.14)}
+    ${linGrad('{{id}}-table-top', [[0, '#FCE3A2'], [0.42, '#E5AF5B'], [0.84, '#C48134'], [1, '#9E5E20']], 0, 0, 0, 1)}
+    ${linGrad('{{id}}-table-rim', [[0, '#CF8B3C'], [0.35, '#A76222'], [0.8, '#814616'], [1, '#5D2F0E']], 0, 0, 0, 1)}
+    ${radGrad('{{id}}-contact', [[0, '#3C1808', 0.44], [0.62, '#4A200B', 0.18], [1, '#4A200B', 0]], 0.5, 0.5, 0.5)}
+    <clipPath id="{{id}}-table-clip">
+      <ellipse cx="549" cy="505" rx="78" ry="15.5"/>
+    </clipPath>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Articulated 3-leg splayed turned honey-oak cottage side table (layered above rugs, below chair & tabletop lamp) -->
     <g id="{{id}}-side-table">
       <ellipse cx="549" cy="645" rx="72" ry="14.5" fill="url(#{{id}}-contact)" opacity="0.64"/>
       <ellipse cx="497" cy="649" rx="17" ry="5" fill="#3B1807" opacity="0.46"/>
@@ -242,9 +262,6 @@ function buildLivingRoomShellBody(): string {
       </g>
       <path d="M482 499 C506 490 592 490 616 499" fill="none" stroke="#FFF0BE" stroke-width="1.35" opacity="0.68"/>
     </g>
-
-    <!-- Subtle warm window daylight wash -->
-    <rect x="64" y="60" width="872" height="684" fill="url(#{{id}}-daylight-air)" pointer-events="none"/>
   </g>`;
 }
 
@@ -641,10 +658,30 @@ const livingRoomShell: SvgAssetDef = {
   id: 'living-room-shell',
   name: 'Living Room architectural shell',
   ariaLabel:
-    'Sunlit cottage living room interior architecture with recessed arched leaded window, climbing backlit vines, brass arched reading lamp, and three-legged oak side table',
+    'Sunlit cottage living room interior architecture with recessed arched leaded window and climbing backlit vines',
   viewBox: '0 0 1000 800',
   group: 'room-shell',
   body: buildLivingRoomShellBody(),
+};
+
+const livingRoomReadingLamp: SvgAssetDef = {
+  id: 'living-room-reading-lamp',
+  name: 'Living Room reading floor lamp',
+  ariaLabel:
+    'Curved antique brass arched reading floor lamp with warm pleated dome shade layered in front of wall art and curtains',
+  viewBox: '0 0 1000 800',
+  group: 'room-support',
+  body: buildLivingRoomReadingLampBody(),
+};
+
+const livingRoomSideTable: SvgAssetDef = {
+  id: 'living-room-side-table',
+  name: 'Living Room oak side table',
+  ariaLabel:
+    'Three-legged splayed turned honey-oak cottage side table standing cleanly above floor rugs',
+  viewBox: '0 0 1000 800',
+  group: 'room-support',
+  body: buildLivingRoomSideTableBody(),
 };
 
 const livingRoomOverlay: SvgAssetDef = {
@@ -737,7 +774,7 @@ export const livingRoomArt: RoomArtDefinition = {
   lookNames: ['Strawberry Sunday', 'Moonbeam Velvet'],
   shell: livingRoomShell,
   shellOverlay: livingRoomOverlay,
-  supportingAssets: [livingRoomOverlay],
+  supportingAssets: [livingRoomOverlay, livingRoomReadingLamp, livingRoomSideTable],
   pairAssets: [
     livingRoomSeatA,
     livingRoomSeatB,
@@ -811,6 +848,28 @@ export const livingRoomArt: RoomArtDefinition = {
       editable: true,
       acceptsSharedTypes: ['rug'],
       hotspot: { x: 518, y: 695 },
+    },
+    {
+      slotId: 'reading-lamp',
+      label: 'Reading floor lamp',
+      slotType: 'lamp',
+      x: 0,
+      y: 0,
+      width: 1000,
+      height: 800,
+      zIndex: 46,
+      editable: false,
+    },
+    {
+      slotId: 'side-table',
+      label: 'Side table',
+      slotType: 'furniture',
+      x: 0,
+      y: 0,
+      width: 1000,
+      height: 800,
+      zIndex: 50,
+      editable: false,
     },
     {
       slotId: 'seat',
@@ -924,6 +983,8 @@ export const livingRoomArt: RoomArtDefinition = {
     wallpaper: 'detail-wall-strawberries',
     flooring: 'detail-oak-floor',
     'wall-art': 'detail-frame-botanical',
+    'reading-lamp': 'living-room-reading-lamp',
+    'side-table': 'living-room-side-table',
     seat: 'living-room-seat-a',
     'side-light': 'living-room-side-light-a',
     rug: 'living-room-rug-a',
@@ -932,6 +993,8 @@ export const livingRoomArt: RoomArtDefinition = {
     wallpaper: 'detail-wall-stars',
     flooring: 'detail-oak-floor',
     'wall-art': 'detail-frame-moon',
+    'reading-lamp': 'living-room-reading-lamp',
+    'side-table': 'living-room-side-table',
     seat: 'living-room-seat-b',
     'side-light': 'living-room-side-light-b',
     rug: 'living-room-rug-b',
@@ -940,6 +1003,8 @@ export const livingRoomArt: RoomArtDefinition = {
     wallpaper: 'detail-wall-strawberries',
     flooring: 'detail-oak-floor',
     'wall-art': 'detail-frame-botanical',
+    'reading-lamp': 'living-room-reading-lamp',
+    'side-table': 'living-room-side-table',
     seat: 'living-room-seat-a',
     'side-light': 'living-room-side-light-a',
   },

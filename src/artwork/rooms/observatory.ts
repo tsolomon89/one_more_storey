@@ -291,7 +291,7 @@ function buildObservatoryBookcaseRow(
 const observatoryShell: SvgAssetDef = {
   id: 'observatory-shell',
   name: 'Observatory dome shell',
-  ariaLabel: 'Curved twilight observatory interior with six golden dome ribs, moulded cornice, three arched night-sky windows, curved right bookcase, left astronomer desk, and right carved pedestal stand',
+  ariaLabel: 'Curved twilight observatory interior architecture with six golden dome ribs, moulded cornice, and three arched night-sky windows',
   viewBox: ROOM_VIEWBOX,
   group: 'room-support',
   body: `
@@ -299,9 +299,6 @@ const observatoryShell: SvgAssetDef = {
     ${observatoryWoodAndBrassDefs('{{id}}')}
     ${woodGrainDefs('{{id}}', 1401, '#582E12', '#FCE098')}
     ${paperToothDefs('{{id}}', '#281F44', '#C4B6E2', 1402, 0.22, 0.16)}
-    <filter id="{{id}}-soft" x="-15%" y="-15%" width="130%" height="130%">
-      <feGaussianBlur stdDeviation="4.0"/>
-    </filter>
     <radialGradient id="{{id}}-plum-wall" cx="50%" cy="48%" r="64%">
       <stop offset="0%" stop-color="#6D5F8E"/>
       <stop offset="56%" stop-color="#534672"/>
@@ -327,11 +324,6 @@ const observatoryShell: SvgAssetDef = {
       <stop offset="58%" stop-color="#FFEBA0"/>
       <stop offset="86%" stop-color="#C88226"/>
       <stop offset="100%" stop-color="#6A380E"/>
-    </linearGradient>
-    <linearGradient id="{{id}}-desk-face" x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0%" stop-color="#D8984A"/>
-      <stop offset="52%" stop-color="#A66628"/>
-      <stop offset="100%" stop-color="#6E3D16"/>
     </linearGradient>
   </defs>
 
@@ -484,7 +476,36 @@ const observatoryShell: SvgAssetDef = {
           .join('')}
       </g>
     </g>
+  </g>`,
+};
 
+/* ============================================================================
+ * 1B. OBSERVATORY BUILT-IN FURNITURE (Curved right bookcase, astronomer's desk,
+ *     and carved side table — layered ABOVE wall charts z=30 and rugs z=40)
+ * ============================================================================ */
+
+const observatoryFurniture: SvgAssetDef = {
+  id: 'observatory-furniture',
+  name: 'Observatory built-in furniture',
+  ariaLabel: 'Curved right honey-oak bookcase, left astronomer walnut desk with leather star atlases, and right carved walnut side table',
+  viewBox: ROOM_VIEWBOX,
+  group: 'room-support',
+  body: `
+  <defs>
+    ${observatoryWoodAndBrassDefs('{{id}}')}
+    ${woodGrainDefs('{{id}}', 1401, '#582E12', '#FCE098')}
+    ${paperToothDefs('{{id}}', '#281F44', '#C4B6E2', 1402, 0.22, 0.16)}
+    <filter id="{{id}}-soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4.0"/>
+    </filter>
+    <linearGradient id="{{id}}-desk-face" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0%" stop-color="#D8984A"/>
+      <stop offset="52%" stop-color="#A66628"/>
+      <stop offset="100%" stop-color="#6E3D16"/>
+    </linearGradient>
+  </defs>
+
+  <g id="{{id}}-observatory-furniture" stroke-linejoin="round">
     <!-- 3. Perspective curved-wall right honey-oak bookcase with 4 rich storybook shelves (x=844..948) -->
     <g id="{{id}}-right-bookcase">
       <polygon points="846,274 948,214 948,720 846,668" fill="#4A2610" stroke="${INK.deep}" stroke-width="2.2"/>
@@ -1780,6 +1801,7 @@ export const observatoryArt: RoomArtDefinition = {
   shell: observatoryShell,
   shellOverlay: observatoryShellOverlay,
   supportingAssets: [
+    observatoryFurniture,
     observatorySkyStars,
     observatorySkyAurora,
     observatoryFloorWalnut,
@@ -1848,6 +1870,17 @@ export const observatoryArt: RoomArtDefinition = {
       editable: true,
       acceptsSharedTypes: ['rug'],
       hotspot: { x: 500, y: 716 },
+    },
+    {
+      slotId: 'observatory-furniture',
+      label: 'Observatory furniture',
+      slotType: 'furniture',
+      x: 0,
+      y: 0,
+      width: 1000,
+      height: 800,
+      zIndex: 45,
+      editable: false,
     },
     {
       slotId: 'scope',
@@ -2037,6 +2070,7 @@ export const observatoryArt: RoomArtDefinition = {
     floor: 'observatory-floor-walnut',
     'wall-art': 'observatory-charts-celestial',
     rug: 'observatory-rug-stargazer',
+    'observatory-furniture': 'observatory-furniture',
     scope: 'observatory-scope-a',
     desk: 'observatory-desk-a',
     light: 'observatory-light-a',
@@ -2046,6 +2080,7 @@ export const observatoryArt: RoomArtDefinition = {
     floor: 'observatory-floor-walnut',
     'wall-art': 'observatory-charts-aurora',
     rug: 'observatory-rug-moon',
+    'observatory-furniture': 'observatory-furniture',
     scope: 'observatory-scope-b',
     desk: 'observatory-desk-b',
     light: 'observatory-light-b',
@@ -2055,6 +2090,7 @@ export const observatoryArt: RoomArtDefinition = {
     floor: 'observatory-floor-walnut',
     'wall-art': 'observatory-charts-celestial',
     rug: 'observatory-rug-stargazer',
+    'observatory-furniture': 'observatory-furniture',
     scope: 'observatory-scope-a',
     desk: 'observatory-desk-a',
     light: 'observatory-light-a',

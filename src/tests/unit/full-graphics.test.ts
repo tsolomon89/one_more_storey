@@ -745,10 +745,10 @@ describe('4. Fallback book cover escaping & URL safety (src/server/catalogue/cov
 });
 
 describe('5. Catalogue, contract & zero-leak SVG integrity', () => {
-  it('registers all 318 SVG assets, all 155 contract IDs, and all 239 catalogue items with complete tier/collection coverage', () => {
+  it('registers all 321 SVG assets, all 155 contract IDs, and all 239 catalogue items with complete tier/collection coverage', () => {
     expect(ROOM_ART_DEFINITIONS).toHaveLength(15);
-    expect(ALL_SVG_ASSETS).toHaveLength(318);
-    expect(Object.keys(SVG_ASSET_BY_ID)).toHaveLength(318);
+    expect(ALL_SVG_ASSETS).toHaveLength(321);
+    expect(Object.keys(SVG_ASSET_BY_ID)).toHaveLength(321);
     expect(ALL_CATALOGUE_ITEMS).toHaveLength(239);
 
     const contractPath = path.resolve(
@@ -781,7 +781,29 @@ describe('5. Catalogue, contract & zero-leak SVG integrity', () => {
     expect(isItemCompatibleWithSlot('living-room', 'bookshelf', 'awards-special-bookcase')).toBe(false);
   });
 
-  it('audits all 318 registered SVGs for XML validity, tag allowlist, safety, and zero sprint/raster leaks', () => {
+  it('layers Living Room lamp/table and Observatory furniture cleanly above wall art, curtains, and rugs', () => {
+    const lr = ROOM_ART_BY_ID['living-room'];
+    const lrZ = (id: string) => lr.slots.find((s) => s.slotId === id)!.zIndex;
+    expect(lrZ('wall-art')).toBeLessThan(lrZ('reading-lamp'));
+    expect(lrZ('curtain')).toBeLessThan(lrZ('reading-lamp'));
+    expect(lrZ('rug')).toBeLessThan(lrZ('side-table'));
+    expect(lrZ('reading-lamp')).toBeLessThan(lrZ('seat'));
+    expect(lrZ('side-table')).toBeLessThan(lrZ('seat'));
+    expect(lrZ('side-table')).toBeLessThan(lrZ('side-light'));
+    expect(lr.slots.find((s) => s.slotId === 'reading-lamp')?.editable).toBe(false);
+    expect(lr.slots.find((s) => s.slotId === 'side-table')?.editable).toBe(false);
+
+    const obs = ROOM_ART_BY_ID['observatory'];
+    const obsZ = (id: string) => obs.slots.find((s) => s.slotId === id)!.zIndex;
+    expect(obsZ('wall-art')).toBeLessThan(obsZ('observatory-furniture'));
+    expect(obsZ('rug')).toBeLessThan(obsZ('observatory-furniture'));
+    expect(obsZ('observatory-furniture')).toBeLessThan(obsZ('scope'));
+    expect(obsZ('observatory-furniture')).toBeLessThan(obsZ('desk'));
+    expect(obsZ('observatory-furniture')).toBeLessThan(obsZ('light'));
+    expect(obs.slots.find((s) => s.slotId === 'observatory-furniture')?.editable).toBe(false);
+  });
+
+  it('audits all 321 registered SVGs for XML validity, tag allowlist, safety, and zero sprint/raster leaks', () => {
     const failures: Array<{ id: string; errors: string[] }> = [];
 
     for (const asset of ALL_SVG_ASSETS) {
